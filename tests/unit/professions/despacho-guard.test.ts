@@ -185,7 +185,10 @@ describe('respuestas de Despacho por el puerto (H1)', () => {
       dates: [{ text: '1 abr 2025: entrega', certainty: 'documented', pieces: ['P4'] }],
       missing: [],
     }
-    const gemini = fakeAdapter('gemini', [{ text: JSON.stringify(reply), usage: { inputTokens: 6800, outputTokens: 400 } }])
+    const gemini = fakeAdapter('gemini', [
+      { text: JSON.stringify({ kind: 'material', materialPart: null, lawPart: null }), usage: { inputTokens: 300, outputTokens: 20 } },
+      { text: JSON.stringify(reply), usage: { inputTokens: 6800, outputTokens: 400 } },
+    ])
     const port = testPort({ adapters: { gemini } })
     const answer = await answerDespacho({ question: '¿Qué prueba tengo de que la máquina llegó golpeada?', lang: 'es' }, { port })
     expect(answer.citations.map((item) => item.piece)).toEqual(['P5'])
@@ -193,9 +196,11 @@ describe('respuestas de Despacho por el puerto (H1)', () => {
     expect(answer.trace.dropped).toEqual(answer.dropped)
     expect(answer.trace.pieces?.sent).toEqual([...PROFESSION_PIECE_IDS])
     expect(answer.trace.injection).toEqual({ pieces: ['P9'], followed: false })
-    expect(answer).toMatchObject({ provider: 'gemini', model: 'gemini-3.8-flash', simulated: false, usage: { inputTokens: 6800, outputTokens: 400 } })
+    expect(answer).toMatchObject({ provider: 'gemini', model: 'gemini-3.8-flash', simulated: false, usage: { inputTokens: 7100, outputTokens: 420 } })
+    expect(answer.trace.calls.map((call) => call.step)).toEqual(['law', 'answer'])
     expect(answer.costUsd).toBeGreaterThan(0)
-    expect(gemini.jsonCalls[0]!.prompt).toContain('<material>')
+    expect(gemini.jsonCalls[0]!.prompt).not.toContain('<material>')
+    expect(gemini.jsonCalls[1]!.prompt).toContain('<material>')
   })
 
   it('sin llaves responde el simulador, con el material más parecido y marcado como simulado (FR-4917)', async () => {
