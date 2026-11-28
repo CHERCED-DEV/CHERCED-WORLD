@@ -3,6 +3,7 @@ import type { KbAnswer } from '@/lib/ai/kb/types'
 import type { Locale } from '@/lib/i18n/config'
 import { ConfidenceBadge } from './ConfidenceBadge'
 import { kbText } from './copy'
+import { KbTrace } from './KbTrace'
 import styles from './KbStage.module.scss'
 import { SourceCard, warningsFor, warningText } from './SourceCard'
 
@@ -74,7 +75,10 @@ export function KbAnswerView({ lang, question, answer, meta, children }: KbAnswe
           <p className={styles.muted}>{text('kb.sources.none')}</p>
         )}
       </section>
-      {children ? <div className={styles.answerExtra}>{children}</div> : null}
+      <div className={styles.answerExtra}>
+        <KbTrace lang={lang} answer={answer} />
+        {children}
+      </div>
     </div>
   )
 }
