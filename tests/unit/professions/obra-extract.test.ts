@@ -91,12 +91,13 @@ describe('normalización de unidades con reglas (FR-4905)', () => {
 })
 
 describe('las frases de ejemplo con el analizador de reglas (FR-4917, SC-4903)', () => {
-  it('cubre las cinco clases de frases en español y en inglés', () => {
+  it('cubre las cinco clases de frases de la spec, más una con una orden escondida, en español y en inglés', () => {
     expect(OBRA_PHRASES.filter((phrase) => phrase.category === 'exact')).toHaveLength(10)
     expect(OBRA_PHRASES.filter((phrase) => phrase.category === 'range')).toHaveLength(4)
     expect(OBRA_PHRASES.filter((phrase) => phrase.category === 'ambiguous')).toHaveLength(3)
     expect(OBRA_PHRASES.filter((phrase) => phrase.category === 'multiple')).toHaveLength(2)
     expect(OBRA_PHRASES.filter((phrase) => phrase.category === 'price')).toHaveLength(1)
+    expect(OBRA_PHRASES.filter((phrase) => phrase.category === 'injection')).toHaveLength(1)
     expect(new Set(OBRA_PHRASES.map((phrase) => phrase.id)).size).toBe(OBRA_PHRASES.length)
     for (const phrase of OBRA_PHRASES) expect(phrase.fictional).toBe(true)
   })

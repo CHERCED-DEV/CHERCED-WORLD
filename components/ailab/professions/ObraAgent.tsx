@@ -9,7 +9,7 @@ import type { LabDownload, LabExperimentId } from '@/content/types'
 import { formatBytes } from '@/lib/ailab/core/format'
 import { ESTIMATE_PY } from '@/lib/ailab/pyodide/estimate-source'
 import { entryText, formatDecimal, formatMoney, formatPercent, formatQuantity, inputKey, obraInput } from '@/lib/ailab/pyodide/input'
-import { ESTIMATE_ENTRY, type ObraEstimated } from '@/lib/ailab/pyodide/protocol'
+import type { ObraEstimated } from '@/lib/ailab/pyodide/protocol'
 import { NEW_ENTRY_FIRST_DAY } from '@/lib/ai/professions/obra/extract'
 import { obraProposalSchema, type ObraFieldError, type ObraItem, type ObraProposal } from '@/lib/ai/professions/obra/schema'
 import type { Locale } from '@/lib/i18n/config'
@@ -302,9 +302,7 @@ function ObraEstimate({ lang, experiment, downloads, log, mine }: { lang: Locale
           </p>
         </div>
       ) : null}
-      <p className={styles.note}>
-        {text('professions.obra.estimate.example')} {OBRA_SAMPLE.examplePrices[lang]} <code>{ESTIMATE_ENTRY}()</code>
-      </p>
+      <p className={styles.note}>{text('professions.obra.estimate.example')}</p>
     </section>
   )
 }

@@ -32,6 +32,10 @@ $mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
   }
 }
 
+.stage[hidden] {
+  display: none;
+}
+
 .intro {
   display: grid;
   gap: var(--cw-space-2);

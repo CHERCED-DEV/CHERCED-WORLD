@@ -7,7 +7,7 @@ import {
   type ProfessionPiece,
   type ProfessionPieceId,
 } from '@/content/ailab/professions/despacho/extra-material'
-import { DESPACHO_CASE, type DespachoFact, type DespachoTimelineEntry } from '@/content/ailab/showcases/despacho'
+import { DESPACHO_CASE, type DespachoFact, type DespachoFactStatus, type DespachoTimelineEntry } from '@/content/ailab/showcases/despacho'
 import { STOPWORDS } from '@/lib/assistant/lexicon'
 import type { Locale } from '@/lib/i18n/config'
 import { createSearcher, type Searcher } from '@/lib/search/searcher'
@@ -28,6 +28,12 @@ export const CASE_SEARCH_MAX = 9
 export const FRAGMENT_MAX = 220
 
 export const DESPACHO_FACT_IDS: readonly string[] = DESPACHO_CASE.facts.map((fact) => fact.id)
+
+const STATUS_WORDS: Readonly<Record<DespachoFactStatus, Readonly<Record<Locale, string>>>> = {
+  supported: { es: 'con prueba probado', en: 'supported proven' },
+  disputed: { es: 'en disputa disputado discutido', en: 'disputed contested' },
+  onlySaid: { es: 'solo dicho dichos', en: 'only said' },
+}
 
 function join(parts: Array<string | null | undefined>): string {
   return parts.filter((part): part is string => Boolean(part && part.trim())).join(' ')
@@ -53,7 +59,7 @@ function factSegment(fact: DespachoFact, lang: Locale): CaseSegment {
     pieces: [...new Set(fact.links.map((link) => link.evidence))],
     title: fact.text[lang],
     text: join([fact.text[lang], ...fact.links.map((link) => `${link.evidence}: ${link.note[lang]}`), fact.missing?.[lang]]),
-    keywords: DESPACHO_FACT_KEYWORDS[fact.id]?.[lang] ?? '',
+    keywords: join([DESPACHO_FACT_KEYWORDS[fact.id]?.[lang], STATUS_WORDS[fact.status][lang]]),
   }
 }
 

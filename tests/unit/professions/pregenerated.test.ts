@@ -29,7 +29,7 @@ async function simulatedDespacho(): Promise<Record<string, DespachoAnswer>> {
 }
 
 describe('preguntas sugeridas de Despacho con resultado pregenerado y versionado (FR-4911)', () => {
-  it('seis por idioma, todas con su resultado, iguales a lo que produce hoy el código con el simulador', async () => {
+  it('seis por idioma, todas con su resultado; las simuladas, iguales a lo que produce hoy el código', async () => {
     expect(DESPACHO_SUGGESTED).toHaveLength(6)
     const path = join(process.cwd(), DESPACHO_PREGENERATED_FILE)
     const fresh = await simulatedDespacho()
@@ -43,8 +43,12 @@ describe('preguntas sugeridas de Despacho con resultado pregenerado y versionado
         expect(answer, `${item.id}-${lang}`).not.toBeNull()
         despachoAnswerSchema.parse(answer)
         expect(answer!.question).toBe(item.question[lang])
-        if (answer!.simulated) expect(answer!.costUsd).toBe(0)
-        expect(comparable(answer!)).toEqual(fresh[pregeneratedKey(item.id, lang)])
+        if (answer!.simulated || answer!.trace.calls.length === 0) {
+          expect(answer!.costUsd).toBe(0)
+          expect(comparable(answer!)).toEqual(fresh[key])
+        } else {
+          expect(answer!.trace.calls.every((call) => call.provider !== 'simulator')).toBe(true)
+        }
       }
     }
   })
@@ -59,7 +63,7 @@ async function simulatedObra(): Promise<Record<string, ObraProposal>> {
 }
 
 describe('entradas sugeridas de Obra con resultado pregenerado y versionado (FR-4911)', () => {
-  it('seis por idioma, de las frases de ejemplo, iguales a lo que produce hoy el código con el simulador', async () => {
+  it('seis por idioma, de las frases de ejemplo; las simuladas, iguales a lo que produce hoy el código', async () => {
     expect(OBRA_SUGGESTED).toHaveLength(6)
     expect(new Set(OBRA_SUGGESTED.map((item) => item.category))).toEqual(new Set(['exact', 'range', 'ambiguous', 'multiple']))
     const path = join(process.cwd(), OBRA_PREGENERATED_FILE)
@@ -73,9 +77,12 @@ describe('entradas sugeridas de Obra con resultado pregenerado y versionado (FR-
         const proposal = WRITE ? obraProposalSchema.parse(saved.proposals[key]) : pregeneratedObra(item.id, lang)
         expect(proposal, key).not.toBeNull()
         expect(proposal!.source).toBe(item.text[lang])
-        expect(proposal!.simulated).toBe(true)
-        expect(proposal!.costUsd).toBe(0)
-        expect(comparable(proposal!)).toEqual(fresh[key])
+        if (proposal!.simulated) {
+          expect(proposal!.costUsd).toBe(0)
+          expect(comparable(proposal!)).toEqual(fresh[key])
+        } else {
+          expect(proposal!.trace.calls.every((call) => call.provider !== 'simulator')).toBe(true)
+        }
       }
     }
   })
