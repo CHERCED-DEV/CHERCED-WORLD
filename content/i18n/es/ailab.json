@@ -661,5 +661,8 @@
   "ailab.a12.privacy": "Las corridas grabadas no envían nada. Si corres tu pedido en vivo con tu cuenta, va a Google (Gemini), Anthropic (Claude) y OpenAI, y te lo pregunto antes. Este sitio no guarda ni tu pedido, ni la spec, ni tu decisión.",
   "ailab.a11.title": "Cotejo: revisor de specs",
   "ailab.a11.summary": "Confronta una spec consigo misma sin gastar un token: contradicciones, duplicados, términos vagos, referencias rotas y requisitos que el sitio probablemente ya tiene, cada uno con su evidencia y cómo refutarlo. Con la muestra ves en vivo su precisión y su recall.",
-  "ailab.a11.privacy": "Tu spec se analiza en un worker de tu navegador y no sale de tu dispositivo. La capa determinista no descarga nada; los embeddings (118 MB) y el NLI (339 MB en español u 87 MB en inglés) se bajan de huggingface.co solo si das permiso."
+  "ailab.a11.privacy": "Tu spec se analiza en un worker de tu navegador y no sale de tu dispositivo. La capa determinista no descarga nada; los embeddings (118 MB) y el NLI (339 MB en español u 87 MB en inglés) se bajan de huggingface.co solo si das permiso.",
+  "ailab.k1.title": "Base de conocimiento honesta",
+  "ailab.k1.summary": "Pregúntale a Rodamundo, una empresa ficticia, por sus políticas y procedimientos. Cada respuesta trae la fuente exacta, la confianza con su causa y lo que no encontró; si los documentos no lo dicen, no lo inventa. Trata de engañarla y abre la caja de cristal.",
+  "ailab.k1.privacy": "Las preguntas sugeridas ya tienen su respuesta pregenerada y no envían nada. Si escribes la tuya con tu cuenta, va con los fragmentos encontrados a Google (Gemini), Anthropic (Claude) u OpenAI, el que esté disponible, y te lo pregunto antes. Este sitio no guarda tu pregunta: solo cuenta cuántas haces al día."
 }

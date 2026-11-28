@@ -8,5 +8,6 @@ import { x7Demos } from './x7-match'
 import { x8Demos } from './x8-arena'
 import { x10Demos } from './x10-gates'
 import { x9Demos } from './x9-cotejo'
+import { l7Demos } from './l7-kb'
 
-export const labDemos: LabDemoRegistry = { ...x6Demos, ...x7Demos, ...x1Demos, ...x2Demos, ...x3Demos, ...x4Demos, ...x8Demos, ...x9Demos, ...x10Demos }
+export const labDemos: LabDemoRegistry = { ...x6Demos, ...x7Demos, ...x1Demos, ...x2Demos, ...x3Demos, ...x4Demos, ...x8Demos, ...x9Demos, ...x10Demos, ...l7Demos }

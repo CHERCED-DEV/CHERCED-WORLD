@@ -49,6 +49,9 @@ export const RATE_LIMITS = {
   arenaDaily: { limit: 10, windowMs: 24 * 60 * MINUTE },
   gates: { limit: 2, windowMs: 24 * 60 * MINUTE },
   gatesDaily: { limit: 6, windowMs: 24 * 60 * MINUTE },
+  kb: { limit: 10, windowMs: 24 * 60 * MINUTE },
+  kbDaily: { limit: 20, windowMs: 24 * 60 * MINUTE },
+  mcpEmpresa: { limit: 60, windowMs: 60 * MINUTE },
 } as const satisfies Record<string, RateLimitRule>
 
 export type RateLimitAction = keyof typeof RATE_LIMITS

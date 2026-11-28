@@ -20,6 +20,7 @@ const LINES: Array<{ id: string; usage: string; action: RateLimitAction; label: 
   { id: 'listen', usage: 'listenChunk', action: 'listenDaily', label: { es: 'Voz de Gemini en los posts (frases nuevas)', en: 'Gemini voice on posts (new sentences)' } },
   { id: 'arena', usage: 'arena', action: 'arenaDaily', label: { es: 'Arena de modelos (Gemini, Claude y OpenAI)', en: 'Model arena (Gemini, Claude and OpenAI)' } },
   { id: 'gates', usage: 'gates', action: 'gatesDaily', label: { es: 'Del pedido a la spec, con gates', en: 'From request to spec, with gates' } },
+  { id: 'K1', usage: 'kb', action: 'kbDaily', label: { es: 'Base de conocimiento honesta (Rodamundo)', en: 'Honest knowledge base (Rodamundo)' } },
 ]
 
 export const SPEND_GLOBAL_KEY = 'global'

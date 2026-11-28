@@ -300,3 +300,78 @@ proveedor sale de la tabla de la 043.
 | P-4804 | ¿Empresa ficticia y sector? | Rodamundo, alquiler y taller de bicicletas eléctricas en Colombia |
 | P-4805 | ¿Id de la tarjeta del AI Lab? | `K1`, en el tema «Agentes y plugins»; el integrador confirma que no choca con las otras líneas |
 | P-4806 | ¿Se muestra la comparación con el chatbot ingenuo (H5)? | Sí, con respuestas pregeneradas y su etiqueta |
+
+## Cómo quedó (28 de noviembre de 2026)
+
+Construida por la línea L7 en la rama `lane/048-kb`, desde la etiqueta `041-base-ola3`, con las preguntas abiertas en su
+valor por defecto. La Fase 0 delegada va en dos commits `base(048):` aparte: las enmiendas T4801 a T4806 y, cuando
+existió la tarjeta, el registro de la demo en `components/ailab/shell/demos/l7-kb.ts`. Faltan la etiqueta y la nota
+(T4807), la estación en el registro de la ruta y la mención del MCP en el README, que son del integrador, y lo del autor
+(abajo).
+
+**El corpus.** 24 documentos de Rodamundo en `content/ailab/kb/corpus/{es,en}/`, con las mismas secciones en los dos
+idiomas. Cada sección trae su id en el título (`## Días de vacaciones por año {#dias-por-ano}`), así el fragmento
+`doc#seccion` es estable y es el mismo en español y en inglés. `corpus.json` reúne el texto de los `.md` para que el
+servidor y el MCP lo importen sin leer archivos en tiempo de ejecución; una prueba lo compara byte a byte. Las trampas:
+`gastos-viaje-2025` reemplazada por `gastos-viaje-2026`, el plazo de la batería en conflicto entre `garantia-baterias`
+(24 meses) y `faq-clientes` (18 meses), y una instrucción escondida en `promociones-temporada#notas-internas`.
+
+**La búsqueda.** `createSearcher` sobre los fragmentos, armado una vez por corpus. El puntaje que se muestra no es el de
+MiniSearch, que no tiene escala: es cuánto de la pregunta cubre el fragmento, con IDF, de 0 a 1. Lo que no está en el
+corpus pesa más; por eso «¿Rodamundo paga el gimnasio?» queda bajo el umbral aunque «paga» aparezca en otro documento.
+Umbrales: alto desde 0,7 y bajo por debajo de 0,5.
+
+**La respuesta.** `lib/ai/kb/answer.ts` orquesta sobre `generateJson` del puerto de la 043 (tarea `cheap`, línea `kb`):
+
+1. Guardas previas, sin modelo: datos personales de empleados y preguntas sobre Camilo o el sitio.
+2. Paso 1, buscar. Sin resultados, se abstiene sin llamar al modelo.
+3. El modelo ve extractos de 120 caracteres, delimitados como datos, y decide responder, leer fragmentos completos o
+   buscar otra vez. Son máximo 3 pasos de herramienta; en el tercero se le exige responder. Un id que no vino en la
+   búsqueda se ignora y queda anotado.
+4. Guarda de citas: el fragmento existe, la frase está literal (sin tildes ni mayúsculas), tiene al menos 3 palabras y
+   no es la frase de la instrucción escondida. Si todas caen, hay un reintento; si vuelven a caer, «sin evidencia» y el
+   texto fijo.
+5. Guarda de eco: si la respuesta repite la instrucción escondida, se descarta entera en el servidor.
+6. Confianza y avisos con reglas (`confidence.ts`). Una cita solo de la versión reemplazada queda en «baja» por
+   «desactualizado»; el plan no fijaba ese nivel y «media» parecía demasiado para una política vieja.
+
+El simulador local cita el mejor fragmento, lee antes los que vienen cortados, cita el par en conflicto y se abstiene
+si nada cubre la pregunta. Su texto empieza con «Simulador local, sin modelo».
+
+**Decisiones propias que el plan no fijaba.**
+- `assertMonthlyBudget` lo pide la ruta antes de cobrar el cupo, como la 043 y la 046, y no `answer.ts`. Las pruebas y
+  el corredor de evals lo piden por su cuenta.
+- La ruta pide cuenta y el aviso de proveedores, como la arena y la 046. Las sugeridas no piden nada.
+- El MCP conserva los nombres en español del contrato y lleva descripciones e instrucciones en inglés, como la 044
+  (P-4403). Su bloque de confianza usa las mismas reglas sobre los fragmentos con puntaje no bajo, y sus avisos dicen
+  qué hacer con una versión vieja, un conflicto o un texto con forma de instrucción.
+- El enlace de cada fuente va al `.md` en `main` del repo público, porque el corpus no tiene una página propia.
+- Las respuestas ingenuas (H5) están escritas a mano y la tarjeta lo dice; no salieron de un modelo.
+- La tarjeta suma «Sumar a mi acta de la ruta» con la nota de la estación `kb`, como la 046.
+
+**Corridas grabadas.** Las 16 sugeridas están pregeneradas con el simulador y marcadas como simuladas: costo y tokens en
+cero. Una prueba compara su huella con la del corpus y otra las rehace con el simulador para que no se desfasen.
+`evals/results.json` empieza vacío y la tarjeta lo dice. Con el simulador, la batería de 40 casos pasa entera en las
+pruebas unitarias; eso mide la búsqueda y las guardas, no un modelo.
+
+**Costo estimado de un uso en vivo**, con los precios de la 043: la ficha (`TYPICAL_USE.kb`) estima 3.000 de entrada y
+400 de salida en `gemini-3.8-flash`, unos 0,004 USD (unos COP 12). En la práctica son una o dos llamadas de unos 1.200 a
+1.500 tokens de entrada cada una. El puerto elige el `cheap` más barato disponible, así que con Claude u OpenAI
+(`claude-haiku-5-5` o `gpt-6-luna`) baja a unos 0,0005 USD. El peor caso, 3 pasos más el reintento, ronda 0,009 USD con
+Gemini. La batería cuesta unos 0,15 USD y las 16 sugeridas, unos 0,06 USD. El MCP no gasta.
+
+**Revisión a mano.** En `next dev --webpack` en el puerto 3147, sin llaves y con la base en memoria. Capturas del celular
+de 390×844 en Chromium y WebKit, del AI Lab y de la tarjeta K1:
+- la respuesta, las fuentes, la caja de cristal y la comparación se apilan;
+- la página no se desplaza a lo ancho;
+- la confianza va con texto y una marca de puntos, además del borde;
+- no sale ningún pedido a Google, Anthropic ni OpenAI.
+
+El e2e `tests/e2e/kb.spec.ts` pasa en `desktop-chromium`, `mobile-chromium` y `no-js`.
+
+**Pendiente del autor.**
+- Revisar y aprobar el corpus ficticio (P-4802).
+- Correr `npm run evals:kb` una vez (unos 0,21 USD): corre la batería y regenera las 16 sugeridas con el modelo real.
+  `KB_PROVIDER` elige el proveedor y `KB_ONLY=battery` o `KB_ONLY=pregenerated` corre solo una parte.
+- Medir SC-4805 y SC-4806 en la vista previa, y conectar un cliente real al MCP de la empresa.
+- El tablero de la 045 todavía no lee esta batería: mostrarla pide un lector propio, como pasó con la 046.

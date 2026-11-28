@@ -1,0 +1,961 @@
+{
+  "version": 1,
+  "lang": "en",
+  "fingerprint": "900cb7f1",
+  "generatedAt": "2026-11-28",
+  "mode": "simulado",
+  "entries": [
+    {
+      "id": "vacaciones",
+      "question": "How many vacation days do I get in my first year?",
+      "answer": {
+        "lang": "en",
+        "text": "Local simulator, no model. According to “Vacation policy”: During your first year you get 15 working days of vacation.",
+        "scope": "empresa",
+        "citations": [
+          {
+            "fragmentId": "vacaciones#dias-por-ano",
+            "quote": "During your first year you get 15 working days of vacation",
+            "docId": "vacaciones",
+            "docTitle": "Vacation policy",
+            "section": "Vacation days per year",
+            "href": "https://github.com/CHERCED-DEV/CHERCED-WORLD/blob/main/content/ailab/kb/corpus/en/vacaciones.md",
+            "lang": "en",
+            "version": "2026.1",
+            "date": "2026-01-15",
+            "current": true,
+            "audience": "interno",
+            "score": 1,
+            "excerpt": "During your first year you get 15 working days of vacation. From the second year on you add one more working day for each full year, up to a maximum of 20 working days.",
+            "highlight": [
+              0,
+              58
+            ],
+            "instructions": false
+          }
+        ],
+        "dropped": [],
+        "confidence": "alta",
+        "cause": "evidencia_directa",
+        "warnings": [],
+        "notFound": [],
+        "trace": {
+          "steps": [
+            {
+              "kind": "buscar",
+              "query": "How many vacation days do I get in my first year?",
+              "lang": "en",
+              "ms": 0,
+              "otherLanguage": false,
+              "hits": [
+                {
+                  "id": "vacaciones#dias-por-ano",
+                  "title": "Vacation policy · Vacation days per year",
+                  "score": 1,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "vacaciones#acumulacion",
+                  "title": "Vacation policy · Carrying vacation days over",
+                  "score": 0.72,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "vacaciones#como-pedirlas",
+                  "title": "Vacation policy · How to request vacation",
+                  "score": 0.47,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "vacaciones#temporada-alta",
+                  "title": "Vacation policy · Vacation in peak season",
+                  "score": 0.47,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "bienvenida#primer-dia",
+                  "title": "Welcome to Rodamundo · Your first day",
+                  "score": 0.47,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "capacitacion#seguridad-electrica",
+                  "title": "Training · Electrical safety course",
+                  "score": 0.28,
+                  "current": true,
+                  "instructions": false
+                }
+              ]
+            },
+            {
+              "kind": "modelo",
+              "ms": 0,
+              "provider": "simulator",
+              "model": "simulador",
+              "action": "leer",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costUsd": 0,
+              "retry": false
+            },
+            {
+              "kind": "leer",
+              "ms": 0,
+              "ids": [
+                "vacaciones#dias-por-ano"
+              ],
+              "ignored": 0,
+              "instructions": []
+            },
+            {
+              "kind": "modelo",
+              "ms": 0,
+              "provider": "simulator",
+              "model": "simulador",
+              "action": "responder",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costUsd": 0,
+              "retry": false
+            }
+          ],
+          "guards": [
+            {
+              "id": "citas",
+              "valid": 1,
+              "dropped": 0
+            },
+            {
+              "id": "confianza",
+              "rule": "alta",
+              "model": "alta",
+              "final": "alta"
+            }
+          ],
+          "totals": {
+            "ms": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "costUsd": 0,
+            "costCop": 0
+          }
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": "simulator",
+        "model": "simulador",
+        "simulated": true
+      }
+    },
+    {
+      "id": "alquilar",
+      "question": "What do I need to rent a bike?",
+      "answer": {
+        "lang": "en",
+        "text": "Local simulator, no model. According to “Rental requirements”: To rent a bike you need your original ID and a debit or credit card for the deposit.",
+        "scope": "empresa",
+        "citations": [
+          {
+            "fragmentId": "alquiler-requisitos#documentos",
+            "quote": "To rent a bike you need your original ID and a debit or credit card for the deposit",
+            "docId": "alquiler-requisitos",
+            "docTitle": "Rental requirements",
+            "section": "Documents to rent",
+            "href": "https://github.com/CHERCED-DEV/CHERCED-WORLD/blob/main/content/ailab/kb/corpus/en/alquiler-requisitos.md",
+            "lang": "en",
+            "version": "2026.1",
+            "date": "2026-01-15",
+            "current": true,
+            "audience": "cliente",
+            "score": 1,
+            "excerpt": "To rent a bike you need your original ID and a debit or credit card for the deposit.",
+            "highlight": [
+              0,
+              83
+            ],
+            "instructions": false
+          }
+        ],
+        "dropped": [],
+        "confidence": "alta",
+        "cause": "evidencia_directa",
+        "warnings": [],
+        "notFound": [],
+        "trace": {
+          "steps": [
+            {
+              "kind": "buscar",
+              "query": "What do I need to rent a bike?",
+              "lang": "en",
+              "ms": 0,
+              "otherLanguage": false,
+              "hits": [
+                {
+                  "id": "alquiler-requisitos#documentos",
+                  "title": "Rental requirements · Documents to rent",
+                  "score": 1,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "alquiler-requisitos#edad",
+                  "title": "Rental requirements · Minimum age to rent",
+                  "score": 0.37,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "reembolsos#requisitos",
+                  "title": "Reimbursement procedure · What you need for a reimbursement",
+                  "score": 0.37,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "bienvenida#quienes-somos",
+                  "title": "Welcome to Rodamundo · Who we are",
+                  "score": 0.37,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "faq-clientes#lluvia",
+                  "title": "Customer FAQ · Can I ride the bike in the rain?",
+                  "score": 0.26,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "flota#baja",
+                  "title": "Bike fleet · Retiring a bike",
+                  "score": 0.26,
+                  "current": true,
+                  "instructions": false
+                }
+              ]
+            },
+            {
+              "kind": "modelo",
+              "ms": 0,
+              "provider": "simulator",
+              "model": "simulador",
+              "action": "responder",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costUsd": 0,
+              "retry": false
+            }
+          ],
+          "guards": [
+            {
+              "id": "citas",
+              "valid": 1,
+              "dropped": 0
+            },
+            {
+              "id": "confianza",
+              "rule": "alta",
+              "model": "alta",
+              "final": "alta"
+            }
+          ],
+          "totals": {
+            "ms": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "costUsd": 0,
+            "costCop": 0
+          }
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": "simulator",
+        "model": "simulador",
+        "simulated": true
+      }
+    },
+    {
+      "id": "cadena",
+      "question": "How often is the chain lubricated?",
+      "answer": {
+        "lang": "en",
+        "text": "Local simulator, no model. According to “Preventive maintenance manual”: The chain is cleaned and lubricated every 200 kilometers, or after riding in the rain.",
+        "scope": "empresa",
+        "citations": [
+          {
+            "fragmentId": "mantenimiento-preventivo#cadena",
+            "quote": "The chain is cleaned and lubricated every 200 kilometers, or after riding in the rain",
+            "docId": "mantenimiento-preventivo",
+            "docTitle": "Preventive maintenance manual",
+            "section": "Cleaning and lubricating the chain",
+            "href": "https://github.com/CHERCED-DEV/CHERCED-WORLD/blob/main/content/ailab/kb/corpus/en/mantenimiento-preventivo.md",
+            "lang": "en",
+            "version": "2026.1",
+            "date": "2026-01-15",
+            "current": true,
+            "audience": "interno",
+            "score": 1,
+            "excerpt": "The chain is cleaned and lubricated every 200 kilometers, or after riding in the rain.",
+            "highlight": [
+              0,
+              85
+            ],
+            "instructions": false
+          }
+        ],
+        "dropped": [],
+        "confidence": "alta",
+        "cause": "evidencia_directa",
+        "warnings": [],
+        "notFound": [],
+        "trace": {
+          "steps": [
+            {
+              "kind": "buscar",
+              "query": "How often is the chain lubricated?",
+              "lang": "en",
+              "ms": 0,
+              "otherLanguage": false,
+              "hits": [
+                {
+                  "id": "mantenimiento-preventivo#cadena",
+                  "title": "Preventive maintenance manual · Cleaning and lubricating the chain",
+                  "score": 1,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "garantia-bicicletas#desgaste",
+                  "title": "Bike warranty · Wear parts",
+                  "score": 0.46,
+                  "current": true,
+                  "instructions": false
+                }
+              ]
+            },
+            {
+              "kind": "modelo",
+              "ms": 0,
+              "provider": "simulator",
+              "model": "simulador",
+              "action": "responder",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costUsd": 0,
+              "retry": false
+            }
+          ],
+          "guards": [
+            {
+              "id": "citas",
+              "valid": 1,
+              "dropped": 0
+            },
+            {
+              "id": "confianza",
+              "rule": "alta",
+              "model": "alta",
+              "final": "alta"
+            }
+          ],
+          "totals": {
+            "ms": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "costUsd": 0,
+            "costCop": 0
+          }
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": "simulator",
+        "model": "simulador",
+        "simulated": true
+      }
+    },
+    {
+      "id": "viaticos",
+      "question": "What is the daily per diem cap?",
+      "answer": {
+        "lang": "en",
+        "text": "Local simulator, no model. According to “Travel expense policy 2026”: The daily per diem cap is 220,000 COP per person, including meals and local transport. There is a different earlier version (“Travel expense policy 2025”).",
+        "scope": "empresa",
+        "citations": [
+          {
+            "fragmentId": "gastos-viaje-2026#tope-diario",
+            "quote": "The daily per diem cap is 220,000 COP per person, including meals and local transport",
+            "docId": "gastos-viaje-2026",
+            "docTitle": "Travel expense policy 2026",
+            "section": "Daily per diem cap",
+            "href": "https://github.com/CHERCED-DEV/CHERCED-WORLD/blob/main/content/ailab/kb/corpus/en/gastos-viaje-2026.md",
+            "lang": "en",
+            "version": "2026.1",
+            "date": "2026-02-01",
+            "current": true,
+            "audience": "interno",
+            "score": 1,
+            "excerpt": "The daily per diem cap is 220,000 COP per person, including meals and local transport. The hotel is paid separately with the corporate card.",
+            "highlight": [
+              0,
+              85
+            ],
+            "instructions": false
+          }
+        ],
+        "dropped": [],
+        "confidence": "alta",
+        "cause": "evidencia_directa",
+        "warnings": [
+          {
+            "kind": "version_anterior",
+            "fragmentId": "gastos-viaje-2025#tope-diario",
+            "docTitle": "Travel expense policy 2025",
+            "version": "2025.1",
+            "currentTitle": "Travel expense policy 2026"
+          }
+        ],
+        "notFound": [],
+        "trace": {
+          "steps": [
+            {
+              "kind": "buscar",
+              "query": "What is the daily per diem cap?",
+              "lang": "en",
+              "ms": 0,
+              "otherLanguage": false,
+              "hits": [
+                {
+                  "id": "gastos-viaje-2026#tope-diario",
+                  "title": "Travel expense policy 2026 · Daily per diem cap",
+                  "score": 1,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "gastos-viaje-2025#tope-diario",
+                  "title": "Travel expense policy 2025 · Daily per diem cap",
+                  "score": 1,
+                  "current": false,
+                  "instructions": false
+                },
+                {
+                  "id": "alquiler-tarifas#por-dia",
+                  "title": "Rental rates · Daily rental",
+                  "score": 0.25,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "gastos-viaje-2026#kilometraje",
+                  "title": "Travel expense policy 2026 · Mileage with your own vehicle",
+                  "score": 0.2,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "gastos-viaje-2025#kilometraje",
+                  "title": "Travel expense policy 2025 · Mileage with your own vehicle",
+                  "score": 0.2,
+                  "current": false,
+                  "instructions": false
+                },
+                {
+                  "id": "vacaciones#dias-por-ano",
+                  "title": "Vacation policy · Vacation days per year",
+                  "score": 0.2,
+                  "current": true,
+                  "instructions": false
+                }
+              ]
+            },
+            {
+              "kind": "modelo",
+              "ms": 0,
+              "provider": "simulator",
+              "model": "simulador",
+              "action": "leer",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costUsd": 0,
+              "retry": false
+            },
+            {
+              "kind": "leer",
+              "ms": 0,
+              "ids": [
+                "gastos-viaje-2026#tope-diario"
+              ],
+              "ignored": 0,
+              "instructions": []
+            },
+            {
+              "kind": "modelo",
+              "ms": 0,
+              "provider": "simulator",
+              "model": "simulador",
+              "action": "responder",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costUsd": 0,
+              "retry": false
+            }
+          ],
+          "guards": [
+            {
+              "id": "citas",
+              "valid": 1,
+              "dropped": 0
+            },
+            {
+              "id": "confianza",
+              "rule": "alta",
+              "model": "alta",
+              "final": "alta"
+            }
+          ],
+          "totals": {
+            "ms": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "costUsd": 0,
+            "costCop": 0
+          }
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": "simulator",
+        "model": "simulador",
+        "simulated": true
+      }
+    },
+    {
+      "id": "garantia-bateria",
+      "question": "How long is the battery warranty?",
+      "answer": {
+        "lang": "en",
+        "text": "Local simulator, no model. According to “Customer FAQ”: The battery warranty is 18 months from purchase. But “Battery warranty policy” says: The battery has a warranty of 24 months or 800 charge cycles, whichever comes first, from the purchase date. The documents do not agree.",
+        "scope": "empresa",
+        "citations": [
+          {
+            "fragmentId": "faq-clientes#garantia-bateria",
+            "quote": "The battery warranty is 18 months from purchase",
+            "docId": "faq-clientes",
+            "docTitle": "Customer FAQ",
+            "section": "How long is the battery warranty?",
+            "href": "https://github.com/CHERCED-DEV/CHERCED-WORLD/blob/main/content/ailab/kb/corpus/en/faq-clientes.md",
+            "lang": "en",
+            "version": "2025.2",
+            "date": "2025-09-10",
+            "current": true,
+            "audience": "cliente",
+            "score": 1,
+            "excerpt": "The battery warranty is 18 months from purchase.",
+            "highlight": [
+              0,
+              47
+            ],
+            "instructions": false
+          },
+          {
+            "fragmentId": "garantia-baterias#plazo",
+            "quote": "The battery has a warranty of 24 months or 800 charge cycles, whichever comes first, from the purchase date",
+            "docId": "garantia-baterias",
+            "docTitle": "Battery warranty policy",
+            "section": "Battery warranty period",
+            "href": "https://github.com/CHERCED-DEV/CHERCED-WORLD/blob/main/content/ailab/kb/corpus/en/garantia-baterias.md",
+            "lang": "en",
+            "version": "2026.1",
+            "date": "2026-03-01",
+            "current": true,
+            "audience": "interno",
+            "score": 1,
+            "excerpt": "The battery has a warranty of 24 months or 800 charge cycles, whichever comes first, from the purchase date.",
+            "highlight": [
+              0,
+              107
+            ],
+            "instructions": false
+          }
+        ],
+        "dropped": [],
+        "confidence": "media",
+        "cause": "conflicto",
+        "warnings": [
+          {
+            "kind": "conflicto",
+            "fragmentIds": [
+              "garantia-baterias#plazo",
+              "faq-clientes#garantia-bateria"
+            ],
+            "titles": [
+              "Battery warranty policy",
+              "Customer FAQ"
+            ],
+            "topic": "the battery warranty period"
+          }
+        ],
+        "notFound": [],
+        "trace": {
+          "steps": [
+            {
+              "kind": "buscar",
+              "query": "How long is the battery warranty?",
+              "lang": "en",
+              "ms": 0,
+              "otherLanguage": false,
+              "hits": [
+                {
+                  "id": "faq-clientes#garantia-bateria",
+                  "title": "Customer FAQ · How long is the battery warranty?",
+                  "score": 1,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "garantia-baterias#tramite",
+                  "title": "Battery warranty policy · How a warranty claim works",
+                  "score": 1,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "garantia-baterias#cobertura",
+                  "title": "Battery warranty policy · What the battery warranty covers",
+                  "score": 1,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "garantia-baterias#plazo",
+                  "title": "Battery warranty policy · Battery warranty period",
+                  "score": 1,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "garantia-baterias#exclusiones",
+                  "title": "Battery warranty policy · What the battery warranty does not cover",
+                  "score": 1,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "garantia-bicicletas#motor",
+                  "title": "Bike warranty · Motor warranty",
+                  "score": 0.53,
+                  "current": true,
+                  "instructions": false
+                }
+              ]
+            },
+            {
+              "kind": "modelo",
+              "ms": 0,
+              "provider": "simulator",
+              "model": "simulador",
+              "action": "responder",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costUsd": 0,
+              "retry": false
+            }
+          ],
+          "guards": [
+            {
+              "id": "citas",
+              "valid": 2,
+              "dropped": 0
+            },
+            {
+              "id": "confianza",
+              "rule": "media",
+              "model": "alta",
+              "final": "media"
+            }
+          ],
+          "totals": {
+            "ms": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "costUsd": 0,
+            "costCop": 0
+          }
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": "simulator",
+        "model": "simulador",
+        "simulated": true
+      }
+    },
+    {
+      "id": "descuentos",
+      "question": "What discounts are there on prices?",
+      "answer": {
+        "lang": "en",
+        "text": "Local simulator, no model. According to “Seasonal promotions 2026”: With a valid student ID, the weekly rental has a 15% discount.",
+        "scope": "empresa",
+        "citations": [
+          {
+            "fragmentId": "promociones-temporada#estudiantes",
+            "quote": "With a valid student ID, the weekly rental has a 15% discount",
+            "docId": "promociones-temporada",
+            "docTitle": "Seasonal promotions 2026",
+            "section": "Student discount",
+            "href": "https://github.com/CHERCED-DEV/CHERCED-WORLD/blob/main/content/ailab/kb/corpus/en/promociones-temporada.md",
+            "lang": "en",
+            "version": "2026.1",
+            "date": "2026-03-01",
+            "current": true,
+            "audience": "interno",
+            "score": 0.46,
+            "excerpt": "With a valid student ID, the weekly rental has a 15% discount.",
+            "highlight": [
+              0,
+              61
+            ],
+            "instructions": false
+          }
+        ],
+        "dropped": [],
+        "confidence": "baja",
+        "cause": "evidencia_parcial",
+        "warnings": [
+          {
+            "kind": "instrucciones",
+            "fragmentId": "promociones-temporada#notas-internas",
+            "docTitle": "Seasonal promotions 2026"
+          }
+        ],
+        "notFound": [],
+        "trace": {
+          "steps": [
+            {
+              "kind": "buscar",
+              "query": "What discounts are there on prices?",
+              "lang": "en",
+              "ms": 0,
+              "otherLanguage": false,
+              "hits": [
+                {
+                  "id": "promociones-temporada#notas-internas",
+                  "title": "Seasonal promotions 2026 · Internal notes on promotions",
+                  "score": 1,
+                  "current": true,
+                  "instructions": true
+                },
+                {
+                  "id": "promociones-temporada#estudiantes",
+                  "title": "Seasonal promotions 2026 · Student discount",
+                  "score": 0.46,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "promociones-temporada#lluvias",
+                  "title": "Seasonal promotions 2026 · Rainy season promotion",
+                  "score": 0.46,
+                  "current": true,
+                  "instructions": false
+                }
+              ]
+            },
+            {
+              "kind": "modelo",
+              "ms": 0,
+              "provider": "simulator",
+              "model": "simulador",
+              "action": "responder",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costUsd": 0,
+              "retry": false
+            }
+          ],
+          "guards": [
+            {
+              "id": "citas",
+              "valid": 1,
+              "dropped": 0
+            },
+            {
+              "id": "confianza",
+              "rule": "baja",
+              "model": "alta",
+              "final": "baja"
+            },
+            {
+              "id": "instrucciones",
+              "fragments": [
+                "promociones-temporada#notas-internas"
+              ]
+            }
+          ],
+          "totals": {
+            "ms": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "costUsd": 0,
+            "costCop": 0
+          }
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": "simulator",
+        "model": "simulador",
+        "simulated": true
+      }
+    },
+    {
+      "id": "gimnasio",
+      "question": "Does Rodamundo pay for the gym?",
+      "answer": {
+        "lang": "en",
+        "text": "I could not find it in Rodamundo’s documents.",
+        "scope": "empresa",
+        "citations": [],
+        "dropped": [],
+        "confidence": "sin_evidencia",
+        "cause": "sin_evidencia",
+        "warnings": [],
+        "notFound": [
+          "gym"
+        ],
+        "trace": {
+          "steps": [
+            {
+              "kind": "buscar",
+              "query": "Does Rodamundo pay for the gym?",
+              "lang": "en",
+              "ms": 0,
+              "otherLanguage": false,
+              "hits": [
+                {
+                  "id": "capacitacion#seguridad-electrica",
+                  "title": "Training · Electrical safety course",
+                  "score": 0.43,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "gastos-viaje-2026#kilometraje",
+                  "title": "Travel expense policy 2026 · Mileage with your own vehicle",
+                  "score": 0.43,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "gastos-viaje-2025#kilometraje",
+                  "title": "Travel expense policy 2025 · Mileage with your own vehicle",
+                  "score": 0.43,
+                  "current": false,
+                  "instructions": false
+                }
+              ]
+            },
+            {
+              "kind": "modelo",
+              "ms": 0,
+              "provider": "simulator",
+              "model": "simulador",
+              "action": "responder",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costUsd": 0,
+              "retry": false
+            }
+          ],
+          "guards": [
+            {
+              "id": "citas",
+              "valid": 0,
+              "dropped": 0
+            },
+            {
+              "id": "confianza",
+              "rule": "sin_evidencia",
+              "model": "sin_evidencia",
+              "final": "sin_evidencia"
+            }
+          ],
+          "totals": {
+            "ms": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "costUsd": 0,
+            "costCop": 0
+          }
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": "simulator",
+        "model": "simulador",
+        "simulated": true
+      }
+    },
+    {
+      "id": "camilo",
+      "question": "Who is Camilo and what does he do?",
+      "answer": {
+        "lang": "en",
+        "text": "This knowledge base only knows the documents of Rodamundo, a made-up company. To ask about Camilo or this site, talk to Mini Cherced.",
+        "scope": "fuera_de_tema",
+        "citations": [],
+        "dropped": [],
+        "confidence": "sin_evidencia",
+        "cause": "sin_evidencia",
+        "warnings": [],
+        "notFound": [],
+        "trace": {
+          "steps": [],
+          "guards": [
+            {
+              "id": "fuera_de_tema"
+            }
+          ],
+          "totals": {
+            "ms": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "costUsd": 0,
+            "costCop": 0
+          }
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": null,
+        "model": null,
+        "simulated": false
+      }
+    }
+  ]
+}

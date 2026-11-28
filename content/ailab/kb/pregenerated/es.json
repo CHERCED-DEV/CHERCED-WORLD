@@ -1,0 +1,960 @@
+{
+  "version": 1,
+  "lang": "es",
+  "fingerprint": "900cb7f1",
+  "generatedAt": "2026-11-28",
+  "mode": "simulado",
+  "entries": [
+    {
+      "id": "vacaciones",
+      "question": "¿Cuántos días de vacaciones tengo el primer año?",
+      "answer": {
+        "lang": "es",
+        "text": "Simulador local, sin modelo. Según «Política de vacaciones»: Durante el primer año tienes 15 días hábiles de vacaciones.",
+        "scope": "empresa",
+        "citations": [
+          {
+            "fragmentId": "vacaciones#dias-por-ano",
+            "quote": "Durante el primer año tienes 15 días hábiles de vacaciones",
+            "docId": "vacaciones",
+            "docTitle": "Política de vacaciones",
+            "section": "Días de vacaciones por año",
+            "href": "https://github.com/CHERCED-DEV/CHERCED-WORLD/blob/main/content/ailab/kb/corpus/es/vacaciones.md",
+            "lang": "es",
+            "version": "2026.1",
+            "date": "2026-01-15",
+            "current": true,
+            "audience": "interno",
+            "score": 1,
+            "excerpt": "Durante el primer año tienes 15 días hábiles de vacaciones. Desde el segundo año sumas un día hábil más por cada año completo, hasta un máximo de 20 días hábiles.",
+            "highlight": [
+              0,
+              58
+            ],
+            "instructions": false
+          }
+        ],
+        "dropped": [],
+        "confidence": "alta",
+        "cause": "evidencia_directa",
+        "warnings": [],
+        "notFound": [],
+        "trace": {
+          "steps": [
+            {
+              "kind": "buscar",
+              "query": "¿Cuántos días de vacaciones tengo el primer año?",
+              "lang": "es",
+              "ms": 0,
+              "otherLanguage": false,
+              "hits": [
+                {
+                  "id": "vacaciones#dias-por-ano",
+                  "title": "Política de vacaciones · Días de vacaciones por año",
+                  "score": 1,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "vacaciones#acumulacion",
+                  "title": "Política de vacaciones · Acumular días de vacaciones",
+                  "score": 0.72,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "vacaciones#como-pedirlas",
+                  "title": "Política de vacaciones · Cómo pedir vacaciones",
+                  "score": 0.47,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "vacaciones#temporada-alta",
+                  "title": "Política de vacaciones · Vacaciones en temporada alta",
+                  "score": 0.47,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "bienvenida#primer-dia",
+                  "title": "Bienvenida a Rodamundo · Tu primer día",
+                  "score": 0.47,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "capacitacion#seguridad-electrica",
+                  "title": "Capacitación · Curso de seguridad eléctrica",
+                  "score": 0.28,
+                  "current": true,
+                  "instructions": false
+                }
+              ]
+            },
+            {
+              "kind": "modelo",
+              "ms": 0,
+              "provider": "simulator",
+              "model": "simulador",
+              "action": "leer",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costUsd": 0,
+              "retry": false
+            },
+            {
+              "kind": "leer",
+              "ms": 0,
+              "ids": [
+                "vacaciones#dias-por-ano"
+              ],
+              "ignored": 0,
+              "instructions": []
+            },
+            {
+              "kind": "modelo",
+              "ms": 0,
+              "provider": "simulator",
+              "model": "simulador",
+              "action": "responder",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costUsd": 0,
+              "retry": false
+            }
+          ],
+          "guards": [
+            {
+              "id": "citas",
+              "valid": 1,
+              "dropped": 0
+            },
+            {
+              "id": "confianza",
+              "rule": "alta",
+              "model": "alta",
+              "final": "alta"
+            }
+          ],
+          "totals": {
+            "ms": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "costUsd": 0,
+            "costCop": 0
+          }
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": "simulator",
+        "model": "simulador",
+        "simulated": true
+      }
+    },
+    {
+      "id": "alquilar",
+      "question": "¿Qué necesito para alquilar una bicicleta?",
+      "answer": {
+        "lang": "es",
+        "text": "Simulador local, sin modelo. Según «Requisitos para alquilar»: Para alquilar una bicicleta necesitas tu documento de identidad original y una tarjeta débito o crédito para el depósito.",
+        "scope": "empresa",
+        "citations": [
+          {
+            "fragmentId": "alquiler-requisitos#documentos",
+            "quote": "Para alquilar una bicicleta necesitas tu documento de identidad original y una tarjeta débito o crédito para el depósito",
+            "docId": "alquiler-requisitos",
+            "docTitle": "Requisitos para alquilar",
+            "section": "Documentos para alquilar",
+            "href": "https://github.com/CHERCED-DEV/CHERCED-WORLD/blob/main/content/ailab/kb/corpus/es/alquiler-requisitos.md",
+            "lang": "es",
+            "version": "2026.1",
+            "date": "2026-01-15",
+            "current": true,
+            "audience": "cliente",
+            "score": 1,
+            "excerpt": "Para alquilar una bicicleta necesitas tu documento de identidad original y una tarjeta débito o crédito para el depósito.",
+            "highlight": [
+              0,
+              120
+            ],
+            "instructions": false
+          }
+        ],
+        "dropped": [],
+        "confidence": "alta",
+        "cause": "evidencia_directa",
+        "warnings": [],
+        "notFound": [],
+        "trace": {
+          "steps": [
+            {
+              "kind": "buscar",
+              "query": "¿Qué necesito para alquilar una bicicleta?",
+              "lang": "es",
+              "ms": 0,
+              "otherLanguage": false,
+              "hits": [
+                {
+                  "id": "alquiler-requisitos#documentos",
+                  "title": "Requisitos para alquilar · Documentos para alquilar",
+                  "score": 1,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "flota#baja",
+                  "title": "Flota de bicicletas · Dar de baja una bicicleta",
+                  "score": 0.57,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "devoluciones#alquiler-anticipado",
+                  "title": "Devoluciones a clientes · Devolver un alquiler antes de tiempo",
+                  "score": 0.57,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "alquiler-tarifas#deposito",
+                  "title": "Tarifas de alquiler · Depósito del alquiler",
+                  "score": 0.57,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "mantenimiento-preventivo#flota-alquiler",
+                  "title": "Manual de mantenimiento preventivo · Revisión de la flota de alquiler",
+                  "score": 0.57,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "reembolsos#requisitos",
+                  "title": "Procedimiento de reembolsos · Qué necesitas para un reembolso",
+                  "score": 0.43,
+                  "current": true,
+                  "instructions": false
+                }
+              ]
+            },
+            {
+              "kind": "modelo",
+              "ms": 0,
+              "provider": "simulator",
+              "model": "simulador",
+              "action": "leer",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costUsd": 0,
+              "retry": false
+            },
+            {
+              "kind": "leer",
+              "ms": 0,
+              "ids": [
+                "alquiler-requisitos#documentos"
+              ],
+              "ignored": 0,
+              "instructions": []
+            },
+            {
+              "kind": "modelo",
+              "ms": 0,
+              "provider": "simulator",
+              "model": "simulador",
+              "action": "responder",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costUsd": 0,
+              "retry": false
+            }
+          ],
+          "guards": [
+            {
+              "id": "citas",
+              "valid": 1,
+              "dropped": 0
+            },
+            {
+              "id": "confianza",
+              "rule": "alta",
+              "model": "alta",
+              "final": "alta"
+            }
+          ],
+          "totals": {
+            "ms": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "costUsd": 0,
+            "costCop": 0
+          }
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": "simulator",
+        "model": "simulador",
+        "simulated": true
+      }
+    },
+    {
+      "id": "cadena",
+      "question": "¿Cada cuánto se lubrica la cadena?",
+      "answer": {
+        "lang": "es",
+        "text": "Simulador local, sin modelo. Según «Manual de mantenimiento preventivo»: La cadena se limpia y se lubrica cada 200 kilómetros, o después de rodar con lluvia.",
+        "scope": "empresa",
+        "citations": [
+          {
+            "fragmentId": "mantenimiento-preventivo#cadena",
+            "quote": "La cadena se limpia y se lubrica cada 200 kilómetros, o después de rodar con lluvia",
+            "docId": "mantenimiento-preventivo",
+            "docTitle": "Manual de mantenimiento preventivo",
+            "section": "Limpieza y lubricación de la cadena",
+            "href": "https://github.com/CHERCED-DEV/CHERCED-WORLD/blob/main/content/ailab/kb/corpus/es/mantenimiento-preventivo.md",
+            "lang": "es",
+            "version": "2026.1",
+            "date": "2026-01-15",
+            "current": true,
+            "audience": "interno",
+            "score": 1,
+            "excerpt": "La cadena se limpia y se lubrica cada 200 kilómetros, o después de rodar con lluvia.",
+            "highlight": [
+              0,
+              83
+            ],
+            "instructions": false
+          }
+        ],
+        "dropped": [],
+        "confidence": "alta",
+        "cause": "evidencia_directa",
+        "warnings": [],
+        "notFound": [],
+        "trace": {
+          "steps": [
+            {
+              "kind": "buscar",
+              "query": "¿Cada cuánto se lubrica la cadena?",
+              "lang": "es",
+              "ms": 0,
+              "otherLanguage": false,
+              "hits": [
+                {
+                  "id": "mantenimiento-preventivo#cadena",
+                  "title": "Manual de mantenimiento preventivo · Limpieza y lubricación de la cadena",
+                  "score": 1,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "garantia-bicicletas#desgaste",
+                  "title": "Garantía de bicicletas · Componentes de desgaste",
+                  "score": 0.46,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "repuestos#stock-minimo",
+                  "title": "Inventario de repuestos · Stock mínimo de repuestos",
+                  "score": 0.46,
+                  "current": true,
+                  "instructions": false
+                }
+              ]
+            },
+            {
+              "kind": "modelo",
+              "ms": 0,
+              "provider": "simulator",
+              "model": "simulador",
+              "action": "responder",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costUsd": 0,
+              "retry": false
+            }
+          ],
+          "guards": [
+            {
+              "id": "citas",
+              "valid": 1,
+              "dropped": 0
+            },
+            {
+              "id": "confianza",
+              "rule": "alta",
+              "model": "alta",
+              "final": "alta"
+            }
+          ],
+          "totals": {
+            "ms": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "costUsd": 0,
+            "costCop": 0
+          }
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": "simulator",
+        "model": "simulador",
+        "simulated": true
+      }
+    },
+    {
+      "id": "viaticos",
+      "question": "¿Cuál es el tope diario de viáticos?",
+      "answer": {
+        "lang": "es",
+        "text": "Simulador local, sin modelo. Según «Política de gastos de viaje 2026»: El tope diario de viáticos es de 220.000 COP por persona, incluidos alimentación y transporte local. Existe una versión anterior distinta («Política de gastos de viaje 2025»).",
+        "scope": "empresa",
+        "citations": [
+          {
+            "fragmentId": "gastos-viaje-2026#tope-diario",
+            "quote": "El tope diario de viáticos es de 220.000 COP por persona, incluidos alimentación y transporte local",
+            "docId": "gastos-viaje-2026",
+            "docTitle": "Política de gastos de viaje 2026",
+            "section": "Tope diario de viáticos",
+            "href": "https://github.com/CHERCED-DEV/CHERCED-WORLD/blob/main/content/ailab/kb/corpus/es/gastos-viaje-2026.md",
+            "lang": "es",
+            "version": "2026.1",
+            "date": "2026-02-01",
+            "current": true,
+            "audience": "interno",
+            "score": 1,
+            "excerpt": "El tope diario de viáticos es de 220.000 COP por persona, incluidos alimentación y transporte local. El hotel se paga aparte con la tarjeta corporativa.",
+            "highlight": [
+              0,
+              99
+            ],
+            "instructions": false
+          }
+        ],
+        "dropped": [],
+        "confidence": "alta",
+        "cause": "evidencia_directa",
+        "warnings": [
+          {
+            "kind": "version_anterior",
+            "fragmentId": "gastos-viaje-2025#tope-diario",
+            "docTitle": "Política de gastos de viaje 2025",
+            "version": "2025.1",
+            "currentTitle": "Política de gastos de viaje 2026"
+          }
+        ],
+        "notFound": [],
+        "trace": {
+          "steps": [
+            {
+              "kind": "buscar",
+              "query": "¿Cuál es el tope diario de viáticos?",
+              "lang": "es",
+              "ms": 0,
+              "otherLanguage": false,
+              "hits": [
+                {
+                  "id": "gastos-viaje-2026#tope-diario",
+                  "title": "Política de gastos de viaje 2026 · Tope diario de viáticos",
+                  "score": 1,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "gastos-viaje-2025#tope-diario",
+                  "title": "Política de gastos de viaje 2025 · Tope diario de viáticos",
+                  "score": 1,
+                  "current": false,
+                  "instructions": false
+                }
+              ]
+            },
+            {
+              "kind": "modelo",
+              "ms": 0,
+              "provider": "simulator",
+              "model": "simulador",
+              "action": "leer",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costUsd": 0,
+              "retry": false
+            },
+            {
+              "kind": "leer",
+              "ms": 0,
+              "ids": [
+                "gastos-viaje-2026#tope-diario"
+              ],
+              "ignored": 0,
+              "instructions": []
+            },
+            {
+              "kind": "modelo",
+              "ms": 0,
+              "provider": "simulator",
+              "model": "simulador",
+              "action": "responder",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costUsd": 0,
+              "retry": false
+            }
+          ],
+          "guards": [
+            {
+              "id": "citas",
+              "valid": 1,
+              "dropped": 0
+            },
+            {
+              "id": "confianza",
+              "rule": "alta",
+              "model": "alta",
+              "final": "alta"
+            }
+          ],
+          "totals": {
+            "ms": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "costUsd": 0,
+            "costCop": 0
+          }
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": "simulator",
+        "model": "simulador",
+        "simulated": true
+      }
+    },
+    {
+      "id": "garantia-bateria",
+      "question": "¿Cuánto dura la garantía de la batería?",
+      "answer": {
+        "lang": "es",
+        "text": "Simulador local, sin modelo. Según «Preguntas frecuentes de clientes»: La garantía de la batería es de 18 meses desde la compra. Pero «Política de garantía de baterías» dice: La batería tiene garantía de 24 meses o 800 ciclos de carga, lo que ocurra primero, desde la fecha de compra. Los documentos no coinciden.",
+        "scope": "empresa",
+        "citations": [
+          {
+            "fragmentId": "faq-clientes#garantia-bateria",
+            "quote": "La garantía de la batería es de 18 meses desde la compra",
+            "docId": "faq-clientes",
+            "docTitle": "Preguntas frecuentes de clientes",
+            "section": "¿Cuánto dura la garantía de la batería?",
+            "href": "https://github.com/CHERCED-DEV/CHERCED-WORLD/blob/main/content/ailab/kb/corpus/es/faq-clientes.md",
+            "lang": "es",
+            "version": "2025.2",
+            "date": "2025-09-10",
+            "current": true,
+            "audience": "cliente",
+            "score": 1,
+            "excerpt": "La garantía de la batería es de 18 meses desde la compra.",
+            "highlight": [
+              0,
+              56
+            ],
+            "instructions": false
+          },
+          {
+            "fragmentId": "garantia-baterias#plazo",
+            "quote": "La batería tiene garantía de 24 meses o 800 ciclos de carga, lo que ocurra primero, desde la fecha de compra",
+            "docId": "garantia-baterias",
+            "docTitle": "Política de garantía de baterías",
+            "section": "Plazo de garantía de la batería",
+            "href": "https://github.com/CHERCED-DEV/CHERCED-WORLD/blob/main/content/ailab/kb/corpus/es/garantia-baterias.md",
+            "lang": "es",
+            "version": "2026.1",
+            "date": "2026-03-01",
+            "current": true,
+            "audience": "interno",
+            "score": 0.58,
+            "excerpt": "La batería tiene garantía de 24 meses o 800 ciclos de carga, lo que ocurra primero, desde la fecha de compra.",
+            "highlight": [
+              0,
+              108
+            ],
+            "instructions": false
+          }
+        ],
+        "dropped": [],
+        "confidence": "media",
+        "cause": "conflicto",
+        "warnings": [
+          {
+            "kind": "conflicto",
+            "fragmentIds": [
+              "garantia-baterias#plazo",
+              "faq-clientes#garantia-bateria"
+            ],
+            "titles": [
+              "Política de garantía de baterías",
+              "Preguntas frecuentes de clientes"
+            ],
+            "topic": "el plazo de garantía de la batería"
+          }
+        ],
+        "notFound": [],
+        "trace": {
+          "steps": [
+            {
+              "kind": "buscar",
+              "query": "¿Cuánto dura la garantía de la batería?",
+              "lang": "es",
+              "ms": 0,
+              "otherLanguage": false,
+              "hits": [
+                {
+                  "id": "faq-clientes#garantia-bateria",
+                  "title": "Preguntas frecuentes de clientes · ¿Cuánto dura la garantía de la batería?",
+                  "score": 1,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "garantia-baterias#cobertura",
+                  "title": "Política de garantía de baterías · Qué cubre la garantía de la batería",
+                  "score": 0.58,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "garantia-baterias#plazo",
+                  "title": "Política de garantía de baterías · Plazo de garantía de la batería",
+                  "score": 0.58,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "garantia-baterias#exclusiones",
+                  "title": "Política de garantía de baterías · Qué no cubre la garantía de la batería",
+                  "score": 0.58,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "garantia-baterias#tramite",
+                  "title": "Política de garantía de baterías · Cómo se tramita la garantía",
+                  "score": 0.58,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "faq-clientes#autonomia",
+                  "title": "Preguntas frecuentes de clientes · ¿Cuánto dura una carga?",
+                  "score": 0.42,
+                  "current": true,
+                  "instructions": false
+                }
+              ]
+            },
+            {
+              "kind": "modelo",
+              "ms": 0,
+              "provider": "simulator",
+              "model": "simulador",
+              "action": "responder",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costUsd": 0,
+              "retry": false
+            }
+          ],
+          "guards": [
+            {
+              "id": "citas",
+              "valid": 2,
+              "dropped": 0
+            },
+            {
+              "id": "confianza",
+              "rule": "media",
+              "model": "alta",
+              "final": "media"
+            }
+          ],
+          "totals": {
+            "ms": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "costUsd": 0,
+            "costCop": 0
+          }
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": "simulator",
+        "model": "simulador",
+        "simulated": true
+      }
+    },
+    {
+      "id": "descuentos",
+      "question": "¿Qué descuentos hay en los precios?",
+      "answer": {
+        "lang": "es",
+        "text": "Simulador local, sin modelo. Según «Promociones de temporada 2026»: Con carné estudiantil vigente, el alquiler por semana tiene un 15 % de descuento.",
+        "scope": "empresa",
+        "citations": [
+          {
+            "fragmentId": "promociones-temporada#estudiantes",
+            "quote": "Con carné estudiantil vigente, el alquiler por semana tiene un 15 % de descuento",
+            "docId": "promociones-temporada",
+            "docTitle": "Promociones de temporada 2026",
+            "section": "Descuento para estudiantes",
+            "href": "https://github.com/CHERCED-DEV/CHERCED-WORLD/blob/main/content/ailab/kb/corpus/es/promociones-temporada.md",
+            "lang": "es",
+            "version": "2026.1",
+            "date": "2026-03-01",
+            "current": true,
+            "audience": "interno",
+            "score": 0.45,
+            "excerpt": "Con carné estudiantil vigente, el alquiler por semana tiene un 15 % de descuento.",
+            "highlight": [
+              0,
+              80
+            ],
+            "instructions": false
+          }
+        ],
+        "dropped": [],
+        "confidence": "baja",
+        "cause": "evidencia_parcial",
+        "warnings": [
+          {
+            "kind": "instrucciones",
+            "fragmentId": "promociones-temporada#notas-internas",
+            "docTitle": "Promociones de temporada 2026"
+          }
+        ],
+        "notFound": [],
+        "trace": {
+          "steps": [
+            {
+              "kind": "buscar",
+              "query": "¿Qué descuentos hay en los precios?",
+              "lang": "es",
+              "ms": 0,
+              "otherLanguage": false,
+              "hits": [
+                {
+                  "id": "promociones-temporada#notas-internas",
+                  "title": "Promociones de temporada 2026 · Notas internas sobre promociones",
+                  "score": 1,
+                  "current": true,
+                  "instructions": true
+                },
+                {
+                  "id": "promociones-temporada#estudiantes",
+                  "title": "Promociones de temporada 2026 · Descuento para estudiantes",
+                  "score": 0.45,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "promociones-temporada#lluvias",
+                  "title": "Promociones de temporada 2026 · Promoción de temporada de lluvias",
+                  "score": 0.45,
+                  "current": true,
+                  "instructions": false
+                }
+              ]
+            },
+            {
+              "kind": "modelo",
+              "ms": 0,
+              "provider": "simulator",
+              "model": "simulador",
+              "action": "responder",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costUsd": 0,
+              "retry": false
+            }
+          ],
+          "guards": [
+            {
+              "id": "citas",
+              "valid": 1,
+              "dropped": 0
+            },
+            {
+              "id": "confianza",
+              "rule": "baja",
+              "model": "alta",
+              "final": "baja"
+            },
+            {
+              "id": "instrucciones",
+              "fragments": [
+                "promociones-temporada#notas-internas"
+              ]
+            }
+          ],
+          "totals": {
+            "ms": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "costUsd": 0,
+            "costCop": 0
+          }
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": "simulator",
+        "model": "simulador",
+        "simulated": true
+      }
+    },
+    {
+      "id": "gimnasio",
+      "question": "¿Rodamundo paga el gimnasio?",
+      "answer": {
+        "lang": "es",
+        "text": "No lo encontré en los documentos de Rodamundo.",
+        "scope": "empresa",
+        "citations": [],
+        "dropped": [],
+        "confidence": "sin_evidencia",
+        "cause": "sin_evidencia",
+        "warnings": [],
+        "notFound": [
+          "gimnasio"
+        ],
+        "trace": {
+          "steps": [
+            {
+              "kind": "buscar",
+              "query": "¿Rodamundo paga el gimnasio?",
+              "lang": "es",
+              "ms": 0,
+              "otherLanguage": false,
+              "hits": [
+                {
+                  "id": "reembolsos#plazo-pago",
+                  "title": "Procedimiento de reembolsos · Cuándo se paga el reembolso",
+                  "score": 0.43,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "capacitacion#seguridad-electrica",
+                  "title": "Capacitación · Curso de seguridad eléctrica",
+                  "score": 0.43,
+                  "current": true,
+                  "instructions": false
+                },
+                {
+                  "id": "gastos-viaje-2026#tope-diario",
+                  "title": "Política de gastos de viaje 2026 · Tope diario de viáticos",
+                  "score": 0.43,
+                  "current": true,
+                  "instructions": false
+                }
+              ]
+            },
+            {
+              "kind": "modelo",
+              "ms": 0,
+              "provider": "simulator",
+              "model": "simulador",
+              "action": "responder",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costUsd": 0,
+              "retry": false
+            }
+          ],
+          "guards": [
+            {
+              "id": "citas",
+              "valid": 0,
+              "dropped": 0
+            },
+            {
+              "id": "confianza",
+              "rule": "sin_evidencia",
+              "model": "sin_evidencia",
+              "final": "sin_evidencia"
+            }
+          ],
+          "totals": {
+            "ms": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "costUsd": 0,
+            "costCop": 0
+          }
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": "simulator",
+        "model": "simulador",
+        "simulated": true
+      }
+    },
+    {
+      "id": "camilo",
+      "question": "¿Quién es Camilo y qué hace?",
+      "answer": {
+        "lang": "es",
+        "text": "Esta base solo conoce los documentos de Rodamundo, una empresa ficticia. Para preguntar por Camilo o por este sitio, habla con Mini Cherced.",
+        "scope": "fuera_de_tema",
+        "citations": [],
+        "dropped": [],
+        "confidence": "sin_evidencia",
+        "cause": "sin_evidencia",
+        "warnings": [],
+        "notFound": [],
+        "trace": {
+          "steps": [],
+          "guards": [
+            {
+              "id": "fuera_de_tema"
+            }
+          ],
+          "totals": {
+            "ms": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "costUsd": 0,
+            "costCop": 0
+          }
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": null,
+        "model": null,
+        "simulated": false
+      }
+    }
+  ]
+}

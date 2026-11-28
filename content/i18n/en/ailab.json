@@ -661,5 +661,8 @@
   "ailab.a12.privacy": "Recorded runs send nothing. If you run your request live with your account, it goes to Google (Gemini), Anthropic (Claude) and OpenAI, and I ask you first. This site stores neither your request, nor the spec, nor your decision.",
   "ailab.a11.title": "Cotejo: spec reviewer",
   "ailab.a11.summary": "It checks a spec against itself without spending a single token: contradictions, duplicates, vague terms, broken references and requirements the site probably already has, each with its evidence and how to refute it. With the sample you see its precision and recall live.",
-  "ailab.a11.privacy": "Your spec is analyzed in a worker in your browser and never leaves your device. The deterministic layer downloads nothing; the embeddings (118 MB) and the NLI (339 MB in Spanish or 87 MB in English) come from huggingface.co only if you give permission."
+  "ailab.a11.privacy": "Your spec is analyzed in a worker in your browser and never leaves your device. The deterministic layer downloads nothing; the embeddings (118 MB) and the NLI (339 MB in Spanish or 87 MB in English) come from huggingface.co only if you give permission.",
+  "ailab.k1.title": "Honest knowledge base",
+  "ailab.k1.summary": "Ask Rodamundo, a made-up company, about its policies and procedures. Every answer brings the exact source, the confidence with its cause and what it did not find; if the documents do not say it, it does not make it up. Try to fool it and open the glass box.",
+  "ailab.k1.privacy": "The suggested questions already have their pregenerated answer and send nothing. If you write your own with your account, it goes with the fragments found to Google (Gemini), Anthropic (Claude) or OpenAI, whichever is available, and I ask you first. This site does not store your question: it only counts how many you ask per day."
 }
