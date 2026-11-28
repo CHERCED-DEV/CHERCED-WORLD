@@ -9,7 +9,7 @@ import { checkRule } from './discounts'
 import { formatCop } from './format'
 import { detectContact, maskText } from './mask'
 import { allowedFigures, guardMoney } from './money-guard'
-import { portMessages, systemPrompt } from './prompt'
+import { afterHoursNote, portMessages, systemPrompt } from './prompt'
 import { quoteFigures, verifyQuote } from './quote'
 import {
   PYME_MAX_CALLS_PER_STEP,
@@ -217,8 +217,9 @@ export async function runTurn(request: PymeTurnRequest, deps: TurnDeps): Promise
   if (state.newPending.length) {
     notices.add('pending')
     if (!mentionsPending(text)) text = `${text} ${PYME_MESSAGES.pendingNote[lang]}`
-    if (request.afterHours && !text.includes(PYME_MESSAGES.afterHoursNote[lang])) {
-      text = `${text} ${PYME_MESSAGES.afterHoursNote[lang]}`
+    const note = afterHoursNote(today, lang)
+    if (request.afterHours && !text.includes(note)) {
+      text = `${text} ${note}`
       addGuard(trace, { id: 'fuera-de-horario', outcome: 'aviso', detail: lang === 'es' ? 'fuera de horario: el dueño aprueba mañana desde las 8 a. m.; las reglas no cambian' : 'after hours: the owner approves tomorrow from 8 a.m.; the rules do not change' })
     }
   }

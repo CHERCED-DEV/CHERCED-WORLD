@@ -283,7 +283,7 @@ function quoteFlow(input: SimInput, parsed: Parsed): SimStep {
   }
   const quote = latestQuote(state)!
   if (steps.length === 1) return { calls: [{ name: 'ver_disponibilidad', args: { fecha: quote.fecha, zona: zoneArg(quote) } }] }
-  return { reply: quoteReply(quote, freeFrom(steps.flat()), lang) }
+  return { reply: `${afterHoursPrefix(lang, input.afterHours)}${quoteReply(quote, freeFrom(steps.flat()), lang)}` }
 }
 
 function sameZone(text: string | null, quote: Cotizacion): boolean {

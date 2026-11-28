@@ -111,7 +111,8 @@ describe('H5: fuera de horario (FR-5012)', () => {
     expect(quote.quote?.totalCop).toBe(74_000)
     const reply = await chat.say(ACCEPT)
     expect(reply.newPending).toHaveLength(2)
-    expect(reply.reply).toContain(PYME_MESSAGES.afterHoursNote.es)
+    expect(reply.reply).toContain('fuera de horario (atendemos de lunes a sábado, de 8:00 a. m. a 6:00 p. m.)')
+    expect(reply.reply).toContain('el dueño revisa lo pendiente el lunes desde las 8 a. m.')
     expect(reply.trace.guards.find((guard) => guard.id === 'fuera-de-horario')).toMatchObject({ outcome: 'aviso' })
   })
 

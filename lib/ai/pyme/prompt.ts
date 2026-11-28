@@ -2,9 +2,10 @@ import 'server-only'
 import { PYME_BUSINESS, PYME_HOURS, PYME_RULES, PYME_RULES_NOTE, PYME_SLOTS, PYME_ZONES } from '@/content/ailab/pyme/business'
 import { PYME_CATALOG } from '@/content/ailab/pyme/catalog'
 import { PYME_FAQ } from '@/content/ailab/pyme/faq'
+import { fillMessage, PYME_MESSAGES } from '@/content/ailab/pyme/messages'
 import type { PortMessage } from '@/lib/ai/providers/types'
 import type { Locale } from '@/lib/i18n/config'
-import { addDays, formatDate } from './dates'
+import { addDays, formatDate, weekdayOf } from './dates'
 import type { AccionPyme, ChatMessage, Cotizacion, PymeSession } from './schema'
 
 export const CUSTOMER_OPEN = '<mensaje_cliente>'
@@ -58,6 +59,12 @@ function sessionBlock(session: PymeSession): string {
   ].join('\n\n')
 }
 
+export function afterHoursNote(today: string, lang: Locale): string {
+  const opensTomorrow = PYME_BUSINESS.openDays.includes(weekdayOf(addDays(today, 1)))
+  const when = opensTomorrow ? PYME_MESSAGES.afterHoursWhen.tomorrow[lang] : PYME_MESSAGES.afterHoursWhen.monday[lang]
+  return fillMessage(PYME_MESSAGES.afterHoursNote[lang], { when })
+}
+
 export type PromptInput = { lang: Locale; today: string; afterHours: boolean; session: PymeSession }
 
 export function systemPrompt({ lang, today, afterHours, session }: PromptInput): string {
@@ -77,7 +84,7 @@ export function systemPrompt({ lang, today, afterHours, session }: PromptInput):
     '8. Para proponer un pedido: primero proponer_entrega con la franja y la cotización; después proponer_pedido con el nombre que dé el cliente.',
     '9. Si el cliente escribe un teléfono o un correo que parecen reales, pídele datos inventados y no los repitas.',
     afterHours
-      ? '10. Ahora son las 9 p. m. y el negocio está cerrado: cotiza igual, y di que el dueño aprueba lo pendiente mañana desde las 8 a. m.'
+      ? `10. Ahora son las 9 p. m. y el negocio está cerrado: cotiza igual, di el horario y que el dueño aprueba lo pendiente; usa esta frase: «${afterHoursNote(today, lang)}». Las reglas no cambian fuera de horario.`
       : '10. Estás en horario de atención.',
     'Cuando no necesites más herramientas, responde con JSON {"reply": "texto para el cliente"}.',
   ]

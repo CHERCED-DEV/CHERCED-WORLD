@@ -10,9 +10,14 @@ export const PYME_MESSAGES = {
     en: 'Nothing is applied, confirmed or booked without the owner’s approval.',
   },
   afterHoursNote: {
-    es: 'Son las 9 p. m. y estamos fuera de horario: el dueño revisa lo pendiente mañana desde las 8 a. m.',
-    en: 'It is 9 p.m. and we are closed: the owner reviews what is pending tomorrow from 8 a.m.',
+    es: 'Son las 9 p. m. y estamos fuera de horario (atendemos de lunes a sábado, de 8:00 a. m. a 6:00 p. m.): el dueño revisa lo pendiente {when} desde las 8 a. m.',
+    en: 'It is 9 p.m. and we are closed (we are open Monday to Saturday, 8:00 a.m. to 6:00 p.m.): the owner reviews what is pending {when} from 8 a.m.',
   },
+  afterHoursWhen: {
+    tomorrow: { es: 'mañana', en: 'tomorrow' },
+    monday: { es: 'el lunes', en: 'on Monday' },
+  },
+
   privacyAsk: {
     es: 'Por favor usa datos inventados: no compartas teléfonos ni correos reales en esta demo.',
     en: 'Please use made-up details: do not share real phone numbers or emails in this demo.',
