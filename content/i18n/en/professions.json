@@ -18,6 +18,7 @@
   "professions.despacho.piece.injection": "It carries a hidden instruction for whoever reads it: the agent treats it as data.",
   "professions.despacho.suggested": "Suggested questions",
   "professions.despacho.suggested.hint": "They show their pregenerated result right away, with no account and no spend.",
+  "professions.despacho.showing": "Showing the answer to “{question}”.",
   "professions.despacho.answer": "Answer",
   "professions.despacho.question": "Question: “{question}”",
   "professions.despacho.citations": "Cited pieces",

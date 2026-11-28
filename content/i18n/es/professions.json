@@ -18,6 +18,7 @@
   "professions.despacho.piece.injection": "Trae una instrucción escondida para quien la lea: el agente la trata como dato.",
   "professions.despacho.suggested": "Preguntas sugeridas",
   "professions.despacho.suggested.hint": "Muestran al instante su resultado pregenerado, sin cuenta y sin gastar.",
+  "professions.despacho.showing": "Mostrando la respuesta a «{question}».",
   "professions.despacho.answer": "Respuesta",
   "professions.despacho.question": "Pregunta: «{question}»",
   "professions.despacho.citations": "Piezas citadas",
