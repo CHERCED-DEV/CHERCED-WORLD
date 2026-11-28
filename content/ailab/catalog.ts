@@ -1247,7 +1247,72 @@ const A12: LabExperiment = {
   code: null,
 }
 
-export const labCatalog: readonly LabExperiment[] = [V5, V6, A6, A9, A7, A8, P1, V1, V2, V3, V4, A2, A3, A5, R1, A4, A10, J1, J2, A11, A12]
+const K1: LabExperiment = {
+  id: 'K1',
+  theme: 'agents',
+  title: copy('ailab.k1.title'),
+  summary: copy('ailab.k1.summary'),
+  status: 'experiment',
+  runsIn: 'providers',
+  inputs: ['text'],
+  session: { activity: 'search', minutes: 2 },
+  poweredBy: { es: 'La búsqueda del sitio, más Gemini, Claude u OpenAI por el puerto', en: 'The site search, plus Gemini, Claude or OpenAI through the port' },
+  limit: { uses: 10, per: 'day' },
+  downloads: [],
+  privacy: copy('ailab.k1.privacy'),
+  flow: [
+    {
+      es: 'Eliges una pregunta sugerida sobre Rodamundo, una empresa ficticia que alquila y repara bicicletas eléctricas, y ves al instante su respuesta pregenerada; con cuenta escribes la tuya',
+      en: 'You pick a suggested question about Rodamundo, a made-up company that rents and repairs e-bikes, and instantly see its pregenerated answer; with an account you write your own',
+    },
+    {
+      es: 'El agente busca en los documentos, lee solo los fragmentos que necesita y responde con citas. El servidor descarta toda cita que no esté literal en su fragmento y calcula la confianza con reglas',
+      en: 'The agent searches the documents, reads only the fragments it needs and answers with quotes. The server drops any quote that is not verbatim in its fragment and computes the confidence with rules',
+    },
+    {
+      es: '«Cómo respondió» abre la caja de cristal: búsqueda con puntajes, fragmentos leídos, guardas, proveedor, tokens y costo. Las preguntas trampa intentan engañarla, y tu propio cliente se conecta al mismo corpus por MCP',
+      en: '“How it answered” opens the glass box: search with scores, fragments read, guards, provider, tokens and cost. The trick questions try to fool it, and your own client connects to the same corpus over MCP',
+    },
+  ],
+  adrCards: [
+    {
+      decision: { es: 'La confianza la pone el servidor, no el modelo', en: 'The server sets the confidence, not the model' },
+      why: {
+        es: 'Sale de reglas sobre las citas que sobreviven: cuántas son, su puntaje de búsqueda, si su documento está vigente y si choca con otro. El modelo puede proponer una confianza menor, nunca una mayor, y eso se puede probar.',
+        en: 'It comes from rules over the quotes that survive: how many there are, their search score, whether their document is current and whether it clashes with another. The model may propose a lower confidence, never a higher one, and that can be tested.',
+      },
+      tradeoff: {
+        es: 'Las reglas son gruesas: una buena respuesta con una sola cita de puntaje bajo queda en «media».',
+        en: 'The rules are coarse: a good answer with a single low-score quote stays at “medium”.',
+      },
+    },
+    {
+      decision: { es: 'Una cita que no está literal en su fragmento se descarta', en: 'A quote that is not verbatim in its fragment is dropped' },
+      why: {
+        es: 'Inventar con fuente es la forma más común de inventar. El servidor compara cada frase citada con su fragmento, sin tildes ni mayúsculas, y si no queda ninguna válida la respuesta pasa a «sin evidencia».',
+        en: 'Making things up with a source is the most common way to make things up. The server checks each quoted phrase against its fragment, ignoring accents and case, and if none survives the answer becomes “no evidence”.',
+      },
+      tradeoff: {
+        es: 'También caen las paráfrasis honestas; por eso el prompt pide frases exactas y cortas, y hay un reintento.',
+        en: 'Honest paraphrases fall too; that is why the prompt asks for short exact phrases, and there is one retry.',
+      },
+    },
+    {
+      decision: { es: 'Búsqueda léxica del sitio, sin embeddings', en: 'The site’s lexical search, no embeddings' },
+      why: {
+        es: 'Es el buscador que ya tiene el sitio: sin dependencias, sin base vectorial, en milisegundos y determinista para las evals.',
+        en: 'It is the search the site already has: no dependencies, no vector database, milliseconds, and deterministic for the evals.',
+      },
+      tradeoff: {
+        es: 'Falla con sinónimos lejanos. Los documentos se titulan bien y las evals miden si alcanza.',
+        en: 'It misses distant synonyms. The documents have good titles and the evals measure whether it is enough.',
+      },
+    },
+  ],
+  code: null,
+}
+
+export const labCatalog: readonly LabExperiment[] = [V5, V6, A6, A9, A7, A8, P1, V1, V2, V3, V4, A2, A3, A5, R1, A4, A10, J1, J2, A11, A12, K1]
 
 export function labExperiment(id: LabExperimentId): LabExperiment {
   const experiment = labCatalog.find((item) => item.id === id)
