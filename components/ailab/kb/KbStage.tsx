@@ -4,6 +4,7 @@ import { useId, useState } from 'react'
 import type { LabDemoProps } from '@/components/ailab/shell/types'
 import { Button } from '@/components/ui/Button'
 import { KB_PREGENERATED, type KbPregenerated } from '@/content/ailab/kb/pregenerated'
+import { kbNaive } from '@/content/ailab/kb/naive'
 import { KB_SUGGESTED } from '@/content/ailab/kb/suggested'
 import type { KbAnswer } from '@/lib/ai/kb/types'
 import type { Locale } from '@/lib/i18n/config'
@@ -11,6 +12,7 @@ import { kbDate, kbText, type KbText } from './copy'
 import { KbAnswerView } from './KbAnswerView'
 import { KbLive } from './KbLive'
 import { McpConnect } from './McpConnect'
+import { NaiveCompare } from './NaiveCompare'
 import styles from './KbStage.module.scss'
 
 function runNote(file: KbPregenerated, answer: KbAnswer, lang: Locale, text: KbText): string {
@@ -67,7 +69,9 @@ export function KbView({ lang, pregenerated = KB_PREGENERATED }: KbViewProps) {
               {runNote(file, entry.answer, lang, text)}
             </p>
           }
-        />
+        >
+          <NaiveCompare lang={lang} naive={kbNaive(entry.id) ?? null} answer={entry.answer} />
+        </KbAnswerView>
       ) : null}
       <KbLive lang={lang} onAnswer={(answer, question) => setLive({ answer, question })} />
       <McpConnect lang={lang} />
