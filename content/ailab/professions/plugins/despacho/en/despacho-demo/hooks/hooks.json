@@ -1,0 +1,16 @@
+{
+  "description": "After writing or editing a draft, checks that it cites only pieces of the case and no statutes or legal deadlines.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/check-citations.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "obra-demo",
+  "version": "0.1.0",
+  "description": "Plugin de demostración, con una bitácora inventada: ayuda a un ingeniero a pasar la bitácora de obra a cantidades sin errores de unidades, con las cuentas en código y precios de ejemplo.",
+  "author": {
+    "name": "Camilo Hernández"
+  },
+  "keywords": ["demostracion", "obra", "bitacora"]
+}

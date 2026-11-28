@@ -1,0 +1,9 @@
+{
+  "name": "despacho-demo",
+  "version": "0.1.0",
+  "description": "Plugin de demostración, con un caso inventado: ayuda a una abogada a ordenar el material de un caso, con cada hecho atado a su prueba, cada fecha con su certeza y sin responder derecho de memoria.",
+  "author": {
+    "name": "Camilo Hernández"
+  },
+  "keywords": ["demostracion", "despacho", "caso-ficticio"]
+}
