@@ -41,6 +41,13 @@ const GATES_RUN: Budget = {
   ],
 }
 
+const DESPACHO_QUESTION: Budget = {
+  model: GEMINI_MODELS.text,
+  input: { text: 7000 },
+  output: { text: 800 },
+  also: [{ model: GEMINI_MODELS.text, input: { text: 500 }, output: { text: 100 } }],
+}
+
 export const TYPICAL_USE: Record<string, Budget> = {
   V5: { model: GEMINI_MODELS.live, input: { text: 9000, audio: 6000 }, output: { text: 1200, audio: 6000 } },
   A6: { model: GEMINI_MODELS.text, input: { text: 7000 }, output: { text: 1800 } },
@@ -63,6 +70,9 @@ export const TYPICAL_USE: Record<string, Budget> = {
   A10: ARENA_COMPARISON,
   gates: GATES_RUN,
   A12: GATES_RUN,
+  despacho: DESPACHO_QUESTION,
+  obra: { model: GEMINI_MODELS.text, input: { text: 1500 }, output: { text: 400 } },
+  O1: DESPACHO_QUESTION,
 }
 
 function budgetCostUsd(budget: Budget): number | null {

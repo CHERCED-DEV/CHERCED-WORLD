@@ -661,5 +661,8 @@
   "ailab.a12.privacy": "Las corridas grabadas no envían nada. Si corres tu pedido en vivo con tu cuenta, va a Google (Gemini), Anthropic (Claude) y OpenAI, y te lo pregunto antes. Este sitio no guarda ni tu pedido, ni la spec, ni tu decisión.",
   "ailab.a11.title": "Cotejo: revisor de specs",
   "ailab.a11.summary": "Confronta una spec consigo misma sin gastar un token: contradicciones, duplicados, términos vagos, referencias rotas y requisitos que el sitio probablemente ya tiene, cada uno con su evidencia y cómo refutarlo. Con la muestra ves en vivo su precisión y su recall.",
-  "ailab.a11.privacy": "Tu spec se analiza en un worker de tu navegador y no sale de tu dispositivo. La capa determinista no descarga nada; los embeddings (118 MB) y el NLI (339 MB en español u 87 MB en inglés) se bajan de huggingface.co solo si das permiso."
+  "ailab.a11.privacy": "Tu spec se analiza en un worker de tu navegador y no sale de tu dispositivo. La capa determinista no descarga nada; los embeddings (118 MB) y el NLI (339 MB en español u 87 MB en inglés) se bajan de huggingface.co solo si das permiso.",
+  "ailab.o1.title": "Oficios con agente: Despacho y Obra",
+  "ailab.o1.summary": "Las dos vitrinas de la A4, con un agente encima. Al caso ficticio de la abogada le preguntas y responde citando sus piezas, sin responder derecho de memoria; al ingeniero le dictas la bitácora como se habla y Python saca las cantidades y el costo. Cada oficio trae su plugin, su MCP y sus evals.",
+  "ailab.o1.privacy": "Las preguntas y las entradas sugeridas no envían nada. Si escribes la tuya con tu cuenta, el texto va a Google (Gemini), Anthropic (Claude) u OpenAI, y te lo pregunto antes; este sitio no lo guarda. El estimado de Obra corre en tu navegador con Pyodide y numpy, que se bajan de cdn.jsdelivr.net solo si das permiso. Todo el material es inventado."
 }

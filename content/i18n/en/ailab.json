@@ -661,5 +661,8 @@
   "ailab.a12.privacy": "Recorded runs send nothing. If you run your request live with your account, it goes to Google (Gemini), Anthropic (Claude) and OpenAI, and I ask you first. This site stores neither your request, nor the spec, nor your decision.",
   "ailab.a11.title": "Cotejo: spec reviewer",
   "ailab.a11.summary": "It checks a spec against itself without spending a single token: contradictions, duplicates, vague terms, broken references and requirements the site probably already has, each with its evidence and how to refute it. With the sample you see its precision and recall live.",
-  "ailab.a11.privacy": "Your spec is analyzed in a worker in your browser and never leaves your device. The deterministic layer downloads nothing; the embeddings (118 MB) and the NLI (339 MB in Spanish or 87 MB in English) come from huggingface.co only if you give permission."
+  "ailab.a11.privacy": "Your spec is analyzed in a worker in your browser and never leaves your device. The deterministic layer downloads nothing; the embeddings (118 MB) and the NLI (339 MB in Spanish or 87 MB in English) come from huggingface.co only if you give permission.",
+  "ailab.o1.title": "Trades with an agent: Despacho and Obra",
+  "ailab.o1.summary": "The two A4 showcases, with an agent on top. You ask the lawyer’s fictional case and it answers citing its pieces, without answering law from memory; you dictate the site log to the engineer the way people talk and Python works out the quantities and the cost. Each trade brings its plugin, its MCP server and its evals.",
+  "ailab.o1.privacy": "Suggested questions and entries send nothing. If you write your own with your account, the text goes to Google (Gemini), Anthropic (Claude) or OpenAI, and I ask you first; this site does not store it. The Obra estimate runs in your browser with Pyodide and numpy, downloaded from cdn.jsdelivr.net only if you give permission. All the material is made up."
 }
