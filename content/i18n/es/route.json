@@ -89,5 +89,6 @@
   "route.evidence.gates-revision": "El pedido, la recomendación con su motivo de parada y tu decisión; cuántos hallazgos hubo, cuántos tumbó el verificador y el costo; spec.md y revision.json (046).",
   "route.evidence.cotejo-findings": "Los hallazgos de Cotejo por familia y el tiempo de la capa determinista en tu navegador (047).",
   "route.evidence.cotejo-metrics": "La precisión y el recall de Cotejo contra la verdad de la muestra, y el SARIF descargado (047).",
-  "route.evidence.cotejo-repo-run": "El enlace al repo abierto de Cotejo y al último run de su GitHub Action (047)."
+  "route.evidence.cotejo-repo-run": "El enlace al repo abierto de Cotejo y al último run de su GitHub Action (047).",
+  "route.evidence.kb-respuesta": "La pregunta y la respuesta, las fuentes citadas, la confianza con su causa, las citas descartadas si hubo y el costo (048)."
 }

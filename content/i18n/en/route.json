@@ -89,5 +89,6 @@
   "route.evidence.gates-revision": "The request, the recommendation with its stop reason and your decision; how many findings there were, how many the verifier knocked down and the cost; spec.md and revision.json (046).",
   "route.evidence.cotejo-findings": "Cotejo’s findings by family and the time of the deterministic layer in your browser (047).",
   "route.evidence.cotejo-metrics": "Cotejo’s precision and recall against the sample’s ground truth, and the downloaded SARIF (047).",
-  "route.evidence.cotejo-repo-run": "The link to Cotejo’s open repo and to the latest run of its GitHub Action (047)."
+  "route.evidence.cotejo-repo-run": "The link to Cotejo’s open repo and to the latest run of its GitHub Action (047).",
+  "route.evidence.kb-respuesta": "The question and the answer, the cited sources, the confidence with its cause, the dropped quotes if any and the cost (048)."
 }
