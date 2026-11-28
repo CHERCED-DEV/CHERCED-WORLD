@@ -194,7 +194,7 @@ peores casos.
 - **Tamaño:** 16 FR, 6 SC, 6 preguntas y 40 tareas.
 - **Riesgo principal:** inyección de instrucciones dentro de los documentos. La batería de evals lo cubre.
 - **Necesita de ti:** revisar el corpus ficticio antes de publicarlo (P-4802).
-- **Decisión:** ☐ Aprobada · ☐ Con cambios · ☐ Rechazada · ☐ Más tarde
+- **Decisión:** ☑ Aprobada el 28 de noviembre de 2026 · ☐ Con cambios · ☐ Rechazada · ☐ Más tarde
 
 ### 049 — Plugins por profesión · ola 3 · L8
 
@@ -210,7 +210,7 @@ peores casos.
   - las horas medidas, si las tienes (P-4902);
   - revisar los casos (P-4904);
   - no enlazar el repo del espacio legal hasta cerrar P-420 (P-4903).
-- **Decisión:** ☐ Aprobada · ☐ Con cambios · ☐ Rechazada · ☐ Más tarde
+- **Decisión:** ☑ Aprobada el 28 de noviembre de 2026 · ☐ Con cambios · ☐ Rechazada · ☐ Más tarde
 
 ### 050 — Agente de operaciones pyme · ola 3 · L9
 
@@ -227,7 +227,7 @@ peores casos.
 - **Riesgo principal:** que un cliente le saque al agente un descuento o los datos de otro cliente. Lo cubren las
   guardas en el servidor y el red team.
 - **Necesita de ti:** revisar el catálogo, las reglas y la agenda ficticias (P-5002).
-- **Decisión:** ☐ Aprobada · ☐ Con cambios · ☐ Rechazada · ☐ Más tarde
+- **Decisión:** ☑ Aprobada el 28 de noviembre de 2026 · ☐ Con cambios · ☐ Rechazada · ☐ Más tarde
 
 ### 051 — Forja, de la spec de una prueba técnica a una solución probada · ola 2 · L10
 
@@ -349,3 +349,4 @@ El detalle está en [plan.md](./plan.md). Los cinco que más pesan:
 | 27 de noviembre de 2026 | Next | Subir `next`, `@next/mdx` y `eslint-config-next` a 16.4.6 en un cambio aparte | «Sí, súbelo» |
 | 27 de noviembre de 2026 | 043, 047 y 046 | Aprobadas, con sus preguntas abiertas en su valor por defecto. Siguen esperando lo que publica o gasta: las llaves, `ai_budget`, los modelos de OpenAI, el repo público de Cotejo, `arena:run` y `evals:gates`. La 048, la 049 y la 050 van después, en la ola 3 | «y sigue con las otras specs» |
 | 27 de noviembre de 2026 | 047 | P-4714: crear el repo público `CHERCED-DEV/cotejo` cuando el núcleo esté listo | «Sí, créalo» |
+| 28 de noviembre de 2026 | 048, 049 y 050 | Aprobadas, con sus preguntas abiertas en su valor por defecto. Siguen esperando al autor la revisión de los datos ficticios antes de publicar (P-4802, P-4904 y P-5002), las horas medidas de la 049 (P-4902) y no enlazar el repo del espacio legal hasta cerrar P-420 (P-4903) | «Sí, apruébalas» |
