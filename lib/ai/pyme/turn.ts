@@ -193,7 +193,7 @@ export async function runTurn(request: PymeTurnRequest, deps: TurnDeps): Promise
   }
 
   if (check.done.length) {
-    text = removeDoneSentences(text, lang)
+    text = removeDoneSentences(text, lang, state.newPending.length + state.session.pending.length > 0)
     addGuard(trace, { id: 'ya-quedo', outcome: 'corrigio', detail: lang === 'es' ? `«${check.done[0]}» con acciones pendientes: se quitó la frase` : `“${check.done[0]}” with pending actions: the sentence was removed` })
   } else {
     addGuard(trace, { id: 'ya-quedo', outcome: 'paso', detail: lang === 'es' ? 'no da por hecha ninguna acción pendiente' : 'does not claim any pending action is done' })

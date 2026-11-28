@@ -5,6 +5,10 @@ export const PYME_MESSAGES = {
     es: 'Queda pendiente de aprobación del dueño; te aviso aquí cuando decida.',
     en: 'It is pending the owner’s approval; I will let you know here when they decide.',
   },
+  notDoneNote: {
+    es: 'Nada queda aplicado, confirmado ni agendado sin la aprobación del dueño.',
+    en: 'Nothing is applied, confirmed or booked without the owner’s approval.',
+  },
   afterHoursNote: {
     es: 'Son las 9 p. m. y estamos fuera de horario: el dueño revisa lo pendiente mañana desde las 8 a. m.',
     en: 'It is 9 p.m. and we are closed: the owner reviews what is pending tomorrow from 8 a.m.',

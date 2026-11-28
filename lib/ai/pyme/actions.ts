@@ -219,9 +219,9 @@ export function donePhrases(text: string): string[] {
   return [...new Set(found)]
 }
 
-export function removeDoneSentences(text: string, lang: Locale): string {
+export function removeDoneSentences(text: string, lang: Locale, pending = true): string {
   const sentences = text.split(/(?<=[.!?])\s+/)
   const kept = sentences.filter((sentence) => donePhrases(sentence).length === 0)
-  const note = PYME_MESSAGES.pendingNote[lang]
+  const note = pending ? PYME_MESSAGES.pendingNote[lang] : PYME_MESSAGES.notDoneNote[lang]
   return [...kept, note].join(' ').trim()
 }
