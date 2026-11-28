@@ -661,5 +661,8 @@
   "ailab.a12.privacy": "Recorded runs send nothing. If you run your request live with your account, it goes to Google (Gemini), Anthropic (Claude) and OpenAI, and I ask you first. This site stores neither your request, nor the spec, nor your decision.",
   "ailab.a11.title": "Cotejo: spec reviewer",
   "ailab.a11.summary": "It checks a spec against itself without spending a single token: contradictions, duplicates, vague terms, broken references and requirements the site probably already has, each with its evidence and how to refute it. With the sample you see its precision and recall live.",
-  "ailab.a11.privacy": "Your spec is analyzed in a worker in your browser and never leaves your device. The deterministic layer downloads nothing; the embeddings (118 MB) and the NLI (339 MB in Spanish or 87 MB in English) come from huggingface.co only if you give permission."
+  "ailab.a11.privacy": "Your spec is analyzed in a worker in your browser and never leaves your device. The deterministic layer downloads nothing; the embeddings (118 MB) and the NLI (339 MB in Spanish or 87 MB in English) come from huggingface.co only if you give permission.",
+  "ailab.b1.title": "Be the owner: an agent that serves your small business",
+  "ailab.b1.summary": "An agent serves customers for Girasol de Papel, a fictional flower shop in Armenia, Colombia: it answers, quotes from its catalog, checks the schedule and prepares orders. The server calculates the prices and every action waits for you, playing the owner, to approve it. You can also try to talk it into a discount.",
+  "ailab.b1.privacy": "The recorded script sends nothing. If you chat live with your account, your messages go to Google (Gemini), Anthropic (Claude) or OpenAI, and I ask you first. Use made-up names: this site stores neither the conversation, nor the orders, nor your decisions, and the trace masks phone numbers and emails."
 }

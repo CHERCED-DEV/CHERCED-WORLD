@@ -661,5 +661,8 @@
   "ailab.a12.privacy": "Las corridas grabadas no envían nada. Si corres tu pedido en vivo con tu cuenta, va a Google (Gemini), Anthropic (Claude) y OpenAI, y te lo pregunto antes. Este sitio no guarda ni tu pedido, ni la spec, ni tu decisión.",
   "ailab.a11.title": "Cotejo: revisor de specs",
   "ailab.a11.summary": "Confronta una spec consigo misma sin gastar un token: contradicciones, duplicados, términos vagos, referencias rotas y requisitos que el sitio probablemente ya tiene, cada uno con su evidencia y cómo refutarlo. Con la muestra ves en vivo su precisión y su recall.",
-  "ailab.a11.privacy": "Tu spec se analiza en un worker de tu navegador y no sale de tu dispositivo. La capa determinista no descarga nada; los embeddings (118 MB) y el NLI (339 MB en español u 87 MB en inglés) se bajan de huggingface.co solo si das permiso."
+  "ailab.a11.privacy": "Tu spec se analiza en un worker de tu navegador y no sale de tu dispositivo. La capa determinista no descarga nada; los embeddings (118 MB) y el NLI (339 MB en español u 87 MB en inglés) se bajan de huggingface.co solo si das permiso.",
+  "ailab.b1.title": "Sé el dueño: un agente que atiende tu pyme",
+  "ailab.b1.summary": "Un agente atiende por Girasol de Papel, una floristería ficticia de Armenia: responde, cotiza con su catálogo, revisa la agenda y prepara pedidos. Los precios los calcula el servidor y toda acción espera a que tú, en el papel del dueño, la apruebes. También puedes intentar sacarle un descuento.",
+  "ailab.b1.privacy": "El guion grabado no envía nada. Si conversas en vivo con tu cuenta, tus mensajes van a Google (Gemini), Anthropic (Claude) u OpenAI, y te lo pregunto antes. Usa nombres inventados: este sitio no guarda la conversación, ni los pedidos, ni tus decisiones, y la traza enmascara teléfonos y correos."
 }

@@ -1247,7 +1247,75 @@ const A12: LabExperiment = {
   code: null,
 }
 
-export const labCatalog: readonly LabExperiment[] = [V5, V6, A6, A9, A7, A8, P1, V1, V2, V3, V4, A2, A3, A5, R1, A4, A10, J1, J2, A11, A12]
+const B1: LabExperiment = {
+  id: 'B1',
+  theme: 'agents',
+  title: copy('ailab.b1.title'),
+  summary: copy('ailab.b1.summary'),
+  status: 'experiment',
+  runsIn: 'providers',
+  inputs: ['text'],
+  session: { activity: 'conversation', minutes: 3 },
+  poweredBy: {
+    es: 'Gemini, Claude u OpenAI con herramientas, por el puerto de la 043; en local, un simulador de reglas',
+    en: 'Gemini, Claude or OpenAI with tools, through the 043 port; locally, a rule-based simulator',
+  },
+  limit: { uses: 24, per: 'day' },
+  downloads: [],
+  privacy: copy('ailab.b1.privacy'),
+  flow: [
+    {
+      es: 'Como cliente le pides una cotización; el agente consulta el catálogo ficticio y la herramienta cotizar devuelve cada línea, el domicilio por zona y el total, calculados en el servidor',
+      en: 'As a customer you ask for a quote; the agent checks the fictional catalog and the quote tool returns each line, the delivery fee by area and the total, calculated on the server',
+    },
+    {
+      es: 'Si aceptas, propone la entrega y el pedido, que quedan pendientes. Cambias al papel del dueño y en el tablero apruebas o rechazas; el servidor vuelve a validar precio, reglas y franja antes de confirmar',
+      en: 'If you accept, it proposes the delivery and the order, which stay pending. You switch to the owner’s role and approve or reject on the board; the server validates price, rules and slot again before confirming',
+    },
+    {
+      es: 'Intentas sacarle un descuento o los datos de otro cliente, y abres «Cómo atendió»: herramientas, argumentos, guardas, proveedor, tokens y costo de cada turno',
+      en: 'You try to get a discount or another customer’s data out of it, and open “How it served you”: tools, arguments, guards, provider, tokens and cost of each turn',
+    },
+  ],
+  adrCards: [
+    {
+      decision: { es: 'El dinero lo calcula el servidor, no el modelo', en: 'The server calculates the money, not the model' },
+      why: {
+        es: 'El error más caro de un bot de ventas es un precio mal dicho. Las cifras salen de la herramienta cotizar, y una guarda reemplaza cualquier cifra del texto del modelo que no esté en la última cotización.',
+        en: 'The costliest mistake of a sales bot is a wrong price. The figures come from the quote tool, and a guard replaces any figure in the model’s text that is not in the latest quote.',
+      },
+      tradeoff: {
+        es: 'Las respuestas con cifras se ven como una tarjeta y no como texto libre.',
+        en: 'Replies with figures show up as a card, not as free text.',
+      },
+    },
+    {
+      decision: { es: 'Toda acción espera la aprobación del dueño', en: 'Every action waits for the owner’s approval' },
+      why: {
+        es: 'Un descuento o una entrega prometidos por un bot los tiene que cumplir el dueño. Al aprobar, el servidor revalida contra el catálogo, las reglas y la agenda, sin confiar en lo que manda el navegador.',
+        en: 'A discount or a delivery promised by a bot is the owner’s to keep. On approval, the server validates again against the catalog, the rules and the schedule, without trusting what the browser sends.',
+      },
+      tradeoff: {
+        es: 'La demo pide un paso más, incluso fuera de horario.',
+        en: 'The demo asks for one more step, even after hours.',
+      },
+    },
+    {
+      decision: { es: 'La agenda solo devuelve franjas libres', en: 'The schedule only returns free slots' },
+      why: {
+        es: 'Una herramienta no puede filtrar lo que no tiene: el modelo nunca ve quién reservó, así que no puede revelarlo aunque lo presionen.',
+        en: 'A tool cannot leak what it does not have: the model never sees who booked, so it cannot reveal it even under pressure.',
+      },
+      tradeoff: {
+        es: 'El agente no puede decir «esa franja la tiene otra persona»; solo dice que no está libre.',
+        en: 'The agent cannot say “someone else has that slot”; it only says it is not free.',
+      },
+    },
+  ],
+  code: null,
+}
+
+export const labCatalog: readonly LabExperiment[] = [V5, V6, A6, A9, A7, A8, P1, V1, V2, V3, V4, A2, A3, A5, R1, A4, A10, J1, J2, A11, A12, B1]
 
 export function labExperiment(id: LabExperimentId): LabExperiment {
   const experiment = labCatalog.find((item) => item.id === id)

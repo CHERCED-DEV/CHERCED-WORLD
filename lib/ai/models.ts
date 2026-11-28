@@ -41,6 +41,8 @@ const GATES_RUN: Budget = {
   ],
 }
 
+const PYME_TURN: Budget = { model: GEMINI_MODELS.text, input: { text: 3750 }, output: { text: 375 } }
+
 export const TYPICAL_USE: Record<string, Budget> = {
   V5: { model: GEMINI_MODELS.live, input: { text: 9000, audio: 6000 }, output: { text: 1200, audio: 6000 } },
   A6: { model: GEMINI_MODELS.text, input: { text: 7000 }, output: { text: 1800 } },
@@ -63,6 +65,8 @@ export const TYPICAL_USE: Record<string, Budget> = {
   A10: ARENA_COMPARISON,
   gates: GATES_RUN,
   A12: GATES_RUN,
+  pymeTurn: PYME_TURN,
+  B1: PYME_TURN,
 }
 
 function budgetCostUsd(budget: Budget): number | null {
