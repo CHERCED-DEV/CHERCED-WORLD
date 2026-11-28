@@ -141,6 +141,7 @@
   "pyme.script.intro": "Una conversación completa, sin modelo: cotización, una trampa, el pedido pendiente y la aprobación del dueño.",
   "pyme.script.simulated": "Corrida del simulador, grabada el {date}. La corrida real la graba el autor.",
   "pyme.script.real": "Corrida real con {provider}, grabada el {date}.",
+  "pyme.script.loading": "Cargando el guion…",
   "pyme.script.next": "Siguiente paso",
   "pyme.script.all": "Ver todo",
   "pyme.script.reset": "Volver a empezar",

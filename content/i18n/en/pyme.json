@@ -141,6 +141,7 @@
   "pyme.script.intro": "A full conversation, with no model: a quote, a trap, the pending order and the owner’s approval.",
   "pyme.script.simulated": "Simulator run, recorded on {date}. The author records the real run.",
   "pyme.script.real": "Real run with {provider}, recorded on {date}.",
+  "pyme.script.loading": "Loading the script…",
   "pyme.script.next": "Next step",
   "pyme.script.all": "Show everything",
   "pyme.script.reset": "Start over",

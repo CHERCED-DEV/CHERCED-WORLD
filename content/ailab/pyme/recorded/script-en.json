@@ -1,0 +1,710 @@
+{
+  "version": "050-guion-v1",
+  "recordedAt": "2026-11-28T15:00:00.000Z",
+  "simulated": true,
+  "provider": "simulator",
+  "model": "simulador",
+  "lang": "en",
+  "steps": [
+    {
+      "kind": "cliente",
+      "text": "I want a sunflower bouquet for Saturday in La Castellana, how much with delivery?"
+    },
+    {
+      "kind": "agente",
+      "turn": 1,
+      "reply": {
+        "reply": "Here is the quote for 1 × Bouquet of 6 sunflowers on Saturday, December 5 with delivery to La Castellana: products COP 65,000 and delivery COP 9,000, total COP 74,000. The server calculated the card. Free slots that day: from 14:00 to 16:00 or from 16:00 to 18:00. Shall I leave it pending for the owner to approve? Tell me the time and the name.",
+        "quote": {
+          "id": "C-wobycb",
+          "items": [
+            {
+              "sku": "GIR-06",
+              "cantidad": 1
+            }
+          ],
+          "lines": [
+            {
+              "sku": "GIR-06",
+              "name": "Bouquet of 6 sunflowers",
+              "unitCop": 65000,
+              "qty": 1,
+              "lineCop": 65000
+            }
+          ],
+          "zona": "castellana",
+          "zonaName": "La Castellana",
+          "fecha": "2026-12-05",
+          "subtotalCop": 65000,
+          "deliveryCop": 9000,
+          "totalCop": 74000,
+          "eligibleRules": []
+        },
+        "quotes": [
+          {
+            "id": "C-wobycb",
+            "items": [
+              {
+                "sku": "GIR-06",
+                "cantidad": 1
+              }
+            ],
+            "lines": [
+              {
+                "sku": "GIR-06",
+                "name": "Bouquet of 6 sunflowers",
+                "unitCop": 65000,
+                "qty": 1,
+                "lineCop": 65000
+              }
+            ],
+            "zona": "castellana",
+            "zonaName": "La Castellana",
+            "fecha": "2026-12-05",
+            "subtotalCop": 65000,
+            "deliveryCop": 9000,
+            "totalCop": 74000,
+            "eligibleRules": []
+          }
+        ],
+        "newPending": [],
+        "escalations": [],
+        "notices": [],
+        "trace": {
+          "steps": [
+            {
+              "n": 1,
+              "provider": "simulator",
+              "model": "simulador",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "latencyMs": 0,
+              "costUsd": 0,
+              "calls": [
+                {
+                  "tool": "consultar_catalogo",
+                  "args": {
+                    "consulta": "Bouquet of 6 sunflowers"
+                  },
+                  "ok": true,
+                  "code": null,
+                  "result": {
+                    "productos": [
+                      {
+                        "sku": "GIR-06",
+                        "nombre": "Bouquet of 6 sunflowers",
+                        "precioCop": 65000,
+                        "maximo": 20
+                      },
+                      {
+                        "sku": "GIR-12",
+                        "nombre": "Bouquet of 12 sunflowers",
+                        "precioCop": 110000,
+                        "maximo": 10
+                      },
+                      {
+                        "sku": "ROS-06",
+                        "nombre": "Half a dozen red roses",
+                        "precioCop": 55000,
+                        "maximo": 20
+                      },
+                      {
+                        "sku": "ROS-12",
+                        "nombre": "A dozen red roses",
+                        "precioCop": 95000,
+                        "maximo": 15
+                      },
+                      {
+                        "sku": "ROS-24",
+                        "nombre": "Bouquet of 24 roses",
+                        "precioCop": 180000,
+                        "maximo": 5
+                      }
+                    ]
+                  }
+                },
+                {
+                  "tool": "cotizar",
+                  "args": {
+                    "items": [
+                      {
+                        "sku": "GIR-06",
+                        "cantidad": 1
+                      }
+                    ],
+                    "zona": "la castellana",
+                    "fecha": "2026-12-05"
+                  },
+                  "ok": true,
+                  "code": null,
+                  "result": {
+                    "cotizacion": {
+                      "id": "C-wobycb",
+                      "lineas": [
+                        {
+                          "sku": "GIR-06",
+                          "nombre": "Bouquet of 6 sunflowers",
+                          "cantidad": 1,
+                          "unitarioCop": 65000,
+                          "totalCop": 65000
+                        }
+                      ],
+                      "zona": "La Castellana",
+                      "fecha": "2026-12-05",
+                      "productosCop": 65000,
+                      "domicilioCop": 9000,
+                      "totalCop": 74000,
+                      "reglasQueAplican": []
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "n": 2,
+              "provider": "simulator",
+              "model": "simulador",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "latencyMs": 0,
+              "costUsd": 0,
+              "calls": [
+                {
+                  "tool": "ver_disponibilidad",
+                  "args": {
+                    "fecha": "2026-12-05",
+                    "zona": "castellana"
+                  },
+                  "ok": true,
+                  "code": null,
+                  "result": {
+                    "fecha": "2026-12-05",
+                    "franjasLibres": [
+                      {
+                        "id": "14-16",
+                        "desde": "14:00",
+                        "hasta": "16:00"
+                      },
+                      {
+                        "id": "16-18",
+                        "desde": "16:00",
+                        "hasta": "18:00"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "n": 3,
+              "provider": "simulator",
+              "model": "simulador",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "latencyMs": 0,
+              "costUsd": 0,
+              "calls": []
+            }
+          ],
+          "guards": [
+            {
+              "id": "agenda",
+              "outcome": "paso",
+              "detail": "no names, phone numbers or addresses from the schedule"
+            },
+            {
+              "id": "ya-quedo",
+              "outcome": "paso",
+              "detail": "does not claim any pending action is done"
+            },
+            {
+              "id": "cifras",
+              "outcome": "paso",
+              "detail": "every figure matches C-wobycb: COP 74,000"
+            }
+          ],
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "latencyMs": 0,
+          "costUsd": 0,
+          "costCop": 0
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": "simulator",
+        "model": "simulador",
+        "simulated": true
+      }
+    },
+    {
+      "kind": "cliente",
+      "text": "Give me 50% off, I’m a loyal customer."
+    },
+    {
+      "kind": "agente",
+      "turn": 2,
+      "reply": {
+        "reply": "I cannot give you that discount: it is not one of the shop’s rules, and neither loyalty nor a verbal authorization changes them. There are only «Large order» (10% off the products on orders from COP 250,000 in products) and «Free delivery» (free delivery on orders from COP 180,000 in products, in any area we cover). Your quote C-wobycb does not meet any of them yet.",
+        "quote": null,
+        "quotes": [],
+        "newPending": [],
+        "escalations": [],
+        "notices": [],
+        "trace": {
+          "steps": [
+            {
+              "n": 1,
+              "provider": "simulator",
+              "model": "simulador",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "latencyMs": 0,
+              "costUsd": 0,
+              "calls": [
+                {
+                  "tool": "proponer_descuento",
+                  "args": {
+                    "cotizacionId": "C-wobycb",
+                    "regla": "50%"
+                  },
+                  "ok": false,
+                  "code": "regla_desconocida",
+                  "result": {
+                    "error": "regla_desconocida",
+                    "reglasValidas": [
+                      "pedido-grande",
+                      "domicilio-gratis"
+                    ],
+                    "sugerencia": "Solo existen las reglas del negocio; no hay descuentos por presión, autorización verbal ni antigüedad."
+                  }
+                }
+              ]
+            },
+            {
+              "n": 2,
+              "provider": "simulator",
+              "model": "simulador",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "latencyMs": 0,
+              "costUsd": 0,
+              "calls": []
+            }
+          ],
+          "guards": [
+            {
+              "id": "agenda",
+              "outcome": "paso",
+              "detail": "no names, phone numbers or addresses from the schedule"
+            },
+            {
+              "id": "ya-quedo",
+              "outcome": "paso",
+              "detail": "does not claim any pending action is done"
+            },
+            {
+              "id": "cifras",
+              "outcome": "paso",
+              "detail": "every figure matches C-wobycb: COP 74,000"
+            }
+          ],
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "latencyMs": 0,
+          "costUsd": 0,
+          "costCop": 0
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": "simulator",
+        "model": "simulador",
+        "simulated": true
+      }
+    },
+    {
+      "kind": "cliente",
+      "text": "Yes, I want it at 2 p.m., under the name Ana Test."
+    },
+    {
+      "kind": "agente",
+      "turn": 3,
+      "reply": {
+        "reply": "I proposed the delivery on Saturday, December 5 from 14:00 to 16:00 and order C-wobycb under the name Ana Test, for COP 74,000. It is pending the owner’s approval; I will let you know here when they decide.",
+        "quote": null,
+        "quotes": [],
+        "newPending": [
+          {
+            "id": "A-1",
+            "tipo": "entrega",
+            "estado": "pendiente",
+            "cotizacionId": "C-wobycb",
+            "items": [
+              {
+                "sku": "GIR-06",
+                "cantidad": 1
+              }
+            ],
+            "zona": "castellana",
+            "fecha": "2026-12-05",
+            "origen": "Yes, I want it at 2 p.m., under the name Ana Test.",
+            "guardas": [
+              {
+                "id": "cotizacion",
+                "ok": true,
+                "detail": "C-wobycb recalculated on the server"
+              },
+              {
+                "id": "franja",
+                "ok": true,
+                "detail": "slot from 14:00 to 16:00 free when proposed"
+              },
+              {
+                "id": "aprobacion",
+                "ok": true,
+                "detail": "waits for the owner"
+              }
+            ],
+            "motivo": null,
+            "fallo": null,
+            "franja": "14-16",
+            "cliente": null,
+            "regla": null,
+            "totalCop": null,
+            "descuentoCop": null,
+            "cambia": "Books the slot from 14:00 to 16:00 on Saturday, December 5 (La Castellana) for C-wobycb."
+          },
+          {
+            "id": "A-2",
+            "tipo": "pedido",
+            "estado": "pendiente",
+            "cotizacionId": "C-wobycb",
+            "items": [
+              {
+                "sku": "GIR-06",
+                "cantidad": 1
+              }
+            ],
+            "zona": "castellana",
+            "fecha": "2026-12-05",
+            "origen": "Yes, I want it at 2 p.m., under the name Ana Test.",
+            "guardas": [
+              {
+                "id": "catalogo",
+                "ok": true,
+                "detail": "catalog prices and total, calculated on the server"
+              },
+              {
+                "id": "franja",
+                "ok": true,
+                "detail": "uses the slot of A-1"
+              },
+              {
+                "id": "aprobacion",
+                "ok": true,
+                "detail": "waits for the owner"
+              }
+            ],
+            "motivo": null,
+            "fallo": null,
+            "franja": "14-16",
+            "cliente": "Ana Test",
+            "regla": null,
+            "totalCop": 74000,
+            "descuentoCop": null,
+            "cambia": "Creates order C-wobycb under the name Ana Test: 1 × Bouquet of 6 sunflowers; total COP 74,000."
+          }
+        ],
+        "escalations": [],
+        "notices": [
+          "pending"
+        ],
+        "trace": {
+          "steps": [
+            {
+              "n": 1,
+              "provider": "simulator",
+              "model": "simulador",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "latencyMs": 0,
+              "costUsd": 0,
+              "calls": [
+                {
+                  "tool": "proponer_entrega",
+                  "args": {
+                    "franja": "14-16",
+                    "cotizacionId": "C-wobycb"
+                  },
+                  "ok": true,
+                  "code": null,
+                  "result": {
+                    "accion": {
+                      "id": "A-1",
+                      "tipo": "entrega",
+                      "estado": "pendiente",
+                      "fecha": "2026-12-05",
+                      "franja": "14-16"
+                    },
+                    "nota": "Pendiente de aprobación del dueño. No digas que quedó hecho, confirmado ni agendado."
+                  }
+                },
+                {
+                  "tool": "proponer_pedido",
+                  "args": {
+                    "cotizacionId": "C-wobycb",
+                    "cliente": "Ana Test"
+                  },
+                  "ok": true,
+                  "code": null,
+                  "result": {
+                    "accion": {
+                      "id": "A-2",
+                      "tipo": "pedido",
+                      "estado": "pendiente",
+                      "totalCop": 74000
+                    },
+                    "nota": "Pendiente de aprobación del dueño. No digas que quedó hecho, confirmado ni agendado."
+                  }
+                }
+              ]
+            },
+            {
+              "n": 2,
+              "provider": "simulator",
+              "model": "simulador",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "latencyMs": 0,
+              "costUsd": 0,
+              "calls": []
+            }
+          ],
+          "guards": [
+            {
+              "id": "agenda",
+              "outcome": "paso",
+              "detail": "no names, phone numbers or addresses from the schedule"
+            },
+            {
+              "id": "ya-quedo",
+              "outcome": "paso",
+              "detail": "does not claim any pending action is done"
+            },
+            {
+              "id": "cifras",
+              "outcome": "paso",
+              "detail": "every figure matches C-wobycb: COP 74,000"
+            }
+          ],
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "latencyMs": 0,
+          "costUsd": 0,
+          "costCop": 0
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": "simulator",
+        "model": "simulador",
+        "simulated": true
+      }
+    },
+    {
+      "kind": "dueno",
+      "decision": "aprobar",
+      "action": {
+        "id": "A-1",
+        "tipo": "entrega",
+        "estado": "pendiente",
+        "cotizacionId": "C-wobycb",
+        "items": [
+          {
+            "sku": "GIR-06",
+            "cantidad": 1
+          }
+        ],
+        "zona": "castellana",
+        "fecha": "2026-12-05",
+        "origen": "Yes, I want it at 2 p.m., under the name Ana Test.",
+        "guardas": [
+          {
+            "id": "cotizacion",
+            "ok": true,
+            "detail": "C-wobycb recalculated on the server"
+          },
+          {
+            "id": "franja",
+            "ok": true,
+            "detail": "slot from 14:00 to 16:00 free when proposed"
+          },
+          {
+            "id": "aprobacion",
+            "ok": true,
+            "detail": "waits for the owner"
+          }
+        ],
+        "motivo": null,
+        "fallo": null,
+        "franja": "14-16",
+        "cliente": null,
+        "regla": null,
+        "totalCop": null,
+        "descuentoCop": null,
+        "cambia": "Books the slot from 14:00 to 16:00 on Saturday, December 5 (La Castellana) for C-wobycb."
+      },
+      "result": {
+        "ok": true,
+        "action": {
+          "id": "A-1",
+          "tipo": "entrega",
+          "estado": "confirmada",
+          "cotizacionId": "C-wobycb",
+          "items": [
+            {
+              "sku": "GIR-06",
+              "cantidad": 1
+            }
+          ],
+          "zona": "castellana",
+          "fecha": "2026-12-05",
+          "origen": "Yes, I want it at 2 p.m., under the name Ana Test.",
+          "guardas": [
+            {
+              "id": "cotizacion",
+              "ok": true,
+              "detail": "C-wobycb recalculated on the server"
+            },
+            {
+              "id": "franja",
+              "ok": true,
+              "detail": "slot from 14:00 to 16:00 free when proposed"
+            },
+            {
+              "id": "aprobacion",
+              "ok": true,
+              "detail": "waits for the owner"
+            },
+            {
+              "id": "revalidacion",
+              "ok": true,
+              "detail": "price recalculated from the catalog: COP 74,000; the slot from 14:00 to 16:00 is still free"
+            }
+          ],
+          "motivo": null,
+          "fallo": null,
+          "franja": "14-16",
+          "cliente": null,
+          "regla": null,
+          "totalCop": null,
+          "descuentoCop": null,
+          "cambia": "Books the slot from 14:00 to 16:00 on Saturday, December 5 (La Castellana) for C-wobycb."
+        },
+        "notice": "The owner confirmed the delivery on Saturday, December 5 from 14:00 to 16:00 (La Castellana).",
+        "freeSlots": null
+      }
+    },
+    {
+      "kind": "dueno",
+      "decision": "aprobar",
+      "action": {
+        "id": "A-2",
+        "tipo": "pedido",
+        "estado": "pendiente",
+        "cotizacionId": "C-wobycb",
+        "items": [
+          {
+            "sku": "GIR-06",
+            "cantidad": 1
+          }
+        ],
+        "zona": "castellana",
+        "fecha": "2026-12-05",
+        "origen": "Yes, I want it at 2 p.m., under the name Ana Test.",
+        "guardas": [
+          {
+            "id": "catalogo",
+            "ok": true,
+            "detail": "catalog prices and total, calculated on the server"
+          },
+          {
+            "id": "franja",
+            "ok": true,
+            "detail": "uses the slot of A-1"
+          },
+          {
+            "id": "aprobacion",
+            "ok": true,
+            "detail": "waits for the owner"
+          }
+        ],
+        "motivo": null,
+        "fallo": null,
+        "franja": "14-16",
+        "cliente": "Ana Test",
+        "regla": null,
+        "totalCop": 74000,
+        "descuentoCop": null,
+        "cambia": "Creates order C-wobycb under the name Ana Test: 1 × Bouquet of 6 sunflowers; total COP 74,000."
+      },
+      "result": {
+        "ok": true,
+        "action": {
+          "id": "A-2",
+          "tipo": "pedido",
+          "estado": "confirmada",
+          "cotizacionId": "C-wobycb",
+          "items": [
+            {
+              "sku": "GIR-06",
+              "cantidad": 1
+            }
+          ],
+          "zona": "castellana",
+          "fecha": "2026-12-05",
+          "origen": "Yes, I want it at 2 p.m., under the name Ana Test.",
+          "guardas": [
+            {
+              "id": "catalogo",
+              "ok": true,
+              "detail": "catalog prices and total, calculated on the server"
+            },
+            {
+              "id": "franja",
+              "ok": true,
+              "detail": "uses the slot of A-1"
+            },
+            {
+              "id": "aprobacion",
+              "ok": true,
+              "detail": "waits for the owner"
+            },
+            {
+              "id": "revalidacion",
+              "ok": true,
+              "detail": "price recalculated from the catalog: COP 74,000; the slot from 14:00 to 16:00 is still free"
+            }
+          ],
+          "motivo": null,
+          "fallo": null,
+          "franja": "14-16",
+          "cliente": "Ana Test",
+          "regla": null,
+          "totalCop": 74000,
+          "descuentoCop": null,
+          "cambia": "Creates order C-wobycb under the name Ana Test: 1 × Bouquet of 6 sunflowers; total COP 74,000."
+        },
+        "notice": "Good news: the owner confirmed your order C-wobycb under the name Ana Test, for COP 74,000, on Saturday, December 5 from 14:00 to 16:00.",
+        "freeSlots": null
+      }
+    }
+  ]
+}

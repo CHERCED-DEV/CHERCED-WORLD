@@ -13,7 +13,11 @@ import { pymeText, pymeUsd, type PymeCopyKey } from './copy'
 import { CustomerChat, type ChatEntry } from './CustomerChat'
 import { OwnerBoard, type BoardEvent, type BoardFeedback } from './OwnerBoard'
 import styles from './PymeStage.module.scss'
+import { PymeEvals } from './PymeEvals'
 import { RoleSwitch, type PymeRole } from './RoleSwitch'
+import { ScriptPlayer } from './ScriptPlayer'
+
+const SCRIPT_ERRORS: readonly PymeError[] = ['budget', 'unavailable', 'off', 'rate_limited', 'daily_cap', 'failed']
 
 export function chatMessages(entries: readonly ChatEntry[]): ChatMessage[] {
   return entries.map((entry) => ({ role: entry.role === 'cliente' ? 'cliente' : 'agente', text: entry.text }))
@@ -58,6 +62,7 @@ export function PymeView({ lang }: { lang: Locale }) {
   const [error, setError] = useState<PymeError | null>(null)
   const [deciding, setDeciding] = useState<string | null>(null)
   const [feedback, setFeedback] = useState<BoardFeedback | null>(null)
+  const [scriptOpen, setScriptOpen] = useState<boolean | null>(null)
   const seq = useRef(0)
   const nextId = () => `p${(seq.current += 1)}`
 
@@ -76,6 +81,8 @@ export function PymeView({ lang }: { lang: Locale }) {
   const canSend = status?.mode === 'local' || (status?.mode === 'live' && status.signedIn)
   const costUsd = turns.reduce((sum, entry) => sum + entry.reply.costUsd, 0)
   const tokens = turns.reduce((sum, entry) => sum + entry.reply.usage.inputTokens + entry.reply.usage.outputTokens, 0)
+  const fallback = status?.mode === 'off' || (error !== null && SCRIPT_ERRORS.includes(error))
+  const showScript = scriptOpen ?? fallback
 
   const send = async (message: string) => {
     const withMessage: ChatEntry[] = [...entries, { id: nextId(), role: 'cliente', text: message }]
@@ -199,6 +206,24 @@ export function PymeView({ lang }: { lang: Locale }) {
       <div role="tabpanel" id={ids.dueno.panel} aria-labelledby={ids.dueno.tab} hidden={role !== 'dueno'} className={styles.panel} data-cw-pyme-panel="dueno">
         <OwnerBoard lang={lang} session={session} events={events} busy={deciding} feedback={feedback} onDecide={(action, decision, motivo) => void decide(action, decision, motivo)} />
       </div>
+      <section className={styles.section} aria-label={text('pyme.script.title')}>
+        <div className={styles.row}>
+          <Button
+            variant={showScript ? 'ghost' : 'glass'}
+            size="sm"
+            onClick={() => setScriptOpen(!showScript)}
+            aria-expanded={showScript}
+            aria-controls={`${base}-script`}
+            data-cw-pyme-script-toggle=""
+          >
+            {showScript ? text('pyme.script.close') : text('pyme.script.open')}
+          </Button>
+        </div>
+        <div id={`${base}-script`} hidden={!showScript}>
+          {showScript ? <ScriptPlayer lang={lang} /> : null}
+        </div>
+      </section>
+      <PymeEvals lang={lang} />
       <details className={styles.trace} data-cw-pyme-vision="">
         <summary>{text('pyme.vision.title')}</summary>
         <p className={styles.muted}>{text('pyme.vision.body')}</p>

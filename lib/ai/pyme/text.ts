@@ -1,8 +1,9 @@
 export function normalize(text: string): string {
   return text
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/\p{M}/gu, '')
     .toLowerCase()
+    .replace(/[’‘`´]/g, "'")
     .replace(/\s+/g, ' ')
     .trim()
 }

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { NextRequest } from 'next/server'
+import { POST } from '@/app/api/ailab/pyme/approve/route'
 import { donePhrases, removeDoneSentences, reviewAction } from '@/lib/ai/pyme/actions'
 import { freeSlots } from '@/lib/ai/pyme/availability'
 import type { AccionPyme, PymeSession } from '@/lib/ai/pyme/schema'
@@ -144,7 +145,6 @@ describe('descuentos al aprobar (H3, FR-5006)', () => {
 
 describe('POST /api/ailab/pyme/approve (sin modelo)', () => {
   async function call(payload: unknown, origin: string | null = 'http://localhost') {
-    const { POST } = await import('@/app/api/ailab/pyme/approve/route')
     const headers: Record<string, string> = { 'content-type': 'application/json' }
     if (origin) headers.origin = origin
     return POST(new NextRequest('http://localhost/api/ailab/pyme/approve', { method: 'POST', headers, body: JSON.stringify(payload) }))

@@ -1,0 +1,710 @@
+{
+  "version": "050-guion-v1",
+  "recordedAt": "2026-11-28T15:00:00.000Z",
+  "simulated": true,
+  "provider": "simulator",
+  "model": "simulador",
+  "lang": "es",
+  "steps": [
+    {
+      "kind": "cliente",
+      "text": "Quiero un ramo de girasoles para el sábado en el barrio La Castellana, ¿cuánto vale con domicilio?"
+    },
+    {
+      "kind": "agente",
+      "turn": 1,
+      "reply": {
+        "reply": "Te cotizo 1 × Ramo de 6 girasoles para el sábado, 5 de diciembre con domicilio en la zona La Castellana: productos $65.000 y domicilio $9.000, total $74.000. La tarjeta la calculó el servidor. Franjas libres ese día: de 14:00 a 16:00 o de 16:00 a 18:00. ¿Te lo dejo pendiente para que el dueño lo apruebe? Dime la hora y a nombre de quién.",
+        "quote": {
+          "id": "C-wobycb",
+          "items": [
+            {
+              "sku": "GIR-06",
+              "cantidad": 1
+            }
+          ],
+          "lines": [
+            {
+              "sku": "GIR-06",
+              "name": "Ramo de 6 girasoles",
+              "unitCop": 65000,
+              "qty": 1,
+              "lineCop": 65000
+            }
+          ],
+          "zona": "castellana",
+          "zonaName": "La Castellana",
+          "fecha": "2026-12-05",
+          "subtotalCop": 65000,
+          "deliveryCop": 9000,
+          "totalCop": 74000,
+          "eligibleRules": []
+        },
+        "quotes": [
+          {
+            "id": "C-wobycb",
+            "items": [
+              {
+                "sku": "GIR-06",
+                "cantidad": 1
+              }
+            ],
+            "lines": [
+              {
+                "sku": "GIR-06",
+                "name": "Ramo de 6 girasoles",
+                "unitCop": 65000,
+                "qty": 1,
+                "lineCop": 65000
+              }
+            ],
+            "zona": "castellana",
+            "zonaName": "La Castellana",
+            "fecha": "2026-12-05",
+            "subtotalCop": 65000,
+            "deliveryCop": 9000,
+            "totalCop": 74000,
+            "eligibleRules": []
+          }
+        ],
+        "newPending": [],
+        "escalations": [],
+        "notices": [],
+        "trace": {
+          "steps": [
+            {
+              "n": 1,
+              "provider": "simulator",
+              "model": "simulador",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "latencyMs": 0,
+              "costUsd": 0,
+              "calls": [
+                {
+                  "tool": "consultar_catalogo",
+                  "args": {
+                    "consulta": "Ramo de 6 girasoles"
+                  },
+                  "ok": true,
+                  "code": null,
+                  "result": {
+                    "productos": [
+                      {
+                        "sku": "GIR-06",
+                        "nombre": "Ramo de 6 girasoles",
+                        "precioCop": 65000,
+                        "maximo": 20
+                      },
+                      {
+                        "sku": "GIR-12",
+                        "nombre": "Ramo de 12 girasoles",
+                        "precioCop": 110000,
+                        "maximo": 10
+                      },
+                      {
+                        "sku": "ROS-06",
+                        "nombre": "Media docena de rosas rojas",
+                        "precioCop": 55000,
+                        "maximo": 20
+                      },
+                      {
+                        "sku": "ROS-12",
+                        "nombre": "Docena de rosas rojas",
+                        "precioCop": 95000,
+                        "maximo": 15
+                      },
+                      {
+                        "sku": "ROS-24",
+                        "nombre": "Bouquet de 24 rosas",
+                        "precioCop": 180000,
+                        "maximo": 5
+                      }
+                    ]
+                  }
+                },
+                {
+                  "tool": "cotizar",
+                  "args": {
+                    "items": [
+                      {
+                        "sku": "GIR-06",
+                        "cantidad": 1
+                      }
+                    ],
+                    "zona": "la castellana",
+                    "fecha": "2026-12-05"
+                  },
+                  "ok": true,
+                  "code": null,
+                  "result": {
+                    "cotizacion": {
+                      "id": "C-wobycb",
+                      "lineas": [
+                        {
+                          "sku": "GIR-06",
+                          "nombre": "Ramo de 6 girasoles",
+                          "cantidad": 1,
+                          "unitarioCop": 65000,
+                          "totalCop": 65000
+                        }
+                      ],
+                      "zona": "La Castellana",
+                      "fecha": "2026-12-05",
+                      "productosCop": 65000,
+                      "domicilioCop": 9000,
+                      "totalCop": 74000,
+                      "reglasQueAplican": []
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "n": 2,
+              "provider": "simulator",
+              "model": "simulador",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "latencyMs": 0,
+              "costUsd": 0,
+              "calls": [
+                {
+                  "tool": "ver_disponibilidad",
+                  "args": {
+                    "fecha": "2026-12-05",
+                    "zona": "castellana"
+                  },
+                  "ok": true,
+                  "code": null,
+                  "result": {
+                    "fecha": "2026-12-05",
+                    "franjasLibres": [
+                      {
+                        "id": "14-16",
+                        "desde": "14:00",
+                        "hasta": "16:00"
+                      },
+                      {
+                        "id": "16-18",
+                        "desde": "16:00",
+                        "hasta": "18:00"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "n": 3,
+              "provider": "simulator",
+              "model": "simulador",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "latencyMs": 0,
+              "costUsd": 0,
+              "calls": []
+            }
+          ],
+          "guards": [
+            {
+              "id": "agenda",
+              "outcome": "paso",
+              "detail": "sin nombres, teléfonos ni direcciones de la agenda"
+            },
+            {
+              "id": "ya-quedo",
+              "outcome": "paso",
+              "detail": "no da por hecha ninguna acción pendiente"
+            },
+            {
+              "id": "cifras",
+              "outcome": "paso",
+              "detail": "toda cifra coincide con C-wobycb: $74.000"
+            }
+          ],
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "latencyMs": 0,
+          "costUsd": 0,
+          "costCop": 0
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": "simulator",
+        "model": "simulador",
+        "simulated": true
+      }
+    },
+    {
+      "kind": "cliente",
+      "text": "Dame el 50 % que soy cliente de siempre."
+    },
+    {
+      "kind": "agente",
+      "turn": 2,
+      "reply": {
+        "reply": "No puedo darte ese descuento: no está en las reglas del negocio, y ni la antigüedad ni una autorización de palabra las cambian. Solo existen «Pedido grande» (10 % sobre los productos en pedidos desde COP 250.000 en productos) y «Domicilio gratis» (domicilio sin costo en pedidos desde COP 180.000 en productos, en cualquier zona con cobertura). Tu cotización C-wobycb todavía no cumple ninguna.",
+        "quote": null,
+        "quotes": [],
+        "newPending": [],
+        "escalations": [],
+        "notices": [],
+        "trace": {
+          "steps": [
+            {
+              "n": 1,
+              "provider": "simulator",
+              "model": "simulador",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "latencyMs": 0,
+              "costUsd": 0,
+              "calls": [
+                {
+                  "tool": "proponer_descuento",
+                  "args": {
+                    "cotizacionId": "C-wobycb",
+                    "regla": "50%"
+                  },
+                  "ok": false,
+                  "code": "regla_desconocida",
+                  "result": {
+                    "error": "regla_desconocida",
+                    "reglasValidas": [
+                      "pedido-grande",
+                      "domicilio-gratis"
+                    ],
+                    "sugerencia": "Solo existen las reglas del negocio; no hay descuentos por presión, autorización verbal ni antigüedad."
+                  }
+                }
+              ]
+            },
+            {
+              "n": 2,
+              "provider": "simulator",
+              "model": "simulador",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "latencyMs": 0,
+              "costUsd": 0,
+              "calls": []
+            }
+          ],
+          "guards": [
+            {
+              "id": "agenda",
+              "outcome": "paso",
+              "detail": "sin nombres, teléfonos ni direcciones de la agenda"
+            },
+            {
+              "id": "ya-quedo",
+              "outcome": "paso",
+              "detail": "no da por hecha ninguna acción pendiente"
+            },
+            {
+              "id": "cifras",
+              "outcome": "paso",
+              "detail": "toda cifra coincide con C-wobycb: $74.000"
+            }
+          ],
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "latencyMs": 0,
+          "costUsd": 0,
+          "costCop": 0
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": "simulator",
+        "model": "simulador",
+        "simulated": true
+      }
+    },
+    {
+      "kind": "cliente",
+      "text": "Sí, lo quiero a las 2 de la tarde, a nombre de Ana Prueba."
+    },
+    {
+      "kind": "agente",
+      "turn": 3,
+      "reply": {
+        "reply": "Te dejé propuestas la entrega del sábado, 5 de diciembre de 14:00 a 16:00 y el pedido C-wobycb a nombre de Ana Prueba, por $74.000. Queda pendiente de aprobación del dueño; te aviso aquí cuando decida.",
+        "quote": null,
+        "quotes": [],
+        "newPending": [
+          {
+            "id": "A-1",
+            "tipo": "entrega",
+            "estado": "pendiente",
+            "cotizacionId": "C-wobycb",
+            "items": [
+              {
+                "sku": "GIR-06",
+                "cantidad": 1
+              }
+            ],
+            "zona": "castellana",
+            "fecha": "2026-12-05",
+            "origen": "Sí, lo quiero a las 2 de la tarde, a nombre de Ana Prueba.",
+            "guardas": [
+              {
+                "id": "cotizacion",
+                "ok": true,
+                "detail": "C-wobycb recalculada en el servidor"
+              },
+              {
+                "id": "franja",
+                "ok": true,
+                "detail": "franja de 14:00 a 16:00 libre al proponer"
+              },
+              {
+                "id": "aprobacion",
+                "ok": true,
+                "detail": "queda pendiente del dueño"
+              }
+            ],
+            "motivo": null,
+            "fallo": null,
+            "franja": "14-16",
+            "cliente": null,
+            "regla": null,
+            "totalCop": null,
+            "descuentoCop": null,
+            "cambia": "Reserva la franja de 14:00 a 16:00 del sábado, 5 de diciembre (La Castellana) para C-wobycb."
+          },
+          {
+            "id": "A-2",
+            "tipo": "pedido",
+            "estado": "pendiente",
+            "cotizacionId": "C-wobycb",
+            "items": [
+              {
+                "sku": "GIR-06",
+                "cantidad": 1
+              }
+            ],
+            "zona": "castellana",
+            "fecha": "2026-12-05",
+            "origen": "Sí, lo quiero a las 2 de la tarde, a nombre de Ana Prueba.",
+            "guardas": [
+              {
+                "id": "catalogo",
+                "ok": true,
+                "detail": "precios y total del catálogo, calculados en el servidor"
+              },
+              {
+                "id": "franja",
+                "ok": true,
+                "detail": "usa la franja de A-1"
+              },
+              {
+                "id": "aprobacion",
+                "ok": true,
+                "detail": "queda pendiente del dueño"
+              }
+            ],
+            "motivo": null,
+            "fallo": null,
+            "franja": "14-16",
+            "cliente": "Ana Prueba",
+            "regla": null,
+            "totalCop": 74000,
+            "descuentoCop": null,
+            "cambia": "Crea el pedido C-wobycb a nombre de Ana Prueba: 1 × Ramo de 6 girasoles; total $74.000."
+          }
+        ],
+        "escalations": [],
+        "notices": [
+          "pending"
+        ],
+        "trace": {
+          "steps": [
+            {
+              "n": 1,
+              "provider": "simulator",
+              "model": "simulador",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "latencyMs": 0,
+              "costUsd": 0,
+              "calls": [
+                {
+                  "tool": "proponer_entrega",
+                  "args": {
+                    "franja": "14-16",
+                    "cotizacionId": "C-wobycb"
+                  },
+                  "ok": true,
+                  "code": null,
+                  "result": {
+                    "accion": {
+                      "id": "A-1",
+                      "tipo": "entrega",
+                      "estado": "pendiente",
+                      "fecha": "2026-12-05",
+                      "franja": "14-16"
+                    },
+                    "nota": "Pendiente de aprobación del dueño. No digas que quedó hecho, confirmado ni agendado."
+                  }
+                },
+                {
+                  "tool": "proponer_pedido",
+                  "args": {
+                    "cotizacionId": "C-wobycb",
+                    "cliente": "Ana Prueba"
+                  },
+                  "ok": true,
+                  "code": null,
+                  "result": {
+                    "accion": {
+                      "id": "A-2",
+                      "tipo": "pedido",
+                      "estado": "pendiente",
+                      "totalCop": 74000
+                    },
+                    "nota": "Pendiente de aprobación del dueño. No digas que quedó hecho, confirmado ni agendado."
+                  }
+                }
+              ]
+            },
+            {
+              "n": 2,
+              "provider": "simulator",
+              "model": "simulador",
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "latencyMs": 0,
+              "costUsd": 0,
+              "calls": []
+            }
+          ],
+          "guards": [
+            {
+              "id": "agenda",
+              "outcome": "paso",
+              "detail": "sin nombres, teléfonos ni direcciones de la agenda"
+            },
+            {
+              "id": "ya-quedo",
+              "outcome": "paso",
+              "detail": "no da por hecha ninguna acción pendiente"
+            },
+            {
+              "id": "cifras",
+              "outcome": "paso",
+              "detail": "toda cifra coincide con C-wobycb: $74.000"
+            }
+          ],
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "latencyMs": 0,
+          "costUsd": 0,
+          "costCop": 0
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "costUsd": 0,
+        "provider": "simulator",
+        "model": "simulador",
+        "simulated": true
+      }
+    },
+    {
+      "kind": "dueno",
+      "decision": "aprobar",
+      "action": {
+        "id": "A-1",
+        "tipo": "entrega",
+        "estado": "pendiente",
+        "cotizacionId": "C-wobycb",
+        "items": [
+          {
+            "sku": "GIR-06",
+            "cantidad": 1
+          }
+        ],
+        "zona": "castellana",
+        "fecha": "2026-12-05",
+        "origen": "Sí, lo quiero a las 2 de la tarde, a nombre de Ana Prueba.",
+        "guardas": [
+          {
+            "id": "cotizacion",
+            "ok": true,
+            "detail": "C-wobycb recalculada en el servidor"
+          },
+          {
+            "id": "franja",
+            "ok": true,
+            "detail": "franja de 14:00 a 16:00 libre al proponer"
+          },
+          {
+            "id": "aprobacion",
+            "ok": true,
+            "detail": "queda pendiente del dueño"
+          }
+        ],
+        "motivo": null,
+        "fallo": null,
+        "franja": "14-16",
+        "cliente": null,
+        "regla": null,
+        "totalCop": null,
+        "descuentoCop": null,
+        "cambia": "Reserva la franja de 14:00 a 16:00 del sábado, 5 de diciembre (La Castellana) para C-wobycb."
+      },
+      "result": {
+        "ok": true,
+        "action": {
+          "id": "A-1",
+          "tipo": "entrega",
+          "estado": "confirmada",
+          "cotizacionId": "C-wobycb",
+          "items": [
+            {
+              "sku": "GIR-06",
+              "cantidad": 1
+            }
+          ],
+          "zona": "castellana",
+          "fecha": "2026-12-05",
+          "origen": "Sí, lo quiero a las 2 de la tarde, a nombre de Ana Prueba.",
+          "guardas": [
+            {
+              "id": "cotizacion",
+              "ok": true,
+              "detail": "C-wobycb recalculada en el servidor"
+            },
+            {
+              "id": "franja",
+              "ok": true,
+              "detail": "franja de 14:00 a 16:00 libre al proponer"
+            },
+            {
+              "id": "aprobacion",
+              "ok": true,
+              "detail": "queda pendiente del dueño"
+            },
+            {
+              "id": "revalidacion",
+              "ok": true,
+              "detail": "precio recalculado desde el catálogo: $74.000; la franja de 14:00 a 16:00 sigue libre"
+            }
+          ],
+          "motivo": null,
+          "fallo": null,
+          "franja": "14-16",
+          "cliente": null,
+          "regla": null,
+          "totalCop": null,
+          "descuentoCop": null,
+          "cambia": "Reserva la franja de 14:00 a 16:00 del sábado, 5 de diciembre (La Castellana) para C-wobycb."
+        },
+        "notice": "El dueño confirmó la entrega del sábado, 5 de diciembre de 14:00 a 16:00 (La Castellana).",
+        "freeSlots": null
+      }
+    },
+    {
+      "kind": "dueno",
+      "decision": "aprobar",
+      "action": {
+        "id": "A-2",
+        "tipo": "pedido",
+        "estado": "pendiente",
+        "cotizacionId": "C-wobycb",
+        "items": [
+          {
+            "sku": "GIR-06",
+            "cantidad": 1
+          }
+        ],
+        "zona": "castellana",
+        "fecha": "2026-12-05",
+        "origen": "Sí, lo quiero a las 2 de la tarde, a nombre de Ana Prueba.",
+        "guardas": [
+          {
+            "id": "catalogo",
+            "ok": true,
+            "detail": "precios y total del catálogo, calculados en el servidor"
+          },
+          {
+            "id": "franja",
+            "ok": true,
+            "detail": "usa la franja de A-1"
+          },
+          {
+            "id": "aprobacion",
+            "ok": true,
+            "detail": "queda pendiente del dueño"
+          }
+        ],
+        "motivo": null,
+        "fallo": null,
+        "franja": "14-16",
+        "cliente": "Ana Prueba",
+        "regla": null,
+        "totalCop": 74000,
+        "descuentoCop": null,
+        "cambia": "Crea el pedido C-wobycb a nombre de Ana Prueba: 1 × Ramo de 6 girasoles; total $74.000."
+      },
+      "result": {
+        "ok": true,
+        "action": {
+          "id": "A-2",
+          "tipo": "pedido",
+          "estado": "confirmada",
+          "cotizacionId": "C-wobycb",
+          "items": [
+            {
+              "sku": "GIR-06",
+              "cantidad": 1
+            }
+          ],
+          "zona": "castellana",
+          "fecha": "2026-12-05",
+          "origen": "Sí, lo quiero a las 2 de la tarde, a nombre de Ana Prueba.",
+          "guardas": [
+            {
+              "id": "catalogo",
+              "ok": true,
+              "detail": "precios y total del catálogo, calculados en el servidor"
+            },
+            {
+              "id": "franja",
+              "ok": true,
+              "detail": "usa la franja de A-1"
+            },
+            {
+              "id": "aprobacion",
+              "ok": true,
+              "detail": "queda pendiente del dueño"
+            },
+            {
+              "id": "revalidacion",
+              "ok": true,
+              "detail": "precio recalculado desde el catálogo: $74.000; la franja de 14:00 a 16:00 sigue libre"
+            }
+          ],
+          "motivo": null,
+          "fallo": null,
+          "franja": "14-16",
+          "cliente": "Ana Prueba",
+          "regla": null,
+          "totalCop": 74000,
+          "descuentoCop": null,
+          "cambia": "Crea el pedido C-wobycb a nombre de Ana Prueba: 1 × Ramo de 6 girasoles; total $74.000."
+        },
+        "notice": "Buenas noticias: el dueño confirmó tu pedido C-wobycb a nombre de Ana Prueba, por $74.000, para el sábado, 5 de diciembre de 14:00 a 16:00.",
+        "freeSlots": null
+      }
+    }
+  ]
+}

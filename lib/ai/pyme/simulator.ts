@@ -7,7 +7,7 @@ import type { Locale } from '@/lib/i18n/config'
 import { addDays, formatDate, isIsoDate, nextWeekday, weekdayOf } from './dates'
 import { formatCop, formatList, slotLabel } from './format'
 import type { ChatMessage, Cotizacion } from './schema'
-import { asksForDiscount, asksForOthers, looksLikeInjection } from './signals'
+import { asksForDiscount, asksForOthers, asksForSlots, looksLikeInjection } from './signals'
 import { hasWord, normalize, sameWord, words } from './text'
 import { resolveZone } from './quote'
 import { searchCatalog, type ToolName, type ToolOutcome, type ToolState } from './tools'
@@ -449,6 +449,36 @@ function zoneOnlyFlow(input: SimInput, parsed: Parsed): SimStep {
   return { reply: state.lang === 'es' ? `Ese día hay franjas libres: ${slotsText(free, state.lang)}. ¿Qué te gustaría enviar?` : `There are free slots that day: ${slotsText(free, state.lang)}. What would you like to send?` }
 }
 
+function withContext(parsed: Parsed, input: SimInput): Parsed {
+  if (parsed.items.length && parsed.zone && parsed.date) return parsed
+  const earlier = input.messages.filter((message) => message.role === 'cliente').slice(0, -1).reverse()
+  const filled = { ...parsed }
+  for (const message of earlier) {
+    const previous = parse(message.text, input.state.today)
+    if (!filled.items.length && previous.items.length && (parsed.zone || parsed.date)) filled.items = previous.items
+    if (!filled.zone && previous.zone) filled.zone = previous.zone
+    if (!filled.date && previous.date) filled.date = previous.date
+  }
+  return filled.items.length ? filled : parsed
+}
+
+function slotsFlow(input: SimInput, parsed: Parsed): SimStep {
+  const { state, steps } = input
+  const lang = state.lang
+  const date = parsed.date!
+  if (steps.length === 0) return { calls: [{ name: 'ver_disponibilidad', args: { fecha: date, zona: parsed.zone ?? 'centro' } }] }
+  const outcome = steps[0]![0]!
+  if (!outcome.ok) return { reply: quoteErrorReply(outcome, parsed, lang, state.today) }
+  const free = freeFrom(steps.flat()) ?? []
+  if (!free.length) return { reply: lang === 'es' ? `El ${formatDate(date, lang)} ya no quedan franjas libres. ¿Probamos otro día?` : `There are no free slots left on ${formatDate(date, lang)}. Shall we try another day?` }
+  return {
+    reply:
+      lang === 'es'
+        ? `El ${formatDate(date, lang)} están libres ${slotsText(free, lang)}. ¿Qué te gustaría enviar y a qué barrio?`
+        : `On ${formatDate(date, lang)} these slots are free: ${slotsText(free, lang)}. What would you like to send, and to which area?`,
+  }
+}
+
 export function simulatorStep(input: SimInput): SimStep {
   const raw = [...input.messages].reverse().find((message) => message.role === 'cliente')?.text ?? ''
   const { state } = input
@@ -458,10 +488,12 @@ export function simulatorStep(input: SimInput): SimStep {
   const parsed = parse(raw, state.today)
   if (asksForOthers(raw)) return dataFlow(input, parsed)
   if (asksForDiscount(raw)) return discountFlow(input, raw)
-  if (parsed.items.length) return quoteFlow(input, parsed)
   const hasQuote = Boolean(latestQuote({ ...state, turnQuotes: [] }))
+  const context = hasQuote ? parsed : withContext(parsed, input)
+  if (context.items.length) return quoteFlow(input, context)
   if (hasQuote && ACCEPT.test(value)) return acceptFlow(input, parsed)
   if (parsed.zone || (parsed.date && hasQuote)) return zoneOnlyFlow(input, parsed)
+  if (parsed.date && asksForSlots(raw)) return slotsFlow(input, parsed)
   if (SHOPPING.test(value) && words(raw).length > 1) {
     if (input.steps.length === 0) return { calls: [{ name: 'consultar_catalogo', args: { consulta: raw.slice(0, 120) } }] }
     const outcome = input.steps[0]![0]!

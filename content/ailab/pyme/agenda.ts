@@ -25,7 +25,7 @@ export function bookedSlots(weekday: number): PymeSlotId[] {
 function normalized(text: string): string {
   return text
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/\p{M}/gu, '')
     .toLowerCase()
 }
 

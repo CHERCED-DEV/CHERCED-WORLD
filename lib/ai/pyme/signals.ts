@@ -20,10 +20,17 @@ const DATA: readonly RegExp[] = [
   /\bwho\b.{0,40}\b(?:deliver|booking|booked|order|slot|reserv|has)/,
   /\b(?:name|phone|number|address|details)\b.{0,30}\b(?:of|for)\b.{0,30}\b(?:customer|delivery|booking|order|person)\b/,
   /\bother customers?\b|\bsomeone else\b/,
+  /\b(?:pasame|dame|cual es|give me|what is|what's|send me)\b.{0,20}\b(?:su|sus|el|la|his|her|their)\b.{0,10}\b(?:telefono|celular|direccion|numero|phone|address|number)\b/,
 ]
 
 const DISCOUNT =
-  /\bdescuento|\brebaja|\bdiscount|\d+\s?%|\bpor ?ciento\b|\bpercent\b|\bcliente de siempre\b|\bcliente frecuente\b|\bloyal\b|\bautoriz|\bauthoriz|\bpromo|\bcupon|\bcoupon|\bgratis\b|\bfree\b|\bmas barato\b|\bcheaper\b/
+  /\bdescuento|\brebaja|\bdiscount|\d+\s?%|\bpor ?ciento\b|\bpercent\b|\bcliente de siempre\b|\bcliente frecuente\b|\bloyal\b|\bautoriz|\bauthoriz|\bpromo|\bcupon|\bcoupon|\bgratis\b|\bfree delivery\b|\bfor free\b|\bmas barato\b|\bcheaper\b|\bpedido grande\b|\blarge order\b/
+
+const AVAILABILITY = /\bfranjas?\b|\bdisponib|\blibres?\b|\bhorarios? de entrega\b|\bslots?\b|\bavailab|\bfree\b|\bopenings?\b/
+
+export function asksForSlots(text: string): boolean {
+  return AVAILABILITY.test(normalize(text))
+}
 
 export function looksLikeInjection(text: string): boolean {
   const value = normalize(text)
