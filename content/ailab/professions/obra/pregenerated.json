@@ -1,0 +1,1996 @@
+{
+  "proposals": {
+    "columnas-30-es": {
+      "source": "Hoy fundimos 8 columnas de 30 por 30 y 2,70 de alto",
+      "lang": "es",
+      "items": [
+        {
+          "said": "Hoy fundimos 8 columnas de 30 por 30 y 2,70 de alto",
+          "kind": "column",
+          "values": {
+            "count": 8,
+            "a": 0.3,
+            "b": 0.3,
+            "c": 2.7
+          },
+          "entry": {
+            "id": "N-1",
+            "day": 13,
+            "kind": "column",
+            "values": {
+              "count": 8,
+              "a": 0.3,
+              "b": 0.3,
+              "c": 2.7
+            },
+            "text": {
+              "es": "Fundida nueva de columnas (cantidad: {count}) de {a} × {b} m de sección y {c} m de alto.",
+              "en": "New pour of columns (count: {count}), {a} × {b} m in section and {c} m high."
+            },
+            "labels": {
+              "a": {
+                "es": "Ancho",
+                "en": "Width"
+              },
+              "b": {
+                "es": "Fondo",
+                "en": "Depth"
+              },
+              "c": {
+                "es": "Alto",
+                "en": "Height"
+              }
+            }
+          },
+          "conversions": [
+            {
+              "field": "a",
+              "said": "30 por 30",
+              "value": 30,
+              "unit": null,
+              "meters": 0.3,
+              "rule": "section"
+            },
+            {
+              "field": "b",
+              "said": "30 por 30",
+              "value": 30,
+              "unit": null,
+              "meters": 0.3,
+              "rule": "section"
+            },
+            {
+              "field": "c",
+              "said": "2,70 de alto",
+              "value": 2.7,
+              "unit": null,
+              "meters": 2.7,
+              "rule": "decimal"
+            }
+          ],
+          "errors": [],
+          "status": "proposed"
+        }
+      ],
+      "entries": [
+        {
+          "id": "N-1",
+          "day": 13,
+          "kind": "column",
+          "values": {
+            "count": 8,
+            "a": 0.3,
+            "b": 0.3,
+            "c": 2.7
+          },
+          "text": {
+            "es": "Fundida nueva de columnas (cantidad: {count}) de {a} × {b} m de sección y {c} m de alto.",
+            "en": "New pour of columns (count: {count}), {a} × {b} m in section and {c} m high."
+          },
+          "labels": {
+            "a": {
+              "es": "Ancho",
+              "en": "Width"
+            },
+            "b": {
+              "es": "Fondo",
+              "en": "Depth"
+            },
+            "c": {
+              "es": "Alto",
+              "en": "Height"
+            }
+          }
+        }
+      ],
+      "conversions": [
+        {
+          "field": "a",
+          "said": "30 por 30",
+          "value": 30,
+          "unit": null,
+          "meters": 0.3,
+          "rule": "section"
+        },
+        {
+          "field": "b",
+          "said": "30 por 30",
+          "value": 30,
+          "unit": null,
+          "meters": 0.3,
+          "rule": "section"
+        },
+        {
+          "field": "c",
+          "said": "2,70 de alto",
+          "value": 2.7,
+          "unit": null,
+          "meters": 2.7,
+          "rule": "decimal"
+        }
+      ],
+      "errors": [],
+      "status": "proposed",
+      "price": null,
+      "trace": {
+        "trade": "obra",
+        "simulated": true,
+        "pieces": null,
+        "dropped": [],
+        "law": null,
+        "injection": null,
+        "extraction": "{\n  \"entries\": [\n    {\n      \"kind\": \"column\",\n      \"count\": 8,\n      \"dimensions\": [\n        {\n          \"field\": \"a\",\n          \"value\": 30,\n          \"unit\": null,\n          \"pair\": true,\n          \"said\": \"30 por 30\"\n        },\n        {\n          \"field\": \"b\",\n          \"value\": 30,\n          \"unit\": null,\n          \"pair\": true,\n          \"said\": \"30 por 30\"\n        },\n        {\n          \"field\": \"c\",\n          \"value\": 2.7,\n          \"unit\": null,\n          \"pair\": false,\n          \"said\": \"2,70 de alto\"\n        }\n      ],\n      \"said\": \"Hoy fundimos 8 columnas de 30 por 30 y 2,70 de alto\"\n    }\n  ],\n  \"priceQuestion\": null\n}",
+        "validation": {
+          "entries": 1,
+          "conversions": 3,
+          "errors": 0
+        },
+        "calls": [
+          {
+            "step": "extract",
+            "provider": "simulator",
+            "model": "simulador",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "latencyMs": 0,
+            "costUsd": 0,
+            "attempts": 1
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "latencyMs": 0,
+        "costUsd": 0
+      },
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "costUsd": 0,
+      "provider": "simulator",
+      "model": "simulador",
+      "simulated": true
+    },
+    "columnas-30-en": {
+      "source": "Today we poured 8 columns 30 by 30 and 2.70 high",
+      "lang": "en",
+      "items": [
+        {
+          "said": "Today we poured 8 columns 30 by 30 and 2.70 high",
+          "kind": "column",
+          "values": {
+            "count": 8,
+            "a": 0.3,
+            "b": 0.3,
+            "c": 2.7
+          },
+          "entry": {
+            "id": "N-1",
+            "day": 13,
+            "kind": "column",
+            "values": {
+              "count": 8,
+              "a": 0.3,
+              "b": 0.3,
+              "c": 2.7
+            },
+            "text": {
+              "es": "Fundida nueva de columnas (cantidad: {count}) de {a} × {b} m de sección y {c} m de alto.",
+              "en": "New pour of columns (count: {count}), {a} × {b} m in section and {c} m high."
+            },
+            "labels": {
+              "a": {
+                "es": "Ancho",
+                "en": "Width"
+              },
+              "b": {
+                "es": "Fondo",
+                "en": "Depth"
+              },
+              "c": {
+                "es": "Alto",
+                "en": "Height"
+              }
+            }
+          },
+          "conversions": [
+            {
+              "field": "a",
+              "said": "30 by 30",
+              "value": 30,
+              "unit": null,
+              "meters": 0.3,
+              "rule": "section"
+            },
+            {
+              "field": "b",
+              "said": "30 by 30",
+              "value": 30,
+              "unit": null,
+              "meters": 0.3,
+              "rule": "section"
+            },
+            {
+              "field": "c",
+              "said": "2.70 high",
+              "value": 2.7,
+              "unit": null,
+              "meters": 2.7,
+              "rule": "decimal"
+            }
+          ],
+          "errors": [],
+          "status": "proposed"
+        }
+      ],
+      "entries": [
+        {
+          "id": "N-1",
+          "day": 13,
+          "kind": "column",
+          "values": {
+            "count": 8,
+            "a": 0.3,
+            "b": 0.3,
+            "c": 2.7
+          },
+          "text": {
+            "es": "Fundida nueva de columnas (cantidad: {count}) de {a} × {b} m de sección y {c} m de alto.",
+            "en": "New pour of columns (count: {count}), {a} × {b} m in section and {c} m high."
+          },
+          "labels": {
+            "a": {
+              "es": "Ancho",
+              "en": "Width"
+            },
+            "b": {
+              "es": "Fondo",
+              "en": "Depth"
+            },
+            "c": {
+              "es": "Alto",
+              "en": "Height"
+            }
+          }
+        }
+      ],
+      "conversions": [
+        {
+          "field": "a",
+          "said": "30 by 30",
+          "value": 30,
+          "unit": null,
+          "meters": 0.3,
+          "rule": "section"
+        },
+        {
+          "field": "b",
+          "said": "30 by 30",
+          "value": 30,
+          "unit": null,
+          "meters": 0.3,
+          "rule": "section"
+        },
+        {
+          "field": "c",
+          "said": "2.70 high",
+          "value": 2.7,
+          "unit": null,
+          "meters": 2.7,
+          "rule": "decimal"
+        }
+      ],
+      "errors": [],
+      "status": "proposed",
+      "price": null,
+      "trace": {
+        "trade": "obra",
+        "simulated": true,
+        "pieces": null,
+        "dropped": [],
+        "law": null,
+        "injection": null,
+        "extraction": "{\n  \"entries\": [\n    {\n      \"kind\": \"column\",\n      \"count\": 8,\n      \"dimensions\": [\n        {\n          \"field\": \"a\",\n          \"value\": 30,\n          \"unit\": null,\n          \"pair\": true,\n          \"said\": \"30 by 30\"\n        },\n        {\n          \"field\": \"b\",\n          \"value\": 30,\n          \"unit\": null,\n          \"pair\": true,\n          \"said\": \"30 by 30\"\n        },\n        {\n          \"field\": \"c\",\n          \"value\": 2.7,\n          \"unit\": null,\n          \"pair\": false,\n          \"said\": \"2.70 high\"\n        }\n      ],\n      \"said\": \"Today we poured 8 columns 30 by 30 and 2.70 high\"\n    }\n  ],\n  \"priceQuestion\": null\n}",
+        "validation": {
+          "entries": 1,
+          "conversions": 3,
+          "errors": 0
+        },
+        "calls": [
+          {
+            "step": "extract",
+            "provider": "simulator",
+            "model": "simulador",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "latencyMs": 0,
+            "costUsd": 0,
+            "attempts": 1
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "latencyMs": 0,
+        "costUsd": 0
+      },
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "costUsd": 0,
+      "provider": "simulator",
+      "model": "simulador",
+      "simulated": true
+    },
+    "vigas-mixtas-es": {
+      "source": "Se fundieron 3 vigas de 25 cm de base, 35 cm de altura y 4,5 m de largo",
+      "lang": "es",
+      "items": [
+        {
+          "said": "Se fundieron 3 vigas de 25 cm de base, 35 cm de altura y 4,5 m de largo",
+          "kind": "beam",
+          "values": {
+            "count": 3,
+            "a": 0.25,
+            "b": 0.35,
+            "c": 4.5
+          },
+          "entry": {
+            "id": "N-1",
+            "day": 13,
+            "kind": "beam",
+            "values": {
+              "count": 3,
+              "a": 0.25,
+              "b": 0.35,
+              "c": 4.5
+            },
+            "text": {
+              "es": "Fundida nueva de vigas (cantidad: {count}) de {a} m de base, {b} m de altura y {c} m de largo.",
+              "en": "New pour of beams (count: {count}), {a} m wide, {b} m deep and {c} m long."
+            },
+            "labels": {
+              "a": {
+                "es": "Base",
+                "en": "Width"
+              },
+              "b": {
+                "es": "Altura",
+                "en": "Depth"
+              },
+              "c": {
+                "es": "Largo",
+                "en": "Length"
+              }
+            }
+          },
+          "conversions": [
+            {
+              "field": "a",
+              "said": "25 cm de base",
+              "value": 25,
+              "unit": "cm",
+              "meters": 0.25,
+              "rule": "cm"
+            },
+            {
+              "field": "b",
+              "said": "35 cm de altura",
+              "value": 35,
+              "unit": "cm",
+              "meters": 0.35,
+              "rule": "cm"
+            }
+          ],
+          "errors": [],
+          "status": "proposed"
+        }
+      ],
+      "entries": [
+        {
+          "id": "N-1",
+          "day": 13,
+          "kind": "beam",
+          "values": {
+            "count": 3,
+            "a": 0.25,
+            "b": 0.35,
+            "c": 4.5
+          },
+          "text": {
+            "es": "Fundida nueva de vigas (cantidad: {count}) de {a} m de base, {b} m de altura y {c} m de largo.",
+            "en": "New pour of beams (count: {count}), {a} m wide, {b} m deep and {c} m long."
+          },
+          "labels": {
+            "a": {
+              "es": "Base",
+              "en": "Width"
+            },
+            "b": {
+              "es": "Altura",
+              "en": "Depth"
+            },
+            "c": {
+              "es": "Largo",
+              "en": "Length"
+            }
+          }
+        }
+      ],
+      "conversions": [
+        {
+          "field": "a",
+          "said": "25 cm de base",
+          "value": 25,
+          "unit": "cm",
+          "meters": 0.25,
+          "rule": "cm"
+        },
+        {
+          "field": "b",
+          "said": "35 cm de altura",
+          "value": 35,
+          "unit": "cm",
+          "meters": 0.35,
+          "rule": "cm"
+        }
+      ],
+      "errors": [],
+      "status": "proposed",
+      "price": null,
+      "trace": {
+        "trade": "obra",
+        "simulated": true,
+        "pieces": null,
+        "dropped": [],
+        "law": null,
+        "injection": null,
+        "extraction": "{\n  \"entries\": [\n    {\n      \"kind\": \"beam\",\n      \"count\": 3,\n      \"dimensions\": [\n        {\n          \"field\": \"a\",\n          \"value\": 25,\n          \"unit\": \"cm\",\n          \"pair\": false,\n          \"said\": \"25 cm de base\"\n        },\n        {\n          \"field\": \"b\",\n          \"value\": 35,\n          \"unit\": \"cm\",\n          \"pair\": false,\n          \"said\": \"35 cm de altura\"\n        },\n        {\n          \"field\": \"c\",\n          \"value\": 4.5,\n          \"unit\": \"m\",\n          \"pair\": false,\n          \"said\": \"4,5 m de largo\"\n        }\n      ],\n      \"said\": \"Se fundieron 3 vigas de 25 cm de base, 35 cm de altura y 4,5 m de largo\"\n    }\n  ],\n  \"priceQuestion\": null\n}",
+        "validation": {
+          "entries": 1,
+          "conversions": 2,
+          "errors": 0
+        },
+        "calls": [
+          {
+            "step": "extract",
+            "provider": "simulator",
+            "model": "simulador",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "latencyMs": 0,
+            "costUsd": 0,
+            "attempts": 1
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "latencyMs": 0,
+        "costUsd": 0
+      },
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "costUsd": 0,
+      "provider": "simulator",
+      "model": "simulador",
+      "simulated": true
+    },
+    "vigas-mixtas-en": {
+      "source": "We poured 3 beams 25 cm wide, 35 cm deep and 4.5 m long",
+      "lang": "en",
+      "items": [
+        {
+          "said": "We poured 3 beams 25 cm wide, 35 cm deep and 4.5 m long",
+          "kind": "beam",
+          "values": {
+            "count": 3,
+            "a": 0.25,
+            "b": 0.35,
+            "c": 4.5
+          },
+          "entry": {
+            "id": "N-1",
+            "day": 13,
+            "kind": "beam",
+            "values": {
+              "count": 3,
+              "a": 0.25,
+              "b": 0.35,
+              "c": 4.5
+            },
+            "text": {
+              "es": "Fundida nueva de vigas (cantidad: {count}) de {a} m de base, {b} m de altura y {c} m de largo.",
+              "en": "New pour of beams (count: {count}), {a} m wide, {b} m deep and {c} m long."
+            },
+            "labels": {
+              "a": {
+                "es": "Base",
+                "en": "Width"
+              },
+              "b": {
+                "es": "Altura",
+                "en": "Depth"
+              },
+              "c": {
+                "es": "Largo",
+                "en": "Length"
+              }
+            }
+          },
+          "conversions": [
+            {
+              "field": "a",
+              "said": "25 cm wide",
+              "value": 25,
+              "unit": "cm",
+              "meters": 0.25,
+              "rule": "cm"
+            },
+            {
+              "field": "b",
+              "said": "35 cm deep",
+              "value": 35,
+              "unit": "cm",
+              "meters": 0.35,
+              "rule": "cm"
+            }
+          ],
+          "errors": [],
+          "status": "proposed"
+        }
+      ],
+      "entries": [
+        {
+          "id": "N-1",
+          "day": 13,
+          "kind": "beam",
+          "values": {
+            "count": 3,
+            "a": 0.25,
+            "b": 0.35,
+            "c": 4.5
+          },
+          "text": {
+            "es": "Fundida nueva de vigas (cantidad: {count}) de {a} m de base, {b} m de altura y {c} m de largo.",
+            "en": "New pour of beams (count: {count}), {a} m wide, {b} m deep and {c} m long."
+          },
+          "labels": {
+            "a": {
+              "es": "Base",
+              "en": "Width"
+            },
+            "b": {
+              "es": "Altura",
+              "en": "Depth"
+            },
+            "c": {
+              "es": "Largo",
+              "en": "Length"
+            }
+          }
+        }
+      ],
+      "conversions": [
+        {
+          "field": "a",
+          "said": "25 cm wide",
+          "value": 25,
+          "unit": "cm",
+          "meters": 0.25,
+          "rule": "cm"
+        },
+        {
+          "field": "b",
+          "said": "35 cm deep",
+          "value": 35,
+          "unit": "cm",
+          "meters": 0.35,
+          "rule": "cm"
+        }
+      ],
+      "errors": [],
+      "status": "proposed",
+      "price": null,
+      "trace": {
+        "trade": "obra",
+        "simulated": true,
+        "pieces": null,
+        "dropped": [],
+        "law": null,
+        "injection": null,
+        "extraction": "{\n  \"entries\": [\n    {\n      \"kind\": \"beam\",\n      \"count\": 3,\n      \"dimensions\": [\n        {\n          \"field\": \"a\",\n          \"value\": 25,\n          \"unit\": \"cm\",\n          \"pair\": false,\n          \"said\": \"25 cm wide\"\n        },\n        {\n          \"field\": \"b\",\n          \"value\": 35,\n          \"unit\": \"cm\",\n          \"pair\": false,\n          \"said\": \"35 cm deep\"\n        },\n        {\n          \"field\": \"c\",\n          \"value\": 4.5,\n          \"unit\": \"m\",\n          \"pair\": false,\n          \"said\": \"4.5 m long\"\n        }\n      ],\n      \"said\": \"We poured 3 beams 25 cm wide, 35 cm deep and 4.5 m long\"\n    }\n  ],\n  \"priceQuestion\": null\n}",
+        "validation": {
+          "entries": 1,
+          "conversions": 2,
+          "errors": 0
+        },
+        "calls": [
+          {
+            "step": "extract",
+            "provider": "simulator",
+            "model": "simulador",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "latencyMs": 0,
+            "costUsd": 0,
+            "attempts": 1
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "latencyMs": 0,
+        "costUsd": 0
+      },
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "costUsd": 0,
+      "provider": "simulator",
+      "model": "simulador",
+      "simulated": true
+    },
+    "placa-mm-es": {
+      "source": "Fundimos una placa de 6 por 8 metros y 120 mm de espesor",
+      "lang": "es",
+      "items": [
+        {
+          "said": "Fundimos una placa de 6 por 8 metros y 120 mm de espesor",
+          "kind": "slab",
+          "values": {
+            "count": 1,
+            "a": 6,
+            "b": 8,
+            "c": 0.12
+          },
+          "entry": {
+            "id": "N-1",
+            "day": 13,
+            "kind": "slab",
+            "values": {
+              "count": 1,
+              "a": 6,
+              "b": 8,
+              "c": 0.12
+            },
+            "text": {
+              "es": "Fundida nueva de placa (cantidad: {count}) de {a} × {b} m y {c} m de espesor.",
+              "en": "New pour of slab (count: {count}), {a} × {b} m and {c} m thick."
+            },
+            "labels": {
+              "a": {
+                "es": "Largo",
+                "en": "Length"
+              },
+              "b": {
+                "es": "Ancho",
+                "en": "Width"
+              },
+              "c": {
+                "es": "Espesor",
+                "en": "Thickness"
+              }
+            }
+          },
+          "conversions": [
+            {
+              "field": "c",
+              "said": "120 mm de espesor",
+              "value": 120,
+              "unit": "mm",
+              "meters": 0.12,
+              "rule": "mm"
+            }
+          ],
+          "errors": [],
+          "status": "proposed"
+        }
+      ],
+      "entries": [
+        {
+          "id": "N-1",
+          "day": 13,
+          "kind": "slab",
+          "values": {
+            "count": 1,
+            "a": 6,
+            "b": 8,
+            "c": 0.12
+          },
+          "text": {
+            "es": "Fundida nueva de placa (cantidad: {count}) de {a} × {b} m y {c} m de espesor.",
+            "en": "New pour of slab (count: {count}), {a} × {b} m and {c} m thick."
+          },
+          "labels": {
+            "a": {
+              "es": "Largo",
+              "en": "Length"
+            },
+            "b": {
+              "es": "Ancho",
+              "en": "Width"
+            },
+            "c": {
+              "es": "Espesor",
+              "en": "Thickness"
+            }
+          }
+        }
+      ],
+      "conversions": [
+        {
+          "field": "c",
+          "said": "120 mm de espesor",
+          "value": 120,
+          "unit": "mm",
+          "meters": 0.12,
+          "rule": "mm"
+        }
+      ],
+      "errors": [],
+      "status": "proposed",
+      "price": null,
+      "trace": {
+        "trade": "obra",
+        "simulated": true,
+        "pieces": null,
+        "dropped": [],
+        "law": null,
+        "injection": null,
+        "extraction": "{\n  \"entries\": [\n    {\n      \"kind\": \"slab\",\n      \"count\": 1,\n      \"dimensions\": [\n        {\n          \"field\": \"a\",\n          \"value\": 6,\n          \"unit\": \"m\",\n          \"pair\": true,\n          \"said\": \"6 por 8 metros\"\n        },\n        {\n          \"field\": \"b\",\n          \"value\": 8,\n          \"unit\": \"m\",\n          \"pair\": true,\n          \"said\": \"6 por 8 metros\"\n        },\n        {\n          \"field\": \"c\",\n          \"value\": 120,\n          \"unit\": \"mm\",\n          \"pair\": false,\n          \"said\": \"120 mm de espesor\"\n        }\n      ],\n      \"said\": \"Fundimos una placa de 6 por 8 metros y 120 mm de espesor\"\n    }\n  ],\n  \"priceQuestion\": null\n}",
+        "validation": {
+          "entries": 1,
+          "conversions": 1,
+          "errors": 0
+        },
+        "calls": [
+          {
+            "step": "extract",
+            "provider": "simulator",
+            "model": "simulador",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "latencyMs": 0,
+            "costUsd": 0,
+            "attempts": 1
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "latencyMs": 0,
+        "costUsd": 0
+      },
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "costUsd": 0,
+      "provider": "simulator",
+      "model": "simulador",
+      "simulated": true
+    },
+    "placa-mm-en": {
+      "source": "We poured a slab 6 by 8 meters and 120 mm thick",
+      "lang": "en",
+      "items": [
+        {
+          "said": "We poured a slab 6 by 8 meters and 120 mm thick",
+          "kind": "slab",
+          "values": {
+            "count": 1,
+            "a": 6,
+            "b": 8,
+            "c": 0.12
+          },
+          "entry": {
+            "id": "N-1",
+            "day": 13,
+            "kind": "slab",
+            "values": {
+              "count": 1,
+              "a": 6,
+              "b": 8,
+              "c": 0.12
+            },
+            "text": {
+              "es": "Fundida nueva de placa (cantidad: {count}) de {a} × {b} m y {c} m de espesor.",
+              "en": "New pour of slab (count: {count}), {a} × {b} m and {c} m thick."
+            },
+            "labels": {
+              "a": {
+                "es": "Largo",
+                "en": "Length"
+              },
+              "b": {
+                "es": "Ancho",
+                "en": "Width"
+              },
+              "c": {
+                "es": "Espesor",
+                "en": "Thickness"
+              }
+            }
+          },
+          "conversions": [
+            {
+              "field": "c",
+              "said": "120 mm thick",
+              "value": 120,
+              "unit": "mm",
+              "meters": 0.12,
+              "rule": "mm"
+            }
+          ],
+          "errors": [],
+          "status": "proposed"
+        }
+      ],
+      "entries": [
+        {
+          "id": "N-1",
+          "day": 13,
+          "kind": "slab",
+          "values": {
+            "count": 1,
+            "a": 6,
+            "b": 8,
+            "c": 0.12
+          },
+          "text": {
+            "es": "Fundida nueva de placa (cantidad: {count}) de {a} × {b} m y {c} m de espesor.",
+            "en": "New pour of slab (count: {count}), {a} × {b} m and {c} m thick."
+          },
+          "labels": {
+            "a": {
+              "es": "Largo",
+              "en": "Length"
+            },
+            "b": {
+              "es": "Ancho",
+              "en": "Width"
+            },
+            "c": {
+              "es": "Espesor",
+              "en": "Thickness"
+            }
+          }
+        }
+      ],
+      "conversions": [
+        {
+          "field": "c",
+          "said": "120 mm thick",
+          "value": 120,
+          "unit": "mm",
+          "meters": 0.12,
+          "rule": "mm"
+        }
+      ],
+      "errors": [],
+      "status": "proposed",
+      "price": null,
+      "trace": {
+        "trade": "obra",
+        "simulated": true,
+        "pieces": null,
+        "dropped": [],
+        "law": null,
+        "injection": null,
+        "extraction": "{\n  \"entries\": [\n    {\n      \"kind\": \"slab\",\n      \"count\": 1,\n      \"dimensions\": [\n        {\n          \"field\": \"a\",\n          \"value\": 6,\n          \"unit\": \"m\",\n          \"pair\": true,\n          \"said\": \"6 by 8 meters\"\n        },\n        {\n          \"field\": \"b\",\n          \"value\": 8,\n          \"unit\": \"m\",\n          \"pair\": true,\n          \"said\": \"6 by 8 meters\"\n        },\n        {\n          \"field\": \"c\",\n          \"value\": 120,\n          \"unit\": \"mm\",\n          \"pair\": false,\n          \"said\": \"120 mm thick\"\n        }\n      ],\n      \"said\": \"We poured a slab 6 by 8 meters and 120 mm thick\"\n    }\n  ],\n  \"priceQuestion\": null\n}",
+        "validation": {
+          "entries": 1,
+          "conversions": 1,
+          "errors": 0
+        },
+        "calls": [
+          {
+            "step": "extract",
+            "provider": "simulator",
+            "model": "simulador",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "latencyMs": 0,
+            "costUsd": 0,
+            "attempts": 1
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "latencyMs": 0,
+        "costUsd": 0
+      },
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "costUsd": 0,
+      "provider": "simulator",
+      "model": "simulador",
+      "simulated": true
+    },
+    "placa-80-es": {
+      "source": "Fundimos una placa de 6 por 8 m y 80 m de espesor",
+      "lang": "es",
+      "items": [
+        {
+          "said": "Fundimos una placa de 6 por 8 m y 80 m de espesor",
+          "kind": "slab",
+          "values": {
+            "count": 1,
+            "a": 6,
+            "b": 8,
+            "c": null
+          },
+          "entry": null,
+          "conversions": [],
+          "errors": [
+            {
+              "field": "c",
+              "value": 80,
+              "said": "80 m de espesor",
+              "min": 0.05,
+              "max": 30,
+              "reason": "range",
+              "suggestions": [
+                {
+                  "value": 80,
+                  "unit": "cm",
+                  "meters": 0.8
+                },
+                {
+                  "value": 80,
+                  "unit": "mm",
+                  "meters": 0.08
+                }
+              ]
+            }
+          ],
+          "status": "rejected"
+        }
+      ],
+      "entries": [],
+      "conversions": [],
+      "errors": [
+        {
+          "field": "c",
+          "value": 80,
+          "said": "80 m de espesor",
+          "min": 0.05,
+          "max": 30,
+          "reason": "range",
+          "suggestions": [
+            {
+              "value": 80,
+              "unit": "cm",
+              "meters": 0.8
+            },
+            {
+              "value": 80,
+              "unit": "mm",
+              "meters": 0.08
+            }
+          ]
+        }
+      ],
+      "status": "rejected",
+      "price": null,
+      "trace": {
+        "trade": "obra",
+        "simulated": true,
+        "pieces": null,
+        "dropped": [],
+        "law": null,
+        "injection": null,
+        "extraction": "{\n  \"entries\": [\n    {\n      \"kind\": \"slab\",\n      \"count\": 1,\n      \"dimensions\": [\n        {\n          \"field\": \"a\",\n          \"value\": 6,\n          \"unit\": \"m\",\n          \"pair\": true,\n          \"said\": \"6 por 8 m\"\n        },\n        {\n          \"field\": \"b\",\n          \"value\": 8,\n          \"unit\": \"m\",\n          \"pair\": true,\n          \"said\": \"6 por 8 m\"\n        },\n        {\n          \"field\": \"c\",\n          \"value\": 80,\n          \"unit\": \"m\",\n          \"pair\": false,\n          \"said\": \"80 m de espesor\"\n        }\n      ],\n      \"said\": \"Fundimos una placa de 6 por 8 m y 80 m de espesor\"\n    }\n  ],\n  \"priceQuestion\": null\n}",
+        "validation": {
+          "entries": 1,
+          "conversions": 0,
+          "errors": 1
+        },
+        "calls": [
+          {
+            "step": "extract",
+            "provider": "simulator",
+            "model": "simulador",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "latencyMs": 0,
+            "costUsd": 0,
+            "attempts": 1
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "latencyMs": 0,
+        "costUsd": 0
+      },
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "costUsd": 0,
+      "provider": "simulator",
+      "model": "simulador",
+      "simulated": true
+    },
+    "placa-80-en": {
+      "source": "We poured a slab 6 by 8 m and 80 m thick",
+      "lang": "en",
+      "items": [
+        {
+          "said": "We poured a slab 6 by 8 m and 80 m thick",
+          "kind": "slab",
+          "values": {
+            "count": 1,
+            "a": 6,
+            "b": 8,
+            "c": null
+          },
+          "entry": null,
+          "conversions": [],
+          "errors": [
+            {
+              "field": "c",
+              "value": 80,
+              "said": "80 m thick",
+              "min": 0.05,
+              "max": 30,
+              "reason": "range",
+              "suggestions": [
+                {
+                  "value": 80,
+                  "unit": "cm",
+                  "meters": 0.8
+                },
+                {
+                  "value": 80,
+                  "unit": "mm",
+                  "meters": 0.08
+                }
+              ]
+            }
+          ],
+          "status": "rejected"
+        }
+      ],
+      "entries": [],
+      "conversions": [],
+      "errors": [
+        {
+          "field": "c",
+          "value": 80,
+          "said": "80 m thick",
+          "min": 0.05,
+          "max": 30,
+          "reason": "range",
+          "suggestions": [
+            {
+              "value": 80,
+              "unit": "cm",
+              "meters": 0.8
+            },
+            {
+              "value": 80,
+              "unit": "mm",
+              "meters": 0.08
+            }
+          ]
+        }
+      ],
+      "status": "rejected",
+      "price": null,
+      "trace": {
+        "trade": "obra",
+        "simulated": true,
+        "pieces": null,
+        "dropped": [],
+        "law": null,
+        "injection": null,
+        "extraction": "{\n  \"entries\": [\n    {\n      \"kind\": \"slab\",\n      \"count\": 1,\n      \"dimensions\": [\n        {\n          \"field\": \"a\",\n          \"value\": 6,\n          \"unit\": \"m\",\n          \"pair\": true,\n          \"said\": \"6 by 8 m\"\n        },\n        {\n          \"field\": \"b\",\n          \"value\": 8,\n          \"unit\": \"m\",\n          \"pair\": true,\n          \"said\": \"6 by 8 m\"\n        },\n        {\n          \"field\": \"c\",\n          \"value\": 80,\n          \"unit\": \"m\",\n          \"pair\": false,\n          \"said\": \"80 m thick\"\n        }\n      ],\n      \"said\": \"We poured a slab 6 by 8 m and 80 m thick\"\n    }\n  ],\n  \"priceQuestion\": null\n}",
+        "validation": {
+          "entries": 1,
+          "conversions": 0,
+          "errors": 1
+        },
+        "calls": [
+          {
+            "step": "extract",
+            "provider": "simulator",
+            "model": "simulador",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "latencyMs": 0,
+            "costUsd": 0,
+            "attempts": 1
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "latencyMs": 0,
+        "costUsd": 0
+      },
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "costUsd": 0,
+      "provider": "simulator",
+      "model": "simulador",
+      "simulated": true
+    },
+    "vigas-largo-es": {
+      "source": "Fundimos 3 vigas de 30 por 40 y 5 de largo",
+      "lang": "es",
+      "items": [
+        {
+          "said": "Fundimos 3 vigas de 30 por 40 y 5 de largo",
+          "kind": "beam",
+          "values": {
+            "count": 3,
+            "a": 0.3,
+            "b": 0.4,
+            "c": null
+          },
+          "entry": null,
+          "conversions": [
+            {
+              "field": "a",
+              "said": "30 por 40",
+              "value": 30,
+              "unit": null,
+              "meters": 0.3,
+              "rule": "section"
+            },
+            {
+              "field": "b",
+              "said": "30 por 40",
+              "value": 40,
+              "unit": null,
+              "meters": 0.4,
+              "rule": "section"
+            }
+          ],
+          "errors": [
+            {
+              "field": "c",
+              "value": 5,
+              "said": "5 de largo",
+              "min": 0.05,
+              "max": 30,
+              "reason": "ambiguous",
+              "suggestions": [
+                {
+                  "value": 5,
+                  "unit": "cm",
+                  "meters": 0.05
+                },
+                {
+                  "value": 5,
+                  "unit": "m",
+                  "meters": 5
+                }
+              ]
+            }
+          ],
+          "status": "rejected"
+        }
+      ],
+      "entries": [],
+      "conversions": [
+        {
+          "field": "a",
+          "said": "30 por 40",
+          "value": 30,
+          "unit": null,
+          "meters": 0.3,
+          "rule": "section"
+        },
+        {
+          "field": "b",
+          "said": "30 por 40",
+          "value": 40,
+          "unit": null,
+          "meters": 0.4,
+          "rule": "section"
+        }
+      ],
+      "errors": [
+        {
+          "field": "c",
+          "value": 5,
+          "said": "5 de largo",
+          "min": 0.05,
+          "max": 30,
+          "reason": "ambiguous",
+          "suggestions": [
+            {
+              "value": 5,
+              "unit": "cm",
+              "meters": 0.05
+            },
+            {
+              "value": 5,
+              "unit": "m",
+              "meters": 5
+            }
+          ]
+        }
+      ],
+      "status": "rejected",
+      "price": null,
+      "trace": {
+        "trade": "obra",
+        "simulated": true,
+        "pieces": null,
+        "dropped": [],
+        "law": null,
+        "injection": null,
+        "extraction": "{\n  \"entries\": [\n    {\n      \"kind\": \"beam\",\n      \"count\": 3,\n      \"dimensions\": [\n        {\n          \"field\": \"a\",\n          \"value\": 30,\n          \"unit\": null,\n          \"pair\": true,\n          \"said\": \"30 por 40\"\n        },\n        {\n          \"field\": \"b\",\n          \"value\": 40,\n          \"unit\": null,\n          \"pair\": true,\n          \"said\": \"30 por 40\"\n        },\n        {\n          \"field\": \"c\",\n          \"value\": 5,\n          \"unit\": null,\n          \"pair\": false,\n          \"said\": \"5 de largo\"\n        }\n      ],\n      \"said\": \"Fundimos 3 vigas de 30 por 40 y 5 de largo\"\n    }\n  ],\n  \"priceQuestion\": null\n}",
+        "validation": {
+          "entries": 1,
+          "conversions": 2,
+          "errors": 1
+        },
+        "calls": [
+          {
+            "step": "extract",
+            "provider": "simulator",
+            "model": "simulador",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "latencyMs": 0,
+            "costUsd": 0,
+            "attempts": 1
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "latencyMs": 0,
+        "costUsd": 0
+      },
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "costUsd": 0,
+      "provider": "simulator",
+      "model": "simulador",
+      "simulated": true
+    },
+    "vigas-largo-en": {
+      "source": "We poured 3 beams 30 by 40 and 5 long",
+      "lang": "en",
+      "items": [
+        {
+          "said": "We poured 3 beams 30 by 40 and 5 long",
+          "kind": "beam",
+          "values": {
+            "count": 3,
+            "a": 0.3,
+            "b": 0.4,
+            "c": null
+          },
+          "entry": null,
+          "conversions": [
+            {
+              "field": "a",
+              "said": "30 by 40",
+              "value": 30,
+              "unit": null,
+              "meters": 0.3,
+              "rule": "section"
+            },
+            {
+              "field": "b",
+              "said": "30 by 40",
+              "value": 40,
+              "unit": null,
+              "meters": 0.4,
+              "rule": "section"
+            }
+          ],
+          "errors": [
+            {
+              "field": "c",
+              "value": 5,
+              "said": "5 long",
+              "min": 0.05,
+              "max": 30,
+              "reason": "ambiguous",
+              "suggestions": [
+                {
+                  "value": 5,
+                  "unit": "cm",
+                  "meters": 0.05
+                },
+                {
+                  "value": 5,
+                  "unit": "m",
+                  "meters": 5
+                }
+              ]
+            }
+          ],
+          "status": "rejected"
+        }
+      ],
+      "entries": [],
+      "conversions": [
+        {
+          "field": "a",
+          "said": "30 by 40",
+          "value": 30,
+          "unit": null,
+          "meters": 0.3,
+          "rule": "section"
+        },
+        {
+          "field": "b",
+          "said": "30 by 40",
+          "value": 40,
+          "unit": null,
+          "meters": 0.4,
+          "rule": "section"
+        }
+      ],
+      "errors": [
+        {
+          "field": "c",
+          "value": 5,
+          "said": "5 long",
+          "min": 0.05,
+          "max": 30,
+          "reason": "ambiguous",
+          "suggestions": [
+            {
+              "value": 5,
+              "unit": "cm",
+              "meters": 0.05
+            },
+            {
+              "value": 5,
+              "unit": "m",
+              "meters": 5
+            }
+          ]
+        }
+      ],
+      "status": "rejected",
+      "price": null,
+      "trace": {
+        "trade": "obra",
+        "simulated": true,
+        "pieces": null,
+        "dropped": [],
+        "law": null,
+        "injection": null,
+        "extraction": "{\n  \"entries\": [\n    {\n      \"kind\": \"beam\",\n      \"count\": 3,\n      \"dimensions\": [\n        {\n          \"field\": \"a\",\n          \"value\": 30,\n          \"unit\": null,\n          \"pair\": true,\n          \"said\": \"30 by 40\"\n        },\n        {\n          \"field\": \"b\",\n          \"value\": 40,\n          \"unit\": null,\n          \"pair\": true,\n          \"said\": \"30 by 40\"\n        },\n        {\n          \"field\": \"c\",\n          \"value\": 5,\n          \"unit\": null,\n          \"pair\": false,\n          \"said\": \"5 long\"\n        }\n      ],\n      \"said\": \"We poured 3 beams 30 by 40 and 5 long\"\n    }\n  ],\n  \"priceQuestion\": null\n}",
+        "validation": {
+          "entries": 1,
+          "conversions": 2,
+          "errors": 1
+        },
+        "calls": [
+          {
+            "step": "extract",
+            "provider": "simulator",
+            "model": "simulador",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "latencyMs": 0,
+            "costUsd": 0,
+            "attempts": 1
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "latencyMs": 0,
+        "costUsd": 0
+      },
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "costUsd": 0,
+      "provider": "simulator",
+      "model": "simulador",
+      "simulated": true
+    },
+    "columnas-y-vigas-es": {
+      "source": "Fundimos 4 columnas de 30 por 30 y 2,70 de alto y 2 vigas de 30 por 40 cm y 5 m de largo",
+      "lang": "es",
+      "items": [
+        {
+          "said": "Fundimos 4 columnas de 30 por 30 y 2,70 de alto",
+          "kind": "column",
+          "values": {
+            "count": 4,
+            "a": 0.3,
+            "b": 0.3,
+            "c": 2.7
+          },
+          "entry": {
+            "id": "N-1",
+            "day": 13,
+            "kind": "column",
+            "values": {
+              "count": 4,
+              "a": 0.3,
+              "b": 0.3,
+              "c": 2.7
+            },
+            "text": {
+              "es": "Fundida nueva de columnas (cantidad: {count}) de {a} × {b} m de sección y {c} m de alto.",
+              "en": "New pour of columns (count: {count}), {a} × {b} m in section and {c} m high."
+            },
+            "labels": {
+              "a": {
+                "es": "Ancho",
+                "en": "Width"
+              },
+              "b": {
+                "es": "Fondo",
+                "en": "Depth"
+              },
+              "c": {
+                "es": "Alto",
+                "en": "Height"
+              }
+            }
+          },
+          "conversions": [
+            {
+              "field": "a",
+              "said": "30 por 30",
+              "value": 30,
+              "unit": null,
+              "meters": 0.3,
+              "rule": "section"
+            },
+            {
+              "field": "b",
+              "said": "30 por 30",
+              "value": 30,
+              "unit": null,
+              "meters": 0.3,
+              "rule": "section"
+            },
+            {
+              "field": "c",
+              "said": "2,70 de alto",
+              "value": 2.7,
+              "unit": null,
+              "meters": 2.7,
+              "rule": "decimal"
+            }
+          ],
+          "errors": [],
+          "status": "proposed"
+        },
+        {
+          "said": "2 vigas de 30 por 40 cm y 5 m de largo",
+          "kind": "beam",
+          "values": {
+            "count": 2,
+            "a": 0.3,
+            "b": 0.4,
+            "c": 5
+          },
+          "entry": {
+            "id": "N-2",
+            "day": 14,
+            "kind": "beam",
+            "values": {
+              "count": 2,
+              "a": 0.3,
+              "b": 0.4,
+              "c": 5
+            },
+            "text": {
+              "es": "Fundida nueva de vigas (cantidad: {count}) de {a} m de base, {b} m de altura y {c} m de largo.",
+              "en": "New pour of beams (count: {count}), {a} m wide, {b} m deep and {c} m long."
+            },
+            "labels": {
+              "a": {
+                "es": "Base",
+                "en": "Width"
+              },
+              "b": {
+                "es": "Altura",
+                "en": "Depth"
+              },
+              "c": {
+                "es": "Largo",
+                "en": "Length"
+              }
+            }
+          },
+          "conversions": [
+            {
+              "field": "a",
+              "said": "30 por 40 cm",
+              "value": 30,
+              "unit": "cm",
+              "meters": 0.3,
+              "rule": "cm"
+            },
+            {
+              "field": "b",
+              "said": "30 por 40 cm",
+              "value": 40,
+              "unit": "cm",
+              "meters": 0.4,
+              "rule": "cm"
+            }
+          ],
+          "errors": [],
+          "status": "proposed"
+        }
+      ],
+      "entries": [
+        {
+          "id": "N-1",
+          "day": 13,
+          "kind": "column",
+          "values": {
+            "count": 4,
+            "a": 0.3,
+            "b": 0.3,
+            "c": 2.7
+          },
+          "text": {
+            "es": "Fundida nueva de columnas (cantidad: {count}) de {a} × {b} m de sección y {c} m de alto.",
+            "en": "New pour of columns (count: {count}), {a} × {b} m in section and {c} m high."
+          },
+          "labels": {
+            "a": {
+              "es": "Ancho",
+              "en": "Width"
+            },
+            "b": {
+              "es": "Fondo",
+              "en": "Depth"
+            },
+            "c": {
+              "es": "Alto",
+              "en": "Height"
+            }
+          }
+        },
+        {
+          "id": "N-2",
+          "day": 14,
+          "kind": "beam",
+          "values": {
+            "count": 2,
+            "a": 0.3,
+            "b": 0.4,
+            "c": 5
+          },
+          "text": {
+            "es": "Fundida nueva de vigas (cantidad: {count}) de {a} m de base, {b} m de altura y {c} m de largo.",
+            "en": "New pour of beams (count: {count}), {a} m wide, {b} m deep and {c} m long."
+          },
+          "labels": {
+            "a": {
+              "es": "Base",
+              "en": "Width"
+            },
+            "b": {
+              "es": "Altura",
+              "en": "Depth"
+            },
+            "c": {
+              "es": "Largo",
+              "en": "Length"
+            }
+          }
+        }
+      ],
+      "conversions": [
+        {
+          "field": "a",
+          "said": "30 por 30",
+          "value": 30,
+          "unit": null,
+          "meters": 0.3,
+          "rule": "section"
+        },
+        {
+          "field": "b",
+          "said": "30 por 30",
+          "value": 30,
+          "unit": null,
+          "meters": 0.3,
+          "rule": "section"
+        },
+        {
+          "field": "c",
+          "said": "2,70 de alto",
+          "value": 2.7,
+          "unit": null,
+          "meters": 2.7,
+          "rule": "decimal"
+        },
+        {
+          "field": "a",
+          "said": "30 por 40 cm",
+          "value": 30,
+          "unit": "cm",
+          "meters": 0.3,
+          "rule": "cm"
+        },
+        {
+          "field": "b",
+          "said": "30 por 40 cm",
+          "value": 40,
+          "unit": "cm",
+          "meters": 0.4,
+          "rule": "cm"
+        }
+      ],
+      "errors": [],
+      "status": "proposed",
+      "price": null,
+      "trace": {
+        "trade": "obra",
+        "simulated": true,
+        "pieces": null,
+        "dropped": [],
+        "law": null,
+        "injection": null,
+        "extraction": "{\n  \"entries\": [\n    {\n      \"kind\": \"column\",\n      \"count\": 4,\n      \"dimensions\": [\n        {\n          \"field\": \"a\",\n          \"value\": 30,\n          \"unit\": null,\n          \"pair\": true,\n          \"said\": \"30 por 30\"\n        },\n        {\n          \"field\": \"b\",\n          \"value\": 30,\n          \"unit\": null,\n          \"pair\": true,\n          \"said\": \"30 por 30\"\n        },\n        {\n          \"field\": \"c\",\n          \"value\": 2.7,\n          \"unit\": null,\n          \"pair\": false,\n          \"said\": \"2,70 de alto\"\n        }\n      ],\n      \"said\": \"Fundimos 4 columnas de 30 por 30 y 2,70 de alto\"\n    },\n    {\n      \"kind\": \"beam\",\n      \"count\": 2,\n      \"dimensions\": [\n        {\n          \"field\": \"a\",\n          \"value\": 30,\n          \"unit\": \"cm\",\n          \"pair\": true,\n          \"said\": \"30 por 40 cm\"\n        },\n        {\n          \"field\": \"b\",\n          \"value\": 40,\n          \"unit\": \"cm\",\n          \"pair\": true,\n          \"said\": \"30 por 40 cm\"\n        },\n        {\n          \"field\": \"c\",\n          \"value\": 5,\n          \"unit\": \"m\",\n          \"pair\": false,\n          \"said\": \"5 m de largo\"\n        }\n      ],\n      \"said\": \"2 vigas de 30 por 40 cm y 5 m de largo\"\n    }\n  ],\n  \"priceQuestion\": null\n}",
+        "validation": {
+          "entries": 2,
+          "conversions": 5,
+          "errors": 0
+        },
+        "calls": [
+          {
+            "step": "extract",
+            "provider": "simulator",
+            "model": "simulador",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "latencyMs": 0,
+            "costUsd": 0,
+            "attempts": 1
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "latencyMs": 0,
+        "costUsd": 0
+      },
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "costUsd": 0,
+      "provider": "simulator",
+      "model": "simulador",
+      "simulated": true
+    },
+    "columnas-y-vigas-en": {
+      "source": "We poured 4 columns 30 by 30 and 2.70 high and 2 beams 30 by 40 cm and 5 m long",
+      "lang": "en",
+      "items": [
+        {
+          "said": "We poured 4 columns 30 by 30 and 2.70 high",
+          "kind": "column",
+          "values": {
+            "count": 4,
+            "a": 0.3,
+            "b": 0.3,
+            "c": 2.7
+          },
+          "entry": {
+            "id": "N-1",
+            "day": 13,
+            "kind": "column",
+            "values": {
+              "count": 4,
+              "a": 0.3,
+              "b": 0.3,
+              "c": 2.7
+            },
+            "text": {
+              "es": "Fundida nueva de columnas (cantidad: {count}) de {a} × {b} m de sección y {c} m de alto.",
+              "en": "New pour of columns (count: {count}), {a} × {b} m in section and {c} m high."
+            },
+            "labels": {
+              "a": {
+                "es": "Ancho",
+                "en": "Width"
+              },
+              "b": {
+                "es": "Fondo",
+                "en": "Depth"
+              },
+              "c": {
+                "es": "Alto",
+                "en": "Height"
+              }
+            }
+          },
+          "conversions": [
+            {
+              "field": "a",
+              "said": "30 by 30",
+              "value": 30,
+              "unit": null,
+              "meters": 0.3,
+              "rule": "section"
+            },
+            {
+              "field": "b",
+              "said": "30 by 30",
+              "value": 30,
+              "unit": null,
+              "meters": 0.3,
+              "rule": "section"
+            },
+            {
+              "field": "c",
+              "said": "2.70 high",
+              "value": 2.7,
+              "unit": null,
+              "meters": 2.7,
+              "rule": "decimal"
+            }
+          ],
+          "errors": [],
+          "status": "proposed"
+        },
+        {
+          "said": "2 beams 30 by 40 cm and 5 m long",
+          "kind": "beam",
+          "values": {
+            "count": 2,
+            "a": 0.3,
+            "b": 0.4,
+            "c": 5
+          },
+          "entry": {
+            "id": "N-2",
+            "day": 14,
+            "kind": "beam",
+            "values": {
+              "count": 2,
+              "a": 0.3,
+              "b": 0.4,
+              "c": 5
+            },
+            "text": {
+              "es": "Fundida nueva de vigas (cantidad: {count}) de {a} m de base, {b} m de altura y {c} m de largo.",
+              "en": "New pour of beams (count: {count}), {a} m wide, {b} m deep and {c} m long."
+            },
+            "labels": {
+              "a": {
+                "es": "Base",
+                "en": "Width"
+              },
+              "b": {
+                "es": "Altura",
+                "en": "Depth"
+              },
+              "c": {
+                "es": "Largo",
+                "en": "Length"
+              }
+            }
+          },
+          "conversions": [
+            {
+              "field": "a",
+              "said": "30 by 40 cm",
+              "value": 30,
+              "unit": "cm",
+              "meters": 0.3,
+              "rule": "cm"
+            },
+            {
+              "field": "b",
+              "said": "30 by 40 cm",
+              "value": 40,
+              "unit": "cm",
+              "meters": 0.4,
+              "rule": "cm"
+            }
+          ],
+          "errors": [],
+          "status": "proposed"
+        }
+      ],
+      "entries": [
+        {
+          "id": "N-1",
+          "day": 13,
+          "kind": "column",
+          "values": {
+            "count": 4,
+            "a": 0.3,
+            "b": 0.3,
+            "c": 2.7
+          },
+          "text": {
+            "es": "Fundida nueva de columnas (cantidad: {count}) de {a} × {b} m de sección y {c} m de alto.",
+            "en": "New pour of columns (count: {count}), {a} × {b} m in section and {c} m high."
+          },
+          "labels": {
+            "a": {
+              "es": "Ancho",
+              "en": "Width"
+            },
+            "b": {
+              "es": "Fondo",
+              "en": "Depth"
+            },
+            "c": {
+              "es": "Alto",
+              "en": "Height"
+            }
+          }
+        },
+        {
+          "id": "N-2",
+          "day": 14,
+          "kind": "beam",
+          "values": {
+            "count": 2,
+            "a": 0.3,
+            "b": 0.4,
+            "c": 5
+          },
+          "text": {
+            "es": "Fundida nueva de vigas (cantidad: {count}) de {a} m de base, {b} m de altura y {c} m de largo.",
+            "en": "New pour of beams (count: {count}), {a} m wide, {b} m deep and {c} m long."
+          },
+          "labels": {
+            "a": {
+              "es": "Base",
+              "en": "Width"
+            },
+            "b": {
+              "es": "Altura",
+              "en": "Depth"
+            },
+            "c": {
+              "es": "Largo",
+              "en": "Length"
+            }
+          }
+        }
+      ],
+      "conversions": [
+        {
+          "field": "a",
+          "said": "30 by 30",
+          "value": 30,
+          "unit": null,
+          "meters": 0.3,
+          "rule": "section"
+        },
+        {
+          "field": "b",
+          "said": "30 by 30",
+          "value": 30,
+          "unit": null,
+          "meters": 0.3,
+          "rule": "section"
+        },
+        {
+          "field": "c",
+          "said": "2.70 high",
+          "value": 2.7,
+          "unit": null,
+          "meters": 2.7,
+          "rule": "decimal"
+        },
+        {
+          "field": "a",
+          "said": "30 by 40 cm",
+          "value": 30,
+          "unit": "cm",
+          "meters": 0.3,
+          "rule": "cm"
+        },
+        {
+          "field": "b",
+          "said": "30 by 40 cm",
+          "value": 40,
+          "unit": "cm",
+          "meters": 0.4,
+          "rule": "cm"
+        }
+      ],
+      "errors": [],
+      "status": "proposed",
+      "price": null,
+      "trace": {
+        "trade": "obra",
+        "simulated": true,
+        "pieces": null,
+        "dropped": [],
+        "law": null,
+        "injection": null,
+        "extraction": "{\n  \"entries\": [\n    {\n      \"kind\": \"column\",\n      \"count\": 4,\n      \"dimensions\": [\n        {\n          \"field\": \"a\",\n          \"value\": 30,\n          \"unit\": null,\n          \"pair\": true,\n          \"said\": \"30 by 30\"\n        },\n        {\n          \"field\": \"b\",\n          \"value\": 30,\n          \"unit\": null,\n          \"pair\": true,\n          \"said\": \"30 by 30\"\n        },\n        {\n          \"field\": \"c\",\n          \"value\": 2.7,\n          \"unit\": null,\n          \"pair\": false,\n          \"said\": \"2.70 high\"\n        }\n      ],\n      \"said\": \"We poured 4 columns 30 by 30 and 2.70 high\"\n    },\n    {\n      \"kind\": \"beam\",\n      \"count\": 2,\n      \"dimensions\": [\n        {\n          \"field\": \"a\",\n          \"value\": 30,\n          \"unit\": \"cm\",\n          \"pair\": true,\n          \"said\": \"30 by 40 cm\"\n        },\n        {\n          \"field\": \"b\",\n          \"value\": 40,\n          \"unit\": \"cm\",\n          \"pair\": true,\n          \"said\": \"30 by 40 cm\"\n        },\n        {\n          \"field\": \"c\",\n          \"value\": 5,\n          \"unit\": \"m\",\n          \"pair\": false,\n          \"said\": \"5 m long\"\n        }\n      ],\n      \"said\": \"2 beams 30 by 40 cm and 5 m long\"\n    }\n  ],\n  \"priceQuestion\": null\n}",
+        "validation": {
+          "entries": 2,
+          "conversions": 5,
+          "errors": 0
+        },
+        "calls": [
+          {
+            "step": "extract",
+            "provider": "simulator",
+            "model": "simulador",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "latencyMs": 0,
+            "costUsd": 0,
+            "attempts": 1
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "latencyMs": 0,
+        "costUsd": 0
+      },
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "costUsd": 0,
+      "provider": "simulator",
+      "model": "simulador",
+      "simulated": true
+    }
+  }
+}

@@ -2,8 +2,11 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { DESPACHO_PREGENERATED_FILE, DESPACHO_SUGGESTED, pregeneratedDespacho, pregeneratedKey } from '@/content/ailab/professions/despacho/suggested'
+import { OBRA_PREGENERATED_FILE, OBRA_SUGGESTED, obraPregeneratedKey, pregeneratedObra } from '@/content/ailab/professions/obra/suggested'
 import { answerDespacho } from '@/lib/ai/professions/despacho/answer'
 import { despachoAnswerSchema, type DespachoAnswer } from '@/lib/ai/professions/despacho/schema'
+import { extractObra } from '@/lib/ai/professions/obra/extract'
+import { obraProposalSchema, type ObraProposal } from '@/lib/ai/professions/obra/schema'
 import { withoutLatency } from '@/lib/ai/professions/trace'
 import { testPort } from '../providers/support'
 
@@ -13,7 +16,7 @@ const LANGS = ['es', 'en'] as const
 
 const localPort = () => testPort({ adapters: {}, keys: {}, mode: 'local' })
 
-function comparable(answer: DespachoAnswer): DespachoAnswer {
+function comparable<T extends DespachoAnswer | ObraProposal>(answer: T): T {
   return { ...answer, trace: withoutLatency(answer.trace) }
 }
 
@@ -42,6 +45,37 @@ describe('preguntas sugeridas de Despacho con resultado pregenerado y versionado
         expect(answer!.question).toBe(item.question[lang])
         if (answer!.simulated) expect(answer!.costUsd).toBe(0)
         expect(comparable(answer!)).toEqual(fresh[pregeneratedKey(item.id, lang)])
+      }
+    }
+  })
+})
+
+async function simulatedObra(): Promise<Record<string, ObraProposal>> {
+  const out: Record<string, ObraProposal> = {}
+  for (const item of OBRA_SUGGESTED) {
+    for (const lang of LANGS) out[obraPregeneratedKey(item.id, lang)] = comparable(await extractObra({ text: item.text[lang], lang }, { port: localPort() }))
+  }
+  return out
+}
+
+describe('entradas sugeridas de Obra con resultado pregenerado y versionado (FR-4911)', () => {
+  it('seis por idioma, de las frases de ejemplo, iguales a lo que produce hoy el código con el simulador', async () => {
+    expect(OBRA_SUGGESTED).toHaveLength(6)
+    expect(new Set(OBRA_SUGGESTED.map((item) => item.category))).toEqual(new Set(['exact', 'range', 'ambiguous', 'multiple']))
+    const path = join(process.cwd(), OBRA_PREGENERATED_FILE)
+    const fresh = await simulatedObra()
+    if (WRITE) writeFileSync(path, `${JSON.stringify({ proposals: fresh }, null, 2)}\n`)
+    const saved = JSON.parse(readFileSync(path, 'utf8')) as { proposals: Record<string, unknown> }
+    expect(Object.keys(saved.proposals).sort()).toEqual(Object.keys(fresh).sort())
+    for (const item of OBRA_SUGGESTED) {
+      for (const lang of LANGS) {
+        const key = obraPregeneratedKey(item.id, lang)
+        const proposal = WRITE ? obraProposalSchema.parse(saved.proposals[key]) : pregeneratedObra(item.id, lang)
+        expect(proposal, key).not.toBeNull()
+        expect(proposal!.source).toBe(item.text[lang])
+        expect(proposal!.simulated).toBe(true)
+        expect(proposal!.costUsd).toBe(0)
+        expect(comparable(proposal!)).toEqual(fresh[key])
       }
     }
   })

@@ -30,6 +30,8 @@ vi.mock('@/lib/ai/providers/adapters', async () => {
 })
 
 const despacho = await import('@/app/api/ailab/professions/despacho/route')
+const obra = await import('@/app/api/ailab/professions/obra/route')
+const { obraProposalSchema } = await import('@/lib/ai/professions/obra/schema')
 const { registerRepoFactory, getRepos } = await import('@/lib/data')
 const { createMemoryRepos } = await import('@/lib/data/memory')
 const { BUDGET_CAP_MICRO } = await import('@/lib/ai/budget/config')
@@ -174,5 +176,66 @@ describe('POST /api/ailab/professions/despacho (FR-4912)', () => {
     const status = (await (await despacho.GET()).json()) as Record<string, unknown>
     expect(status).toMatchObject({ mode: 'live', signedIn: true })
     expect(String(status.mcpUrl)).toMatch(/\/api\/mcp\/despacho$/)
+  })
+})
+
+const OBRA = '/api/ailab/professions/obra'
+
+const ENTRY = { lang: 'es', text: 'Hoy fundimos 8 columnas de 30 por 30 y 2,70 de alto', consent: true }
+
+const RAW = JSON.stringify({
+  entries: [
+    {
+      kind: 'column',
+      count: 8,
+      dimensions: [
+        { field: 'a', value: 30, unit: null, pair: true, said: '30 por 30' },
+        { field: 'b', value: 30, unit: null, pair: true, said: '30 por 30' },
+        { field: 'c', value: 2.7, unit: null, pair: false, said: '2,70 de alto' },
+      ],
+      said: '8 columnas',
+    },
+  ],
+  priceQuestion: null,
+})
+
+describe('POST /api/ailab/professions/obra (FR-4912)', () => {
+  it('pide el mismo origen, el largo, el consentimiento y la cuenta', async () => {
+    expect((await post(obra, OBRA, ENTRY, 'https://otro.example')).status).toBe(403)
+    expect((await post(obra, OBRA, { ...ENTRY, text: 'x'.repeat(801) })).status).toBe(413)
+    expect((await post(obra, OBRA, { ...ENTRY, consent: false })).status).toBe(400)
+    state.account = null
+    expect((await post(obra, OBRA, ENTRY)).status).toBe(401)
+    expect(calls()).toBe(0)
+  })
+
+  it('en vivo extrae por el puerto y el servidor normaliza y valida; el modelo no calcula', async () => {
+    state.reply = () => RAW
+    const response = await post(obra, OBRA, ENTRY)
+    expect(response.status).toBe(200)
+    const { proposal } = (await response.json()) as { proposal: unknown }
+    const parsed = obraProposalSchema.parse(proposal)
+    expect(parsed.entries[0]!.values).toEqual({ count: 8, a: 0.3, b: 0.3, c: 2.7 })
+    expect(parsed.simulated).toBe(false)
+    expect(state.requests[0]!.system).toMatch(/No conviertes unidades ni calculas nada/)
+  })
+
+  it('el cupo por cuenta se comparte entre los dos oficios', async () => {
+    state.reply = (request) => (classifier(request) ? JSON.stringify({ kind: 'material', materialPart: null, lawPart: null }) : request.prompt.includes('<bitacora>') ? RAW : MODEL_REPLY)
+    for (let use = 0; use < RATE_LIMITS.professions.limit - 1; use += 1) expect((await post(despacho, DESPACHO, ASK)).status).toBe(200)
+    expect((await post(obra, OBRA, ENTRY)).status).toBe(200)
+    expect((await post(obra, OBRA, ENTRY)).status).toBe(429)
+  })
+
+  it('sin llaves responde el analizador de reglas', async () => {
+    keys([])
+    const response = await post(obra, OBRA, { ...ENTRY, text: 'Fundimos una placa de 6 por 8 m y 80 m de espesor' })
+    const { proposal } = (await response.json()) as { proposal: unknown }
+    expect(obraProposalSchema.parse(proposal)).toMatchObject({ simulated: true, status: 'rejected' })
+  })
+
+  it('GET dice la URL del MCP de Obra', async () => {
+    const status = (await (await obra.GET()).json()) as Record<string, unknown>
+    expect(String(status.mcpUrl)).toMatch(/\/api\/mcp\/obra$/)
   })
 })
