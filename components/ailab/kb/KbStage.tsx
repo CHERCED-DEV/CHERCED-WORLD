@@ -10,6 +10,7 @@ import type { Locale } from '@/lib/i18n/config'
 import { kbDate, kbText, type KbText } from './copy'
 import { KbAnswerView } from './KbAnswerView'
 import { KbLive } from './KbLive'
+import { McpConnect } from './McpConnect'
 import styles from './KbStage.module.scss'
 
 function runNote(file: KbPregenerated, answer: KbAnswer, lang: Locale, text: KbText): string {
@@ -69,6 +70,7 @@ export function KbView({ lang, pregenerated = KB_PREGENERATED }: KbViewProps) {
         />
       ) : null}
       <KbLive lang={lang} onAnswer={(answer, question) => setLive({ answer, question })} />
+      <McpConnect lang={lang} />
     </div>
   )
 }
