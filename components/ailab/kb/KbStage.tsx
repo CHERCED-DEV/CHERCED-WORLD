@@ -9,7 +9,9 @@ import { KB_SUGGESTED } from '@/content/ailab/kb/suggested'
 import type { KbAnswer } from '@/lib/ai/kb/types'
 import type { Locale } from '@/lib/i18n/config'
 import { kbDate, kbText, type KbText } from './copy'
+import { KbActa } from './KbActa'
 import { KbAnswerView } from './KbAnswerView'
+import { KbEvals } from './KbEvals'
 import { KbLive } from './KbLive'
 import { McpConnect } from './McpConnect'
 import { NaiveCompare } from './NaiveCompare'
@@ -58,7 +60,9 @@ export function KbView({ lang, pregenerated = KB_PREGENERATED }: KbViewProps) {
         </fieldset>
       )}
       {live ? (
-        <KbAnswerView lang={lang} question={live.question} answer={live.answer} />
+        <KbAnswerView lang={lang} question={live.question} answer={live.answer}>
+          <KbActa lang={lang} question={live.question} answer={live.answer} />
+        </KbAnswerView>
       ) : entry ? (
         <KbAnswerView
           lang={lang}
@@ -71,10 +75,12 @@ export function KbView({ lang, pregenerated = KB_PREGENERATED }: KbViewProps) {
           }
         >
           <NaiveCompare lang={lang} naive={kbNaive(entry.id) ?? null} answer={entry.answer} />
+          <KbActa lang={lang} question={entry.question} answer={entry.answer} />
         </KbAnswerView>
       ) : null}
       <KbLive lang={lang} onAnswer={(answer, question) => setLive({ answer, question })} />
       <McpConnect lang={lang} />
+      <KbEvals lang={lang} />
     </div>
   )
 }

@@ -532,3 +532,16 @@
     margin: 0;
   }
 }
+
+.acta,
+.evals {
+  display: grid;
+  gap: var(--cw-space-1);
+  justify-items: start;
+  min-width: 0;
+}
+
+.evals {
+  padding-top: var(--cw-space-3);
+  border-top: 1px solid var(--cw-glass-border);
+}
