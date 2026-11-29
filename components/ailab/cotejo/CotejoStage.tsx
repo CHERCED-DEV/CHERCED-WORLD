@@ -171,7 +171,7 @@ export function CotejoView({ lang, experiment, downloads }: Pick<LabDemoProps, '
   return (
     <div className={styles.stage} data-cw-cotejo="" data-cw-cotejo-ready={core ? '' : undefined}>
       <p className={styles.note} data-cw-cotejo-intro="">
-        {text('cotejo.intro', { version: core ?? '0.1.0' })}
+        {text('cotejo.intro', { version: core ?? '0.2.0' })}
       </p>
 
       <fieldset className={styles.sources}>

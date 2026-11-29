@@ -5,7 +5,7 @@ import * as core from 'cotejo-core'
 import { analyze, compactSummary, CORE_VERSION, DEFAULT_RULES, reportHash, toMarkdown, toSarif, type CotejoReport } from 'cotejo-core'
 
 const ROOT = process.cwd()
-const PINNED = '0.1.0'
+const PINNED = '0.2.0'
 const RELEASE = `https://github.com/CHERCED-DEV/cotejo/releases/download/v${PINNED}`
 const PACKAGES = ['cotejo-core', 'cotejo-semantic', 'cotejo-trace'] as const
 

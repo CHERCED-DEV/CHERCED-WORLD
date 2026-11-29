@@ -17,7 +17,7 @@ export type TracePanelProps = {
   onRun: () => void
 }
 
-export const TRACE_INDEX_BYTES = 1_014_239
+export const TRACE_INDEX_BYTES = 1_234_461
 
 function Row({ lang, row, truth }: { lang: Locale; row: TraceRowView; truth: (typeof COTEJO_TRACE_TRUTH)[number] | undefined }) {
   const text = cotejoText(lang)

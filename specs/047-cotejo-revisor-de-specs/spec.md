@@ -424,11 +424,11 @@ en ES y EN, con 34 defectos sembrados y su verdad en `content/ailab/cotejo/truth
 | Muestra | Hallazgos de C1 | Precisión | Recall | De C1 | Falsos positivos |
 |---|---|---|---|---|---|
 | Español | 31 | 1,00 | 0,91 (31 de 34) | 31 de 31 | 0 |
-| Inglés | 33 | 0,94 | 0,91 (31 de 34) | 31 de 31 | 2 «how many», que el diccionario toma por cantidades vagas |
+| Inglés | 31 | 1,00 | 0,91 (31 de 34) | 31 de 31 | 0 (con la 0.1.0 eran 2 «how many», tomados por cantidades vagas; la 0.2.0 lo corrige) |
 
 **«Posiblemente implementado».** Corre a pedido contra `content/ailab/cotejo/repo-index.json`, generado con la CLI de
-Cotejo sobre el sitio, en solo lectura: 921 archivos de `app`, `components`, `lib` y `content/i18n`, sin las carpetas
-privadas ni la demo misma, 1,0 MB. La pantalla compara tres búsquedas contra la verdad de la muestra en español:
+Cotejo sobre el sitio, en solo lectura: 1.059 archivos de `app`, `components`, `lib` y `content/i18n`, sin las
+carpetas privadas ni la demo misma, 1,2 MB (regenerado el 29 de noviembre con Cotejo 0.2.0, después de la ola 3). La pantalla compara tres búsquedas contra la verdad de la muestra en español:
 
 | Búsqueda | Ya existen y salen en los 3 primeros | No existen y no se afirma nada |
 |---|---|---|

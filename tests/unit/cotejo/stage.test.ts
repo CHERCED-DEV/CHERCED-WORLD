@@ -85,8 +85,8 @@ describe('la caja de cristal (T4719, T4740)', () => {
 
   it('un hallazgo que no está en la verdad lo dice', () => {
     const en = runDeterministic({ text: samples.en, path: 'sample.en.md', lang: 'en' }).report
-    const finding = en.findings.find((item) => item.rule === 'language.vague-quantifier' && item.components.term === 'many')!
-    const html = renderToStaticMarkup(createElement(FindingDetail, { id: 'd', lang: 'en', finding, lines: sourceLines(samples.en), defect: matchDefect(finding, COTEJO_DEFECTS) }))
+    const finding = en.findings[0]!
+    const html = renderToStaticMarkup(createElement(FindingDetail, { id: 'd', lang: 'en', finding, lines: sourceLines(samples.en), defect: matchDefect(finding, []) }))
     expect(html).toContain('data-cw-cotejo-truth="none"')
     expect(html).toContain('it counts as a false positive')
   })

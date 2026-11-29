@@ -78,17 +78,13 @@ describe('métricas en vivo contra la verdad (T4717, FR-4713)', () => {
     expect(score.missed.map((defect) => defect.id)).toEqual(['S32', 'S33', 'S34'])
   })
 
-  it('en inglés también encuentra los 31, y cuenta como falsos positivos los dos «how many» que el diccionario toma por cantidades vagas', () => {
+  it('en inglés también encuentra los 31, y desde Cotejo 0.2.0 «how many» ya no cuenta como cantidad vaga', () => {
     const { report } = sample('en')
     const score = scoreFindings(report.findings, COTEJO_DEFECTS)
     expect(score.byLayer.C1).toEqual({ defects: 31, found: 31 })
-    expect(score.falsePositives).toBe(2)
-    const extra = report.findings.filter((finding) => score.matches[finding.fingerprint] === null)
-    expect(extra.map((finding) => [finding.rule, finding.components.term])).toEqual([
-      ['language.vague-quantifier', 'many'],
-      ['language.vague-quantifier', 'many'],
-    ])
-    expect(score.precision).toBeCloseTo(31 / 33, 10)
+    expect(score.falsePositives).toBe(0)
+    expect(report.findings.filter((finding) => finding.rule === 'language.vague-quantifier' && finding.components.term === 'many')).toEqual([])
+    expect(score.precision).toBe(1)
   })
 
   it('cada familia suma sus sembrados, sus encontrados y sus falsos positivos', () => {
@@ -136,7 +132,7 @@ describe('métricas en vivo contra la verdad (T4717, FR-4713)', () => {
     expect(run.results.length).toBeGreaterThanOrEqual(report.findings.length)
     expect(run.properties.omittedResults).toBe(0)
     expect(out.markdown).toContain('# Cotejo: reporte de muestra.es.md')
-    expect(out.summary.split('\n')[0]).toContain('cotejo 0.1.0')
+    expect(out.summary.split('\n')[0]).toContain('cotejo 0.2.0')
     expect(out.hash).toBe(reportHash(report))
   })
 })
