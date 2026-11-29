@@ -1,5 +1,4 @@
 {
-  "kb.title": "Honest knowledge base",
   "kb.fictional": "Rodamundo is a made-up company: its documents, figures, locations and policies are invented for this demo, and there is no personal data.",
   "kb.intro": "Pick a suggested question and instantly see its pregenerated answer, with the sources, the confidence and what it did not find. The trick questions try to fool it.",
   "kb.suggested.label": "Suggested questions",
@@ -13,7 +12,6 @@
   "kb.run.pregenerated": "Answer pregenerated on {date}, {source}.",
   "kb.run.simulated": "with the local simulator, no model and no cost",
   "kb.run.live": "with {provider} ({model})",
-  "kb.run.stale": "The corpus changed after this answer was pregenerated: it has to be regenerated.",
   "kb.answer.title": "Answer",
   "kb.answer.question": "Question",
   "kb.answer.simulator": "The local simulator answered: it quotes the best search fragment, with no model and no cost.",

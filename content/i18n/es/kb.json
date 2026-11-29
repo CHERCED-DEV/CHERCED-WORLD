@@ -1,5 +1,4 @@
 {
-  "kb.title": "Base de conocimiento honesta",
   "kb.fictional": "Rodamundo es una empresa ficticia: sus documentos, cifras, sedes y políticas son inventados para esta demo, y no hay datos personales.",
   "kb.intro": "Elige una pregunta sugerida y ves al instante su respuesta pregenerada, con las fuentes, la confianza y lo que no encontró. Las trampas intentan engañarla.",
   "kb.suggested.label": "Preguntas sugeridas",
@@ -13,7 +12,6 @@
   "kb.run.pregenerated": "Respuesta pregenerada el {date}, {source}.",
   "kb.run.simulated": "con el simulador local, sin modelo y sin costo",
   "kb.run.live": "con {provider} ({model})",
-  "kb.run.stale": "El corpus cambió después de pregenerar esta respuesta: hay que regenerarla.",
   "kb.answer.title": "Respuesta",
   "kb.answer.question": "Pregunta",
   "kb.answer.simulator": "Respondió el simulador local: cita el mejor fragmento de la búsqueda, sin modelo y sin costo.",

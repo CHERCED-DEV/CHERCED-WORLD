@@ -18,6 +18,13 @@ const HISTORICAL: Record<string, string> = {
   'components/experience/capsule-shots.ts': 'la cápsula 2023 se capturó en ese origen y debe seguir diciéndolo',
 }
 
+const COPIED: Record<string, string> = {
+  'content/ailab/professions/plugins/':
+    'el plugin de demostración de la 049 se copia tal cual a otro equipo y necesita la URL absoluta; tests/unit/professions/plugin-copy.test.ts exige que sea publicMcpUrl, que sale de SITE_ORIGIN',
+}
+
+const allowed = (file: string) => file in HISTORICAL || Object.keys(COPIED).some((folder) => file.startsWith(folder))
+
 function files(entry: string): string[] {
   const full = path.join(ROOT, entry)
   const stats = statSync(full, { throwIfNoEntry: false })
@@ -50,11 +57,11 @@ describe('origen canónico en un solo sitio (FR-801, SC-801)', () => {
     expect(getSiteUrl({}).origin).toBe('http://localhost:3000')
   })
 
-  it('ningún archivo del sitio escribe el dominio a mano, salvo la constante y la cápsula histórica', () => {
+  it('ningún archivo del sitio escribe el dominio a mano, salvo la constante, la cápsula histórica y el plugin que se copia', () => {
     const sources = SOURCES.flatMap(files).map((file) => ({ file, text: readFileSync(path.join(ROOT, file), 'utf8') }))
-    expect(sources.filter(({ text }) => text.includes(SITE_HOST)).map(({ file }) => file).filter((file) => !(file in HISTORICAL))).toEqual(['lib/site-url.ts'])
+    expect(sources.filter(({ text }) => text.includes(SITE_HOST)).map(({ file }) => file).filter((file) => !allowed(file))).toEqual(['lib/site-url.ts'])
     const vercelApp = sources.filter(({ text }) => DOMAIN.test(text)).map(({ file }) => file)
-    expect(vercelApp.filter((file) => file !== 'lib/site-url.ts' && !(file in HISTORICAL))).toEqual([])
+    expect(vercelApp.filter((file) => file !== 'lib/site-url.ts' && !allowed(file))).toEqual([])
   })
 
   it('la imagen OG y el caso de este sitio leen la constante', () => {

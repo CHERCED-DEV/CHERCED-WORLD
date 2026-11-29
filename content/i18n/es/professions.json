@@ -1,5 +1,4 @@
 {
-  "professions.stage.title": "Oficios con agente",
   "professions.stage.intro": "Dos oficios con el mismo patrón: un agente con las reglas del oficio, un MCP con sus herramientas y una batería de evals. El material es inventado y es el mismo de la A4.",
   "professions.stage.choose": "Elige un oficio",
   "professions.stage.a4": "¿Lo quieres ver sin modelo? La tarjeta A4 muestra el mismo material con resultados fijos.",
@@ -11,7 +10,6 @@
   "professions.madeUp": "Datos inventados: el caso, la bitácora, las personas y los precios son ficticios.",
   "professions.simulated": "Simulado",
   "professions.simulated.note": "Resultado pregenerado con el simulador del sitio, no con un modelo de verdad: las corridas reales las graba el autor.",
-  "professions.live.simulated": "Respondió el simulador local: no hay llaves de proveedores en este entorno.",
   "professions.despacho.material": "El material del caso ({count} piezas)",
   "professions.despacho.piece.by": "Lo produjo {who} · {date}",
   "professions.despacho.piece.new": "Pieza nueva de la 049",
@@ -134,7 +132,6 @@
   "professions.obra.error.integer": "{label}: la cantidad tiene que ser un número entero.",
   "professions.obra.error.kind": "No reconozco el elemento: ¿zapatas, columnas, vigas o placa?",
   "professions.obra.question": "¿Quisiste decir {options}?",
-  "professions.obra.question.or": " o ",
   "professions.obra.option": "{value} {unit} ({meters} m)",
   "professions.obra.status.proposed": "Propuesta: revísala y confírmala",
   "professions.obra.status.rejected": "No se acepta: falta aclarar algo",

@@ -1,5 +1,4 @@
 {
-  "professions.stage.title": "Trades with an agent",
   "professions.stage.intro": "Two trades with the same pattern: an agent with the rules of the trade, an MCP server with its tools and an eval battery. The material is made up and it is the same as in A4.",
   "professions.stage.choose": "Pick a trade",
   "professions.stage.a4": "Want to see it without a model? Card A4 shows the same material with fixed results.",
@@ -11,7 +10,6 @@
   "professions.madeUp": "Made-up data: the case, the log, the people and the prices are fictional.",
   "professions.simulated": "Simulated",
   "professions.simulated.note": "Result pregenerated with the site’s simulator, not with a real model: the author records the real runs.",
-  "professions.live.simulated": "The local simulator answered: there are no provider keys in this environment.",
   "professions.despacho.material": "The case material ({count} pieces)",
   "professions.despacho.piece.by": "Produced by {who} · {date}",
   "professions.despacho.piece.new": "New piece from 049",
@@ -134,7 +132,6 @@
   "professions.obra.error.integer": "{label}: the count has to be a whole number.",
   "professions.obra.error.kind": "I do not recognize the element: footings, columns, beams or slab?",
   "professions.obra.question": "Did you mean {options}?",
-  "professions.obra.question.or": " or ",
   "professions.obra.option": "{value} {unit} ({meters} m)",
   "professions.obra.status.proposed": "Proposed: review it and confirm it",
   "professions.obra.status.rejected": "Not accepted: something needs clarifying",

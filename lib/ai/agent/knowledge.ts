@@ -12,6 +12,8 @@ import { ANONYMOUS_VIEWER, type AgentViewer } from './viewer'
 
 export const KNOWLEDGE_MAX_CHARS = 36_000
 
+export const LAB_SUMMARY_MAX_CHARS = 80
+
 const LANGUAGE: Record<Locale, string> = { es: 'español', en: 'inglés' }
 
 function clip(value: string, max: number): string {
@@ -57,7 +59,7 @@ export function siteMap(lang: Locale, facts: AssistantFacts): string {
   lines.push('', '# Posts del blog')
   for (const post of facts.posts) lines.push(`- ${post.title} (${post.date}) ${post.url}: ${clip(post.description, 200)}`)
   lines.push('', '# Experimentos del AI Lab', `Página: /${lang}/ai-lab`)
-  for (const experiment of labCatalog) lines.push(`- ${experiment.id} ${experiment.title[lang]}: ${clip(experiment.summary[lang], 180)}`)
+  for (const experiment of labCatalog) lines.push(`- ${experiment.id} ${experiment.title[lang]}: ${clip(experiment.summary[lang], LAB_SUMMARY_MAX_CHARS)}`)
   if (facts.architecture) lines.push('', '# Synergos por dentro', `${facts.architecture.title}: ${facts.architecture.url}`)
   lines.push('', '# Habilidades principales', facts.skills.tech.slice(0, 14).map((skill) => skill.label).join(', '))
   if (facts.languages.length) lines.push('', '# Idiomas', facts.languages.map((item) => `${item.name}${item.level ? ` (${item.level})` : ''}`).join(', '))
