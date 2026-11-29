@@ -245,8 +245,8 @@ function missingReply(parsed: Parsed, lang: Locale): string {
   const product = parsed.items[0]!.product
   const ask = [!parsed.date ? (lang === 'es' ? 'para qué día' : 'for which day') : null, !parsed.zone ? (lang === 'es' ? 'a qué barrio lo enviamos' : 'which area to deliver to') : null].filter(Boolean) as string[]
   return lang === 'es'
-    ? `Tengo ${product.name.es} a ${formatCop(product.priceCop, lang)}. ¿Me dices ${formatList(ask, lang)}? Entregamos en Centro, Norte, La Castellana y Sur, o puedes recoger en la tienda.`
-    : `I have ${product.name.en} for ${formatCop(product.priceCop, lang)}. Can you tell me ${formatList(ask, lang)}? We deliver to Downtown, North, La Castellana and South, or you can pick it up at the shop.`
+    ? `Tengo «${product.name.es}» a ${formatCop(product.priceCop, lang)}. ¿Me dices ${formatList(ask, lang)}? Entregamos en Centro, Norte, La Castellana y Sur, o puedes recoger en la tienda.`
+    : `I have the “${product.name.en}” for ${formatCop(product.priceCop, lang)}. Can you tell me ${formatList(ask, lang)}? We deliver to Downtown, North, La Castellana and South, or you can pick it up at the shop.`
 }
 
 function notFoundReply(query: string, lang: Locale): string {

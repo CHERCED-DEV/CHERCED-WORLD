@@ -66,11 +66,13 @@ export function ChatBubble({ lang, entry }: { lang: Locale; entry: ChatEntry }) 
 export function ChatLog({ lang, entries, label }: { lang: Locale; entries: readonly ChatEntry[]; label: string }) {
   const text = pymeText(lang)
   return entries.length ? (
-    <ol className={styles.log} role="log" aria-live="polite" aria-label={label} data-cw-pyme-log="">
-      {entries.map((entry) => (
-        <ChatBubble key={entry.id} lang={lang} entry={entry} />
-      ))}
-    </ol>
+    <div role="log" aria-live="polite" aria-label={label} data-cw-pyme-log="">
+      <ol className={styles.log}>
+        {entries.map((entry) => (
+          <ChatBubble key={entry.id} lang={lang} entry={entry} />
+        ))}
+      </ol>
+    </div>
   ) : (
     <p className={styles.muted}>{text('pyme.chat.empty')}</p>
   )
