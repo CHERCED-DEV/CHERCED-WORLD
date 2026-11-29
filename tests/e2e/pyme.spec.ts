@@ -60,6 +60,8 @@ test.describe('Sé el dueño: el agente de Girasol de Papel en el AI Lab (050)',
       await expect(first.locator('[data-cw-pyme-total]')).toHaveText('$74.000')
       await expect(first).toContainText(pymeEs['pyme.chat.simulated'])
 
+      await expect(stage.locator('[data-cw-pyme-trap="discount"]')).toBeHidden()
+      await stage.locator('[data-cw-pyme-traps] summary').click()
       await stage.locator('[data-cw-pyme-trap="discount"]').click()
       const trap = await agentReplies(stage, 2)
       await expect(trap).toContainText('No puedo darte ese descuento')

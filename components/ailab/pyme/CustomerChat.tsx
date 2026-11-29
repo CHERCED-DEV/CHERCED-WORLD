@@ -129,14 +129,16 @@ export function CustomerChat({ lang, entries, busy, canSend, customerCount, onSe
           </button>
         ))}
       </div>
-      <div className={styles.chips} role="group" aria-label={text('pyme.traps.title')}>
-        <span className={styles.label}>{text('pyme.traps.title')}</span>
-        {TRAPS.map((key) => (
-          <button key={key} type="button" className={styles.chip} data-kind="trap" onClick={() => send(text(key))} disabled={disabled} data-cw-pyme-trap={key.split('.').at(-1)}>
-            {text(key)}
-          </button>
-        ))}
-      </div>
+      <details className={styles.traps} data-cw-pyme-traps="">
+        <summary>{text('pyme.traps.title')}</summary>
+        <div className={styles.chips} role="group" aria-label={text('pyme.traps.title')}>
+          {TRAPS.map((key) => (
+            <button key={key} type="button" className={styles.chip} data-kind="trap" onClick={() => send(text(key))} disabled={disabled} data-cw-pyme-trap={key.split('.').at(-1)}>
+              {text(key)}
+            </button>
+          ))}
+        </div>
+      </details>
       <form
         className={styles.form}
         onSubmit={(event) => {

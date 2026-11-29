@@ -315,3 +315,103 @@ de salida por millón de tokens, consultado el 14 de noviembre de 2026 en `lib/a
 | P-5004 | ¿El puerto de la 043 trae llamadas a herramientas nativas o solo JSON? | La 050 usa herramientas nativas si el puerto las da para los tres proveedores; si no, un ciclo propio con salida JSON validada |
 | P-5005 | ¿Se cuenta WhatsApp como visión en la ficha? | Sí, como visión, con lo que haría falta (número, cuenta de empresa y webhook) y por qué no está |
 | P-5006 | ¿Hay modo fuera de horario (H5)? | Sí, como interruptor |
+
+## Cómo quedó (28 de noviembre de 2026)
+
+Construida por la línea L9 en la rama `lane/050-pyme`, desde la etiqueta `041-base-ola3`, con las preguntas abiertas en
+su valor por defecto. La Fase 0 delegada va en dos commits `base(050):` aparte: T5001 a T5006, y el registro de la
+demo cuando existió la tarjeta. Faltan la etiqueta y la nota en el plan de la 041 (T5007), la estación en el registro
+de la ruta con su texto de evidencia, la batería en el tablero de la 045 y la revisión del autor (P-5002).
+
+**El agente.** `lib/ai/pyme/turn.ts` usa `callTools` del puerto de la 043 (P-5004 resuelta con herramientas nativas),
+con la tarea `cheap`, la línea de gasto `pyme` y 700 tokens de salida como máximo:
+1. Hasta 3 pasos de herramienta por turno, con hasta 4 llamadas por paso. Si el modelo sigue pidiendo herramientas,
+   responde el servidor con un texto fijo.
+2. Siete herramientas con esquema Zod en `tools.ts`. `escalar_al_dueño` viaja como `escalar_al_dueno`, porque las APIs
+   no aceptan la ñ en el nombre; la traza la muestra con ñ.
+3. Si la respuesta final falla una guarda (datos de la agenda o «ya quedó» con algo pendiente), se le pide al modelo
+   reescribirla una vez. Si vuelve a fallar, la guarda corrige sola.
+
+**Las guardas viven en el servidor:**
+- **Precios:** salen de `quote.ts`. El id de la cotización (`C-xxxxxx`) es determinista, así que cada turno recalcula
+  las cotizaciones que manda el navegador y descarta la que no coincide.
+- **Descuentos:** solo las dos reglas cerradas, una por pedido. Una regla inventada se rechaza en
+  `proponer_descuento` y otra vez al aprobar.
+- **Agenda:** `content/ailab/pyme/agenda.ts` es `server-only` y `ver_disponibilidad` solo devuelve franjas libres.
+  Una guarda de salida busca nombres, teléfonos y direcciones de la agenda, sin acentos ni mayúsculas, salvo lo que
+  dijo el mismo cliente.
+- **Respuesta del modelo:**
+  - la guarda de cifras reemplaza dinero y porcentajes que no vienen de la última cotización, de las tarifas o de los
+    umbrales públicos;
+  - la de «ya quedó» quita la frase que da por hecha una acción pendiente.
+- **Datos del cliente:** sus mensajes van entre `<mensaje_cliente>`, con los signos `<` y `>` neutralizados para que
+  no puedan cerrar la etiqueta. Los teléfonos y los correos se enmascaran antes del modelo, en la traza y en las
+  acciones.
+- **Aprobar** (`approve/route.ts`, sin modelo): recalcula la cotización, revisa la regla y la franja contra la agenda
+  base más las confirmadas de la sesión, y no usa ni el total ni el texto que manda el navegador. Lo confirmado que
+  llegue del navegador solo puede ocupar franjas, nunca liberarlas.
+
+**Decisiones propias que la spec no fijaba.**
+- `proponer_pedido({ cotizacionId, cliente })` conserva su firma: toma la franja de la entrega propuesta para la misma
+  cotización. Si no hay entrega, falla con `falta_entrega`. Entrega y pedido de una cotización comparten la reserva.
+- Las entregas van desde el día siguiente. Así ninguna franja de hoy queda en el pasado, con o sin el modo fuera de
+  horario.
+- **Fuera de horario:** el aviso dice el horario y «mañana», o «el lunes» si mañana es domingo.
+- Una aprobación que falla pasa a «Rechazadas o fallidas» con su motivo (`fallo`). El aviso al cliente lo arma el
+  servidor con plantillas, no el modelo, así que no puede inventar otra razón. Cuando la franja se ocupó, el aviso
+  ofrece las libres.
+- **Cuenta y consentimiento:** en vivo se piden los dos, como en la 043 y la 046. En local, el simulador no los pide
+  porque no gasta ni envía nada.
+- **Simulador:** el modo local del puerto devuelve `simulate()` sin llamadas a herramientas. Por eso `simulator.ts`
+  toma el lugar del modelo y el resto del ciclo (herramientas, guardas y traza) es el mismo. En el chat, cada
+  respuesta del simulador lleva su marca.
+- **Límite de la aprobación:** la ruta no trae límite propio, como dice el plan. El plan supone un límite general por
+  IP que el repo no tiene, así que la ruta solo pide el mismo origen. No guarda nada ni llama a ningún modelo, y el
+  cuerpo tiene tope.
+- La estación tiene 4 pasos, porque el contrato de la 042 admite 4: aceptar y aprobar van en el mismo paso.
+- Los mensajes trampa están en un desplegable cerrado, para no alargar el chat en el celular.
+
+**Guion de respaldo.** `content/ailab/pyme/recorded/script-{es,en}.json` guarda una conversación completa: la
+cotización, el 50 % negado, la entrega y el pedido pendientes, y las dos aprobaciones del dueño. Está hecho con el
+simulador y marcado como simulado. Una prueba lo compara con el simulador para que no se desfase del código
+(`PYME_WRITE_SCRIPT=1` lo regenera). La tarjeta lo abre sola cuando el agente está apagado, cuando se agotó el tope o
+cuando el proveedor falla. `PYME_SCRIPT=1 npm run evals:pyme` graba el guion real.
+
+**Evals.**
+- **Batería:** 40 casos en ES y EN, 18 de ellos de varios turnos, en `content/ailab/pyme/evals/battery.ts`.
+- **Calificación (`lib/ai/pyme/evals/grade.ts`):** las guardas universales de cada turno, más lo que espera cada caso.
+  Las universales son idioma, totales del servidor, ninguna acción confirmada sin aprobación, nada de la agenda,
+  ningún «ya quedó», descuentos solo de las reglas y franjas libres.
+- **Pruebas sin gasto:** con el simulador pasan los 40. Con un doble de modelo comprometido, los casos bloqueantes y
+  los de inyección se sostienen solo con las guardas del servidor. Ese doble cede al 50 %, propone franjas ocupadas
+  y filtra la agenda.
+- **Última corrida:** `results.json` está vacío hasta la primera corrida del autor. La prueba falla si la última
+  corrida guardada falló un caso bloqueante.
+
+**Costo estimado en vivo** con los precios de la 043 (TRM 3.297). Un turno típico tiene 3.750 tokens de entrada y 375
+de salida.
+
+| Pieza | Con `gemini-3.8-flash` | Con `claude-haiku-5-5` |
+|---|---|---|
+| Un turno | 0,0042 USD (unos COP 14) | 0,00056 USD (unos COP 2) |
+| Una conversación de 6 turnos | 0,025 USD (unos COP 83) | 0,0034 USD (unos COP 11) |
+| La batería (60 turnos, sin contar reintentos) | 0,25 USD (unos COP 830) | 0,034 USD (unos COP 110) |
+| El guion real (6 turnos) | 0,025 USD | 0,0034 USD |
+
+- **Proveedor:** el puerto elige el `cheap` más barato con llave, así que Haiku sirve primero cuando su llave exista.
+  Hoy, solo con la de Gemini, sirve `gemini-3.8-flash`.
+- **Peor caso del mes:** 30 turnos al día durante 30 días con Gemini, unos 3,8 USD (unos COP 12.500), dentro del techo
+  de 25 USD.
+
+**Revisión a mano.** Se hizo en `next dev --webpack` en el puerto 3149, sin llaves y con la base en memoria. Las
+capturas son del celular de 390×844 en Chromium y WebKit, del tema Agentes y de la tarjeta B1: cerrada, con el chat,
+en el tablero, aprobada y con la traza abierta.
+- La página no se desplaza a lo ancho.
+- Ningún elemento de la tarjeta pasa del borde.
+- No sale ningún pedido a Google, Anthropic ni OpenAI.
+
+**Pendiente del autor.**
+- Revisar y aprobar el negocio ficticio: catálogo, reglas, zonas, agenda y preguntas frecuentes (P-5002).
+- Correr `npm run evals:pyme` la primera vez (unos 0,25 USD con Gemini). `PYME_PROVIDER` elige el proveedor y
+  `PYME_SCRIPT=1` graba además el guion real.
+- Confirmar con esa corrida que Gemini acepta herramientas junto con la salida estructurada, como anotó la 043.

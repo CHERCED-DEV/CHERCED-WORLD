@@ -31,7 +31,7 @@ function PendingAction({ lang, action, busy, onDecide }: PendingProps) {
         <span>
           {kindLabel(lang, action)} {action.id}
         </span>
-        <span className={styles.state}>{text('pyme.board.pending')}</span>
+        <span className={styles.state}>{text('pyme.board.state.pendiente')}</span>
       </p>
       <p className={styles.label}>{text('pyme.board.changes')}</p>
       <p className={styles.body}>{action.cambia}</p>
@@ -63,7 +63,7 @@ function PendingAction({ lang, action, busy, onDecide }: PendingProps) {
 
 function DecidedAction({ lang, action }: { lang: Locale; action: AccionPyme }) {
   const text = pymeText(lang)
-  const status = action.estado === 'confirmada' ? text('pyme.board.confirmed') : text('pyme.board.rejected')
+  const status = action.estado === 'confirmada' ? text('pyme.board.state.confirmada') : action.fallo ? text('pyme.board.state.fallida') : text('pyme.board.state.rechazada')
   return (
     <li className={styles.action} data-state={action.estado} data-cw-pyme-action={action.id} data-kind={action.tipo}>
       <p className={styles.actionHead}>

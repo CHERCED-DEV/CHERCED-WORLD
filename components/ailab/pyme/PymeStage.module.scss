@@ -159,11 +159,28 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--cw-space-2);
-  max-height: 34rem;
   margin: 0;
   padding: 0;
-  overflow-y: auto;
   list-style: none;
+
+  @include bp.up(md) {
+    max-height: 34rem;
+    overflow-y: auto;
+  }
+}
+
+.traps {
+  display: grid;
+  gap: var(--cw-space-2);
+  min-width: 0;
+
+  summary {
+    min-height: 44px;
+    padding: var(--cw-space-2) 0;
+    cursor: pointer;
+    font-size: var(--cw-text-sm);
+    font-weight: 700;
+  }
 }
 
 .bubble {
