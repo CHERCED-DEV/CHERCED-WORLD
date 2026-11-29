@@ -17,6 +17,7 @@
     "arena:run": "vitest run --config vitest.evals.config.ts evals/arena.eval.ts",
     "evals:gates": "vitest run --config vitest.evals.config.ts evals/gates.eval.ts",
     "evals:kb": "vitest run --config vitest.evals.config.ts evals/kb.eval.ts",
+    "evals:pyme": "vitest run --config vitest.evals.config.ts evals/pyme.eval.ts",
     "metrics:history": "node scripts/engineering-metrics.mjs",
     "e2e": "playwright test",
     "test:fast": "npm run lint && npm run typecheck && npm test && playwright test",

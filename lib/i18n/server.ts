@@ -21,6 +21,7 @@ const loaders: Record<Locale, Record<Namespace, Loader>> = {
     mcp: () => import('@/content/i18n/es/mcp.json'),
     engineering: () => import('@/content/i18n/es/engineering.json'),
     kb: () => import('@/content/i18n/es/kb.json'),
+    pyme: () => import('@/content/i18n/es/pyme.json'),
   },
   en: {
     common: () => import('@/content/i18n/en/common.json'),
@@ -38,6 +39,7 @@ const loaders: Record<Locale, Record<Namespace, Loader>> = {
     mcp: () => import('@/content/i18n/en/mcp.json'),
     engineering: () => import('@/content/i18n/en/engineering.json'),
     kb: () => import('@/content/i18n/en/kb.json'),
+    pyme: () => import('@/content/i18n/en/pyme.json'),
   },
 }
 
