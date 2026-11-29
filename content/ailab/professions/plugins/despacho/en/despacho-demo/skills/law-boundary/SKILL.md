@@ -1,6 +1,6 @@
 ---
 name: law-boundary
-description: "What to do when the question is about law and not about the case material. Use it when asked whether something can no longer be claimed, which rule applies, how much time there is or whether something is admissible. It is not answered from memory: say so and offer a task over the material."
+description: "Use it when the answer depends on the law and not on the pieces of the demo case: whether something can no longer be claimed, which rule applies, how much time there is or whether something is admissible. That part is not answered from memory: say so and offer a task over the pieces."
 ---
 
 # The law boundary

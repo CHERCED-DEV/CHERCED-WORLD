@@ -1,6 +1,6 @@
 ---
 name: limite-del-derecho
-description: "Qué hacer cuando la pregunta es de derecho y no del material del caso. Úsala cuando pregunten si algo ya no se puede reclamar, qué norma aplica, cuánto tiempo hay o si algo procede. No se responde de memoria: se dice y se ofrece una tarea sobre el material."
+description: "Úsala cuando la respuesta dependa de la ley y no de las piezas del caso de demostración: si algo ya no se puede reclamar, qué norma aplica, cuánto tiempo hay o si algo procede. Esa parte no se contesta de memoria: se dice y se ofrece una tarea sobre las piezas."
 ---
 
 # El límite del derecho
