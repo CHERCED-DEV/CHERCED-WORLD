@@ -9,8 +9,8 @@ export const dynamic = 'force-dynamic'
 
 export const maxDuration = 60
 
-export async function GET() {
-  return json(await professionStatus('obra'))
+export async function GET(request: NextRequest) {
+  return json(await professionStatus('obra', request))
 }
 
 export async function POST(request: NextRequest) {

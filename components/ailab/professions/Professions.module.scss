@@ -38,6 +38,7 @@ $mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 
 .intro {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--cw-space-2);
   min-width: 0;
 }
@@ -121,6 +122,7 @@ $mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 
 .list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--cw-space-2);
   margin: 0;
   padding: 0;
@@ -237,6 +239,7 @@ $mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 
 .tradeText {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2px;
   min-width: 0;
 }
@@ -276,6 +279,7 @@ $mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 
 .answer {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--cw-space-3);
   min-width: 0;
 }
@@ -293,6 +297,7 @@ $mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 
 .block {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--cw-space-2);
   min-width: 0;
@@ -320,6 +325,7 @@ $mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 
 .refusal {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--cw-space-2);
   min-width: 0;
   padding: var(--cw-space-3);
@@ -335,6 +341,7 @@ $mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 
 .live {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--cw-space-2);
   min-width: 0;
   padding: var(--cw-space-3);
@@ -356,6 +363,7 @@ $mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 
 .form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--cw-space-2);
   min-width: 0;
 }
@@ -410,17 +418,20 @@ $mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 
   &[open] {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--cw-space-2);
   }
 }
 
 .facts {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--cw-space-2);
   margin: 0;
 
   > div {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2px;
     min-width: 0;
   }
@@ -452,6 +463,7 @@ $mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 
 .entry {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--cw-space-2);
   min-width: 0;
   padding: var(--cw-space-3);
@@ -485,6 +497,7 @@ $mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 
   > div {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2px;
     min-width: 0;
   }
@@ -548,6 +561,7 @@ $mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 
 .tree {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   margin: 0;
   padding: var(--cw-space-1) 0;
   border: 1px solid var(--cw-glass-border);
@@ -582,6 +596,7 @@ $mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 
 .panel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--cw-space-2);
   min-width: 0;
@@ -589,12 +604,14 @@ $mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 
 .connect {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--cw-space-2);
   min-width: 0;
 }
 
 .sheet {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--cw-space-3);
   min-width: 0;
   padding: var(--cw-space-3);
@@ -614,6 +631,7 @@ $mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 
   > div {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
     gap: var(--cw-space-1);
     min-width: 0;

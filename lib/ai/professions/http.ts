@@ -10,7 +10,7 @@ import { getRepos } from '@/lib/data'
 import { defaultLocale, type Locale } from '@/lib/i18n/config'
 import { logServerError } from '@/lib/security/log'
 import { hitRateLimit } from '@/lib/security/rate-limit'
-import { siteMcpUrl } from './connect'
+import { PROFESSION_MCP_PATHS, siteMcpUrl } from './connect'
 import { PROFESSION_TEXT_MAX, PROFESSION_TEXT_MIN } from './limits'
 import type { ProfessionTrade } from './trace'
 
@@ -44,9 +44,15 @@ function fail(error: string, status: number): { ok: false; response: NextRespons
   return { ok: false, response: json({ error }, status) }
 }
 
-export async function professionStatus(trade: ProfessionTrade): Promise<ProfessionStatus> {
+export function statusOrigin(request: Pick<NextRequest, 'nextUrl'> | null): string | null {
+  if (process.env.VERCEL_ENV === 'production' || !request) return null
+  return request.nextUrl.origin
+}
+
+export async function professionStatus(trade: ProfessionTrade, request: Pick<NextRequest, 'nextUrl'> | null = null): Promise<ProfessionStatus> {
   const found = await account(`ailab.professions.${trade}.account`)
-  return { mode: providersMode(), signedIn: Boolean(found && found !== 'unavailable'), mcpUrl: siteMcpUrl(trade) }
+  const origin = statusOrigin(request)
+  return { mode: providersMode(), signedIn: Boolean(found && found !== 'unavailable'), mcpUrl: origin ? new URL(PROFESSION_MCP_PATHS[trade], origin).toString() : siteMcpUrl(trade) }
 }
 
 export function professionEstimateUsd(trade: ProfessionTrade): number {

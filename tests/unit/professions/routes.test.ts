@@ -173,9 +173,11 @@ describe('POST /api/ailab/professions/despacho (FR-4912)', () => {
   })
 
   it('GET dice el modo, si hay cuenta y la URL del MCP del oficio', async () => {
-    const status = (await (await despacho.GET()).json()) as Record<string, unknown>
-    expect(status).toMatchObject({ mode: 'live', signedIn: true })
-    expect(String(status.mcpUrl)).toMatch(/\/api\/mcp\/despacho$/)
+    const status = (await (await despacho.GET(new NextRequest(`${ORIGIN}${DESPACHO}`))).json()) as Record<string, unknown>
+    expect(status).toEqual({ mode: 'live', signedIn: true, mcpUrl: `${ORIGIN}/api/mcp/despacho` })
+    vi.stubEnv('VERCEL_ENV', 'production')
+    const production = (await (await despacho.GET(new NextRequest(`${ORIGIN}${DESPACHO}`))).json()) as Record<string, unknown>
+    expect(production.mcpUrl).toBe('https://cherced-world.vercel.app/api/mcp/despacho')
   })
 })
 
@@ -235,7 +237,7 @@ describe('POST /api/ailab/professions/obra (FR-4912)', () => {
   })
 
   it('GET dice la URL del MCP de Obra', async () => {
-    const status = (await (await obra.GET()).json()) as Record<string, unknown>
+    const status = (await (await obra.GET(new NextRequest(`${ORIGIN}${OBRA}`))).json()) as Record<string, unknown>
     expect(String(status.mcpUrl)).toMatch(/\/api\/mcp\/obra$/)
   })
 })
