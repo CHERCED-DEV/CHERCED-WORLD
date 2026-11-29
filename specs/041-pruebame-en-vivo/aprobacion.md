@@ -258,6 +258,23 @@ corra tal skill con tal capacidad y que la prueba técnica pueda resolverse de u
   - cerrar P-4105 antes de la fase B.
 - **Decisión:** ☑ Aprobada el 26 de noviembre de 2026 · ☐ Con cambios · ☐ Rechazada · ☐ Más tarde
 
+### Ola 4, crecimiento de producto · 29 de noviembre de 2026
+
+El 29 de noviembre pediste seguir creciendo el producto con autonomía y dejar las decisiones para tu revisión de la
+tarde-noche. Por eso estas specs arrancan **en provisional**:
+- cada una nace y se construye con sus preguntas abiertas en su valor por defecto;
+- tú la confirmas, la cambias o la tumbas al revisar.
+
+Lo que nace del proyecto de referencia sigue la regla de la sección 14 del informe privado: patrones generales,
+diseño y palabras propias, y nada específico de ese proyecto en un repo público hasta cerrar P-4105.
+
+| Spec | Qué hace | Línea | Estado |
+|---|---|---|---|
+| 052 | «Así se construye»: tu método spec-driven explicado en una página pública, con datos reales del repo y Cotejo corriendo sobre tus propias specs | L11 | ☑ Provisional |
+| 053 | Pizarra multiagente: tres agentes escriben en un tablero compartido con concurrencia optimista; el 409 y la pérdida de escrituras se ven, en el navegador y sin gasto | L12 | ☑ Provisional |
+| 054 | Visor seguro del HTML que genera la IA, dentro de la A8: iframe aislado, sin scripts y con su caja de cristal | L14 | En cola |
+| 055 | Cotejo 0.3.0: reglas de oficio para specs (detalle de implementación que va en el plan, «No incluye» obligatorio y criterios atómicos) | L13 | ☑ Provisional |
+
 ### Enmienda de la constitución 3.0.0 → 3.1.0
 
 - **Qué cambia:**
@@ -350,3 +367,4 @@ El detalle está en [plan.md](./plan.md). Los cinco que más pesan:
 | 27 de noviembre de 2026 | 043, 047 y 046 | Aprobadas, con sus preguntas abiertas en su valor por defecto. Siguen esperando lo que publica o gasta: las llaves, `ai_budget`, los modelos de OpenAI, el repo público de Cotejo, `arena:run` y `evals:gates`. La 048, la 049 y la 050 van después, en la ola 3 | «y sigue con las otras specs» |
 | 27 de noviembre de 2026 | 047 | P-4714: crear el repo público `CHERCED-DEV/cotejo` cuando el núcleo esté listo | «Sí, créalo» |
 | 28 de noviembre de 2026 | 048, 049 y 050 | Aprobadas, con sus preguntas abiertas en su valor por defecto. Siguen esperando al autor la revisión de los datos ficticios antes de publicar (P-4802, P-4904 y P-5002), las horas medidas de la 049 (P-4902) y no enlazar el repo del espacio legal hasta cerrar P-420 (P-4903) | «Sí, apruébalas» |
+| 29 de noviembre de 2026 | 052, 053, 054 y 055 | Ola 4 de crecimiento en provisional, con sus valores por defecto; las decisiones esperan la revisión del autor. Nada específico del proyecto de referencia entra al repo público antes de P-4105 | «quiero que sigamos incrementando producto», «procede autónomamente» |
