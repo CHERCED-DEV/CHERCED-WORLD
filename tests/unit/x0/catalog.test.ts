@@ -94,9 +94,9 @@ describe('copy base de la spec, palabra por palabra (FR-370)', () => {
 })
 
 describe('catálogo del laboratorio (FR-302, T704)', () => {
-  it('trae los 23 experimentos, una vez cada uno, con los de Gemini primero (020), Cotejo en Arquitectura (047), y la arena (043), del pedido a la spec (046), la base de conocimiento (048) y el agente de la pyme (050) en Agentes', () => {
+  it('trae los 24 experimentos, una vez cada uno, con los de Gemini primero (020), Cotejo en Arquitectura (047), y la arena (043), del pedido a la spec (046), la base de conocimiento (048), el agente de la pyme (050) y los oficios con agente (049) en Agentes', () => {
     expect([...labCatalog.map((item) => item.id)].sort()).toEqual([...LAB_EXPERIMENT_IDS].sort())
-    expect(labCatalog.map((item) => item.id)).toEqual(['V5', 'V6', 'A6', 'A9', 'A7', 'A8', 'P1', 'V1', 'V2', 'V3', 'V4', 'A2', 'A3', 'A5', 'R1', 'A4', 'A10', 'J1', 'J2', 'A11', 'A12', 'K1', 'B1'])
+    expect(labCatalog.map((item) => item.id)).toEqual(['V5', 'V6', 'A6', 'A9', 'A7', 'A8', 'P1', 'V1', 'V2', 'V3', 'V4', 'A2', 'A3', 'A5', 'R1', 'A4', 'A10', 'J1', 'J2', 'A11', 'A12', 'K1', 'B1', 'O1'])
     expect(isLabExperimentId('V1')).toBe(true)
     expect(isLabExperimentId('A1')).toBe(false)
     expect(labExperiment('R1').title.es).toBe('Simulador de sagas')
@@ -109,7 +109,7 @@ describe('catálogo del laboratorio (FR-302, T704)', () => {
       ['gemini', ['V5', 'V6', 'A6', 'A9', 'A7', 'A8', 'P1']],
       ['voice', ['V1', 'V2', 'V3', 'V4']],
       ['architecture', ['R1', 'A11']],
-      ['agents', ['A2', 'A3', 'A5', 'A4', 'A10', 'A12', 'K1', 'B1']],
+      ['agents', ['A2', 'A3', 'A5', 'A4', 'A10', 'A12', 'K1', 'B1', 'O1']],
       ['games', ['J1', 'J2']],
     ])
     for (const item of labThemes()[0]!.experiments) expect(item.runsIn).toBe('google')
@@ -118,7 +118,7 @@ describe('catálogo del laboratorio (FR-302, T704)', () => {
   it('cada experimento trae estado, dónde corre, privacidad, recorrido y decisiones en ES y EN', () => {
     for (const item of labCatalog) {
       expect(LAB_STATUSES, item.id).toContain(item.status)
-      expect(item.runsIn, item.id).toBe(item.theme === 'gemini' ? 'google' : item.id === 'A10' || item.id === 'A12' || item.id === 'K1' || item.id === 'B1' ? 'providers' : 'browser')
+      expect(item.runsIn, item.id).toBe(item.theme === 'gemini' ? 'google' : item.id === 'A10' || item.id === 'A12' || item.id === 'K1' || item.id === 'B1' || item.id === 'O1' ? 'providers' : 'browser')
       for (const value of [item.title, item.summary, item.privacy, ...item.flow]) {
         expect(value.es.trim(), item.id).not.toBe('')
         expect(value.en.trim(), item.id).not.toBe('')
@@ -217,6 +217,7 @@ describe('la ficha rápida de cada tarjeta', () => {
     expect(labExperiment('A12').limit).toEqual({ uses: RATE_LIMITS.gates.limit, per: RATE_LIMITS.gates.windowMs === hour ? 'hour' : 'day' })
     expect(labExperiment('K1').limit).toEqual({ uses: RATE_LIMITS.kb.limit, per: RATE_LIMITS.kb.windowMs === hour ? 'hour' : 'day' })
     expect(labExperiment('B1').limit).toEqual({ uses: RATE_LIMITS.pymeTurn.limit, per: RATE_LIMITS.pymeTurn.windowMs === hour ? 'hour' : 'day' })
+    expect(labExperiment('O1').limit).toEqual({ uses: RATE_LIMITS.professions.limit, per: RATE_LIMITS.professions.windowMs === hour ? 'hour' : 'day' })
     for (const experiment of labCatalog) if (experiment.runsIn === 'browser') expect(experiment.limit, experiment.id).toBeNull()
   })
 })

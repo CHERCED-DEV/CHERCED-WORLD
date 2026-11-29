@@ -1380,7 +1380,72 @@ const B1: LabExperiment = {
   code: null,
 }
 
-export const labCatalog: readonly LabExperiment[] = [V5, V6, A6, A9, A7, A8, P1, V1, V2, V3, V4, A2, A3, A5, R1, A4, A10, J1, J2, A11, A12, K1, B1]
+const O1: LabExperiment = {
+  id: 'O1',
+  theme: 'agents',
+  title: copy('ailab.o1.title'),
+  summary: copy('ailab.o1.summary'),
+  status: 'experiment',
+  runsIn: 'providers',
+  inputs: ['text'],
+  session: { activity: 'analysis', minutes: 2 },
+  poweredBy: { es: 'Gemini, Claude u OpenAI, más Python (Pyodide) y dos MCP sin modelo', en: 'Gemini, Claude or OpenAI, plus Python (Pyodide) and two model-free MCP servers' },
+  limit: { uses: 5, per: 'day' },
+  downloads: [PYODIDE_CORE, PYODIDE_NUMPY],
+  privacy: copy('ailab.o1.privacy'),
+  flow: [
+    {
+      es: 'Eliges un oficio. En Despacho le preguntas al caso ficticio de la máquina de café y la respuesta cita cada pieza con su relación y cada fecha con su certeza; una pregunta de derecho recibe una negativa con una tarea sobre el material',
+      en: 'You pick a trade. In Despacho you ask the fictional coffee machine case and the answer cites each piece with its relation and each date with its certainty; a question of law gets a refusal with a task over the material',
+    },
+    {
+      es: 'En Obra escribes una fundida como se dice en la obra; el agente la vuelve una entrada con sus medidas en metros, muestra cada conversión y no acepta lo que se sale de rango. Tú la confirmas y Python recalcula el estimado en tu navegador',
+      en: 'In Obra you write a pour the way it is said on site; the agent turns it into an entry with its measurements in meters, shows each conversion and rejects what is out of range. You confirm it and Python recalculates the estimate in your browser',
+    },
+    {
+      es: 'Ves el plugin de cada oficio (manifiesto, skills, MCP y un hook de guarda), copias la línea para sumar su MCP a tu Claude Code y lees la ficha con las horas y el costo por caso',
+      en: 'You see each trade’s plugin (manifest, skills, MCP and a guard hook), copy the line to add its MCP server to your Claude Code and read the sheet with the hours and the cost per case',
+    },
+  ],
+  adrCards: [
+    {
+      decision: { es: 'Despacho no responde derecho de memoria', en: 'Despacho does not answer law from memory' },
+      why: {
+        es: 'Una clasificación previa, con reglas y después con el modelo barato, aparta las preguntas de derecho antes del prompt de respuesta, y una guarda del servidor retira de la salida normas, artículos y plazos legales. Eso lo decide la profesional con la norma vigente.',
+        en: 'A prior classification, with rules and then with the cheap model, sets questions of law aside before the answer prompt, and a server guard removes statutes, articles and legal deadlines from the output. That is for the lawyer to decide with the law in force.',
+      },
+      tradeoff: {
+        es: 'Alguna pregunta que no es de derecho recibe la negativa; la oferta de una tarea sobre el material lo compensa.',
+        en: 'Some question that is not about law gets the refusal; the offer of a task over the material makes up for it.',
+      },
+    },
+    {
+      decision: { es: 'El modelo lee la bitácora; Python hace las cuentas', en: 'The model reads the log; Python does the math' },
+      why: {
+        es: 'El modelo solo extrae lo que se dijo, con su unidad. Las reglas del servidor pasan todo a metros y validan los rangos, y el estimado lo calcula el mismo estimate.py de la A4. Un error de centímetros por metros no llega al presupuesto.',
+        en: 'The model only extracts what was said, with its unit. Server rules convert everything to meters and check the ranges, and the estimate comes from the same estimate.py as A4. A centimeters-for-meters mistake never reaches the budget.',
+      },
+      tradeoff: {
+        es: 'Los MCP no calculan entradas nuevas: solo devuelven el estimado pregenerado de la bitácora de ejemplo.',
+        en: 'The MCP servers do not compute new entries: they only return the pregenerated estimate of the sample log.',
+      },
+    },
+    {
+      decision: { es: 'Las horas ahorradas son un supuesto, no una medida', en: 'The hours saved are an assumption, not a measurement' },
+      why: {
+        es: 'Despacho: unas 3 h a mano para ordenar 8 piezas, frente a unos 40 min de revisión con el plugin, por unos 0,03 USD de modelo por caso. Obra: unas 1,5 h para 4 fundidas, frente a unos 15 min, por unos 0,01 USD.',
+        en: 'Despacho: about 3 h by hand to sort 8 pieces, against about 40 min of review with the plugin, for about 0.03 USD of model per case. Obra: about 1.5 h for 4 pours, against about 15 min, for about 0.01 USD.',
+      },
+      tradeoff: {
+        es: 'No vienen de un cliente: se muestran marcadas como supuesto ilustrativo hasta tener horas medidas, con su fecha y su fuente.',
+        en: 'They do not come from a client: they are shown marked as an illustrative assumption until there are measured hours, with their date and source.',
+      },
+    },
+  ],
+  code: null,
+}
+
+export const labCatalog: readonly LabExperiment[] = [V5, V6, A6, A9, A7, A8, P1, V1, V2, V3, V4, A2, A3, A5, R1, A4, A10, J1, J2, A11, A12, K1, B1, O1]
 
 export function labExperiment(id: LabExperimentId): LabExperiment {
   const experiment = labCatalog.find((item) => item.id === id)

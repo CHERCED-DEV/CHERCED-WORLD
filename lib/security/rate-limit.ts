@@ -54,6 +54,10 @@ export const RATE_LIMITS = {
   mcpEmpresa: { limit: 60, windowMs: 60 * MINUTE },
   pymeTurn: { limit: 24, windowMs: 24 * 60 * MINUTE },
   pymeTurnDaily: { limit: 30, windowMs: 24 * 60 * MINUTE },
+  professions: { limit: 5, windowMs: 24 * 60 * MINUTE },
+  professionsDaily: { limit: 10, windowMs: 24 * 60 * MINUTE },
+  mcpDespacho: { limit: 60, windowMs: 60 * MINUTE },
+  mcpObra: { limit: 60, windowMs: 60 * MINUTE },
 } as const satisfies Record<string, RateLimitRule>
 
 export type RateLimitAction = keyof typeof RATE_LIMITS

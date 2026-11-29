@@ -1,0 +1,9 @@
+{
+  "name": "obra-demo",
+  "version": "0.1.0",
+  "description": "Demo plugin, with a made-up site log: it helps an engineer turn the site log into quantities with no unit mistakes, with the math in code and sample prices.",
+  "author": {
+    "name": "Camilo Hernández"
+  },
+  "keywords": ["demo", "construction", "site-log"]
+}

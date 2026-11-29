@@ -1,0 +1,16 @@
+{
+  "description": "Después de escribir o editar un borrador, revisa que cite solo piezas del caso y que no cite normas ni plazos legales.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/revisar-citas.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}

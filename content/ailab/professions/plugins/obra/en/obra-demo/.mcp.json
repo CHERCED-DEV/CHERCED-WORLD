@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "obra-demo": {
+      "type": "http",
+      "url": "https://cherced-world.vercel.app/api/mcp/obra"
+    }
+  }
+}

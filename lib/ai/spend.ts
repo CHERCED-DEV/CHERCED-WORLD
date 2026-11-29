@@ -22,6 +22,7 @@ const LINES: Array<{ id: string; usage: string; action: RateLimitAction; label: 
   { id: 'gates', usage: 'gates', action: 'gatesDaily', label: { es: 'Del pedido a la spec, con gates', en: 'From request to spec, with gates' } },
   { id: 'K1', usage: 'kb', action: 'kbDaily', label: { es: 'Base de conocimiento honesta (Rodamundo)', en: 'Honest knowledge base (Rodamundo)' } },
   { id: 'B1', usage: 'pymeTurn', action: 'pymeTurnDaily', label: { es: 'Agente de operaciones pyme (turnos)', en: 'Small-business operations agent (turns)' } },
+  { id: 'O1', usage: 'despacho', action: 'professionsDaily', label: { es: 'Oficios con agente: Despacho y Obra', en: 'Trades with an agent: Despacho and Obra' } },
 ]
 
 export const SPEND_GLOBAL_KEY = 'global'

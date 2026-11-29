@@ -1,0 +1,16 @@
+{
+  "description": "Después de escribir o editar una entrada de la bitácora, revisa que cada medida diga su unidad.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/revisar-unidades.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}
