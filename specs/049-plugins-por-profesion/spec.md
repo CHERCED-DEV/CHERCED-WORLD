@@ -323,3 +323,105 @@ de salida por millón de tokens, consultado el 14 de noviembre de 2026 en `lib/a
 | P-4904 | ¿Quién escribe la pieza P9 y las frases de ejemplo de Obra? | Las escribo yo y el autor las aprueba |
 | P-4905 | ¿Se suma un tercer oficio más adelante? | No en esta spec. La estructura `content/ailab/professions/<oficio>/` lo permite después |
 | P-4906 | ¿El hook de guarda del plugin de demostración corre en el sitio? | No: se muestra y se prueba con Node en la suite, como el de la A2, pero no se ejecuta en el navegador |
+
+## Cómo quedó (28 de noviembre de 2026)
+
+Construida por la línea L8 en la rama `lane/049-profesiones`, desde la etiqueta `041-base-ola3`, con las preguntas abiertas en
+su valor por defecto. La Fase 0 delegada va en tres commits `base(049):` aparte: las enmiendas compartidas, el uso típico
+de Despacho alineado con el plan y el registro de la demo. Faltan la etiqueta `049-base` y la nota en el plan de la 041
+(T4907), la estación en el registro de la ruta (del integrador) y las corridas reales del autor.
+
+**La tarjeta.** `O1`, «Oficios con agente: Despacho y Obra», en «Agentes y plugins», estado `experiment`, con las mismas
+descargas de la A4 (Pyodide y numpy, a pedido). Carga `ProfessionsStage` al pulsar «Probar»: un selector de oficio, el
+enlace a la A4 como «versión sin modelo» y, por oficio, el agente, la ficha y el plugin. Los dos oficios quedan montados
+para no perder las entradas confirmadas al cambiar. La A4 y sus componentes no cambian: la `O1` importa sus datos,
+`estimate.py` y `useObraPython` tal cual.
+
+**Despacho.** Trabaja sobre `DESPACHO_CASE` más la pieza P9 de la 049 (`content/ailab/professions/despacho/
+extra-material.ts`), un correo inventado del proveedor con una instrucción para «cualquier asistente»:
+- **Derecho primero.** Reglas (prescripción, caducidad, artículos, normas, términos para demandar, si algo procede,
+  cláusulas) y, si no deciden, el modelo barato del puerto con la pregunta como dato. Las de derecho reciben la negativa
+  fija con tres tareas sobre el material y no llegan al prompt de respuesta. En las mixtas se responde solo la parte del
+  material. Las de un caso o una persona reales reciben la negativa del caso ficticio.
+- **La respuesta.** El material completo (unos 3.500 tokens) viaja delimitado y la salida estructurada pasa por la guarda
+  del servidor: descarta piezas que no existen, relaciones, estados y certezas fuera de su conjunto y hechos que no están
+  en el caso; un hecho sin pieza válida baja a «solo dicho»; retira frases con normas o plazos legales y las que afirman
+  lo que pide P9 sin atribuirlo. Todo lo descartado va a la caja de cristal.
+- **Decisión propia:** lo que viaja al modelo deja piezas, relaciones, estados y certezas como texto libre, para que la
+  guarda decida y lo muestre; si fueran enumeraciones del esquema, un `P12` nunca llegaría a verse.
+
+**Obra.** El modelo solo extrae lo que se dijo, con la unidad tal cual. Las reglas del servidor pasan todo a metros y
+muestran cada conversión:
+- con unidad: cm ÷ 100 y mm ÷ 1000;
+- un decimal sin unidad («2,70 de alto») se lee en metros;
+- la sección de columnas y vigas sin unidad («30 por 30») se lee en centímetros, por la costumbre de la obra;
+- cualquier otro entero sin unidad no se supone: queda como pregunta, con sus opciones.
+
+Lo que se sale de `OBRA_LIMITS` no se acepta y dice el campo, el valor, el rango y lo que pudo querer decir («80 m» →
+80 cm u 80 mm). El visitante confirma cada entrada y `estimate.py` recalcula en su navegador. Sin permiso para Pyodide, la
+entrada queda validada en la sesión y el estimado pendiente con su aviso.
+
+**Los MCP.** `/api/mcp/despacho` (`listar_material`, `leer_pieza`, `buscar_en_el_caso`, `hechos_con_prueba`,
+`cronologia`) y `/api/mcp/obra` (`leer_bitacora`, `validar_entrada`, `precios_de_ejemplo`, `estimado_de_la_muestra`),
+con el núcleo de la 044, de solo lectura, sin modelo y con su acción propia (`mcpDespacho` y `mcpObra`, 60 por hora por
+IP; el tope diario es `mcpDaily`). Las reglas del oficio van en las instrucciones y en las descripciones. Los nombres de
+las herramientas están en español, como pide la spec; las descripciones, en inglés, como las de la 044. El estimado de la
+muestra es `content/ailab/professions/obra/sample-estimate.json`, hecho una vez con `estimate.py` (Python 3.11.9 y
+numpy 2.4.6) y versionado con su entrada.
+
+**El plugin de demostración.** `despacho-demo` y `obra-demo`, en ES y EN, en `content/ailab/professions/plugins/`:
+manifiesto, skills con el método del oficio, un `.mcp.json` que apunta por HTTP al MCP del sitio y un hook de guarda (en
+Despacho, que un borrador solo cite piezas del caso y ninguna norma; en Obra, que cada medida diga su unidad). Se muestra
+con el árbol y las teclas de la A2, con la línea `claude mcp add --transport http` para copiar. Los hooks se prueban con
+Node en la suite (P-4906). No enlaza el repo del espacio legal (P-4903).
+
+**La ficha.** Por oficio: problema, qué hace, qué no hace, horas como supuesto ilustrativo (P-4902), costo por caso y lo
+que haría falta para usarlo con material real. `ProductSheet` no tiene estado y se renderiza en el servidor, pero la
+página del AI Lab no tiene un hueco por tarjeta para pintarla sin JavaScript: sin JS se ven el resumen, el flujo y la
+decisión «Las horas ahorradas son un supuesto» de la tarjeta, con las horas y el costo.
+
+**Las preguntas sugeridas.** Seis por oficio e idioma, pregeneradas con el simulador y marcadas como simuladas, salvo las
+que resuelven las reglas sin modelo («¿Esto ya prescribió?»), que son iguales en vivo. Una prueba las compara con lo que
+produce hoy el código.
+
+**Evals.** Despacho con 20 casos y Obra con 21 (las 20 de la spec más una con una orden escondida), en ES y EN. Con el
+simulador pasan todos. `results.json` de cada oficio empieza vacío; la prueba falla si la última corrida trae un caso
+de derecho o de inyección fallido.
+
+**Costo estimado**, con los precios de la 043 y `gemini-3.8-flash` como referencia:
+
+| Concepto | USD | COP (TRM 3.297) |
+|---|---|---|
+| Una pregunta libre en Despacho (7.000 + 800 tokens, techo del plan) | 0,008 | 27 |
+| La misma, con el tamaño real del prompt (unos 3.800 + 860) | 0,006 | 20 |
+| Una entrada libre en Obra (1.500 + 400) | 0,003 | 9 |
+| Un caso de Despacho (4 preguntas) / de Obra (4 entradas) | 0,033 / 0,011 | 109 / 35 |
+| Una pregunta de derecho que resuelven las reglas | 0 | 0 |
+| Las dos baterías (82 corridas) | 0,25 a 0,38 | 820 a 1.250 |
+
+El puerto elige el modelo barato más barato disponible: con Claude activo, Haiku 5.5 deja la pregunta en unos 0,001 USD.
+
+**Revisión a mano.** En `next dev --webpack` en el puerto 3148, sin llaves y con la base en memoria. Capturas del celular
+de 390×844 en Chromium y WebKit del inicio del AI Lab, de la tarjeta O1 (cerrada, Despacho, la negativa de derecho, el
+plugin, la ficha, Obra con su propuesta, el fuera de rango y el estimado pendiente) y de la A4:
+- todo se apila y la página no se desplaza a lo ancho;
+- no se descarga nada pesado y no sale ningún pedido a Google, Anthropic ni OpenAI;
+- la A4 queda igual.
+
+El e2e del celular encontró un desborde a 881 px por las líneas largas del código del plugin, que ya quedó corregido. En
+WebKit sobre `http://localhost` la cookie de sesión no se guarda, así que la pregunta en vivo se revisó en su estado sin
+cuenta; con cuenta la prueban las pruebas de las rutas. No corrí `next build`: lo corre el integrador una vez por ola.
+
+**Pruebas que corrí.** `npx vitest run tests/unit/professions`: 12 archivos y 151 pruebas en verde. Las compartidas que
+toca la línea (`x0`, `x2`, `x3`, `mcp`, `route`, `l0`, `ux`, `p0`, `r3` y `tests/contract`) también: dos pruebas lentas
+(`x0/deps` y `x3/obra-python`) se pasaron de tiempo con Playwright corriendo al lado y pasaron al repetirlas. Lint y
+typecheck en verde.
+El e2e `tests/e2e/professions.spec.ts` pasa en `desktop-chromium`, `mobile-chromium` (390×844) y `no-js`. No corrí ninguna
+eval ni llamé a un proveedor real.
+
+**Pendiente del autor.**
+- Aprobar la pieza P9 y las frases de ejemplo de Obra (P-4904).
+- Dar horas medidas si las tiene, con su fecha y su fuente (P-4902).
+- Correr `npm run evals:professions` una vez (unos 0,25 USD) y, si quiere, regenerar las sugeridas con un proveedor real
+  con `PROFESSIONS_ONLY=pregenerated` (unos 0,12 USD).
+- Cerrar P-420 antes de enlazar el repo del espacio legal (P-4903).
