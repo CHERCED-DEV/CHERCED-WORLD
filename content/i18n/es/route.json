@@ -90,5 +90,6 @@
   "route.evidence.cotejo-findings": "Los hallazgos de Cotejo por familia y el tiempo de la capa determinista en tu navegador (047).",
   "route.evidence.cotejo-metrics": "La precisión y el recall de Cotejo contra la verdad de la muestra, y el SARIF descargado (047).",
   "route.evidence.cotejo-repo-run": "El enlace al repo abierto de Cotejo y al último run de su GitHub Action (047).",
-  "route.evidence.kb-respuesta": "La pregunta y la respuesta, las fuentes citadas, la confianza con su causa, las citas descartadas si hubo y el costo (048)."
+  "route.evidence.kb-respuesta": "La pregunta y la respuesta, las fuentes citadas, la confianza con su causa, las citas descartadas si hubo y el costo (048).",
+  "route.evidence.pyme-approval": "La cotización que calculó el servidor, la acción pendiente y su aprobación como dueño, la trampa que el agente negó y el costo de la conversación (050)."
 }
