@@ -62,6 +62,15 @@ catálogo de herramientas y un probador del protocolo están en [/es/mcp](https:
 No usa variables de entorno nuevas: el límite por IP y el tope diario viven en `lib/security/rate-limit.ts` (`mcp`,
 `mcpMatch` y `mcpDaily`).
 
+Hay tres servidores más, con el mismo núcleo y sin modelo, sobre datos ficticios. Cada uno tiene su límite por IP y
+comparte el tope diario `mcpDaily`:
+
+- `/api/mcp/empresa` (048): los documentos de Rodamundo, con su fuente. Límite `mcpEmpresa`.
+- `/api/mcp/despacho` (049): el caso de demostración de Despacho. Límite `mcpDespacho`.
+- `/api/mcp/obra` (049): la bitácora y los precios de ejemplo de Obra. Límite `mcpObra`.
+
+La tarjeta de cada uno en el [AI Lab](https://cherced-world.vercel.app/es/ai-lab) trae el bloque para conectarlo.
+
 ## Despliegue
 
 Hacer merge a `main` publica el sitio en el proyecto de Vercel existente. No hay pasos manuales.

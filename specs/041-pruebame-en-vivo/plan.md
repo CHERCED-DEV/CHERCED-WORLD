@@ -177,6 +177,13 @@ aprobadas.
 
   Al integrar cada una: su archivo de demo en `components/ailab/shell/demos/` y su import en el índice del registro de
   demos, su estación en el registro de la ruta y, la 048, la mención de su MCP en el `README.md`.
+
+  **Aplicadas el 28 de noviembre de 2026.** Como en la ola 2, cada línea hizo su Fase 0 en commits `base(04x):` o
+  `base(050):`, delegada por la sesión principal, que resolvió los choques al integrar. Las tres etiquetas son
+  `048-base`, `049-base` y `050-base`. La sesión principal sumó `kbStation`, `professionsStation` y `pymeStation`
+  al registro de la ruta con sus textos de evidencia, y los tres MCP nuevos al `README.md`: `/api/mcp/empresa`,
+  `/api/mcp/despacho` y `/api/mcp/obra`. Las tres tocaron además `tests/contract/signatures.ts`, por el
+  namespace nuevo, y `lib/i18n/config.ts`.
 - **Fase B de la 051, al cerrar P-4105:** E-5101 a E-5108 de su plan:
   - el namespace `kit` y las acciones `mcpKit` y `mcpKitCheck`;
   - `forja-core` por tarball;

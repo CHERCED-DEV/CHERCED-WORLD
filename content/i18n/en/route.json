@@ -91,5 +91,8 @@
   "route.evidence.cotejo-metrics": "Cotejo’s precision and recall against the sample’s ground truth, and the downloaded SARIF (047).",
   "route.evidence.cotejo-repo-run": "The link to Cotejo’s open repo and to the latest run of its GitHub Action (047).",
   "route.evidence.kb-respuesta": "The question and the answer, the cited sources, the confidence with its cause, the dropped quotes if any and the cost (048).",
-  "route.evidence.pyme-approval": "The quote the server calculated, the pending action and your approval as the owner, the trap the agent refused and the cost of the conversation (050)."
+  "route.evidence.pyme-approval": "The quote the server calculated, the pending action and your approval as the owner, the trap the agent refused and the cost of the conversation (050).",
+  "route.evidence.oficio-respuesta": "The Despacho question and answer with its cited pieces, or the extracted Obra entry with its validation (049).",
+  "route.evidence.oficio-costo": "The cost per case from the product sheet, with the hours marked as an assumption (049).",
+  "route.evidence.oficio-mcp": "The claude mcp add line to add the trade’s MCP server to your Claude Code (049)."
 }

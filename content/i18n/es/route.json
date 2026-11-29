@@ -91,5 +91,8 @@
   "route.evidence.cotejo-metrics": "La precisión y el recall de Cotejo contra la verdad de la muestra, y el SARIF descargado (047).",
   "route.evidence.cotejo-repo-run": "El enlace al repo abierto de Cotejo y al último run de su GitHub Action (047).",
   "route.evidence.kb-respuesta": "La pregunta y la respuesta, las fuentes citadas, la confianza con su causa, las citas descartadas si hubo y el costo (048).",
-  "route.evidence.pyme-approval": "La cotización que calculó el servidor, la acción pendiente y su aprobación como dueño, la trampa que el agente negó y el costo de la conversación (050)."
+  "route.evidence.pyme-approval": "La cotización que calculó el servidor, la acción pendiente y su aprobación como dueño, la trampa que el agente negó y el costo de la conversación (050).",
+  "route.evidence.oficio-respuesta": "La pregunta y la respuesta de Despacho con sus piezas citadas, o la entrada de Obra extraída con su validación (049).",
+  "route.evidence.oficio-costo": "El costo del caso de la ficha de producto, con las horas marcadas como supuesto (049).",
+  "route.evidence.oficio-mcp": "La línea claude mcp add para sumar el MCP del oficio a tu Claude Code (049)."
 }
