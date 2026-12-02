@@ -1510,7 +1510,19 @@ const A14: LabExperiment = {
       },
     },
   ],
-  code: null,
+  code: {
+    snippet: `if (ifMatch === undefined && ifNoneMatch === undefined) return { store, response: failure('precondition_required') }
+if (ifNoneMatch !== undefined && (ifMatch !== undefined || ifNoneMatch.trim() !== '*')) return { store, response: failure('invalid_precondition') }
+if (ifNoneMatch !== undefined && entry) return { store, response: failure('precondition_failed', cardBody(entry, mode)) }
+if (ifMatch !== undefined) {
+  const condition = parsePrecondition(ifMatch)
+  if (!condition) return { store, response: failure('invalid_precondition') }
+  if (!entry) return { store, response: failure('precondition_failed') }
+  if (!strongMatch(condition, formatEtag(entry.version))) return { store, response: failure('version_conflict', cardBody(entry, mode)) }
+}`,
+    lang: 'ts',
+    repoPath: 'lib/ailab/pizarra/api.ts',
+  },
 }
 
 export const labCatalog: readonly LabExperiment[] = [V5, V6, A6, A9, A7, A8, P1, V1, V2, V3, V4, A2, A3, A5, R1, A4, A10, J1, J2, A11, A12, K1, B1, O1, A14]
