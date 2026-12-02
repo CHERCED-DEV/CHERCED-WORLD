@@ -3,6 +3,7 @@
   "engineering.meta.description": "Números reales de cómo construyo este sitio: las pruebas de cada build, las specs con sus commits, los despliegues, las evals y el gasto de IA.",
   "engineering.lead": "Todo sale del repo y del build: nada está escrito a mano. Cuando falta un dato, lo digo y no pongo un número.",
   "engineering.timezone": "Fechas y horas de Colombia (America/Bogota).",
+  "engineering.howBuilt": "Así se construye: el método detrás de estos números",
   "engineering.sections": "Secciones del tablero",
   "engineering.source": "Fuente",
   "engineering.noData": "sin dato",

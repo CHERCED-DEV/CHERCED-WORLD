@@ -23,6 +23,7 @@ const loaders: Record<Locale, Record<Namespace, Loader>> = {
     kb: () => import('@/content/i18n/es/kb.json'),
     pyme: () => import('@/content/i18n/es/pyme.json'),
     professions: () => import('@/content/i18n/es/professions.json'),
+    fabrica: () => import('@/content/i18n/es/fabrica.json'),
   },
   en: {
     common: () => import('@/content/i18n/en/common.json'),
@@ -42,6 +43,7 @@ const loaders: Record<Locale, Record<Namespace, Loader>> = {
     kb: () => import('@/content/i18n/en/kb.json'),
     pyme: () => import('@/content/i18n/en/pyme.json'),
     professions: () => import('@/content/i18n/en/professions.json'),
+    fabrica: () => import('@/content/i18n/en/fabrica.json'),
   },
 }
 

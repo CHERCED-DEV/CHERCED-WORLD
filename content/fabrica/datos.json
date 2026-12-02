@@ -1,0 +1,2089 @@
+{
+  "version": 1,
+  "takenAt": "2026-12-02T14:28:32.485Z",
+  "head": "6ed4c82",
+  "cotejo": {
+    "version": "0.3.0"
+  },
+  "constitution": {
+    "version": "3.0.0",
+    "principles": [
+      {
+        "number": "I",
+        "title": "Evolución, no reemplazo",
+        "blocking": true
+      },
+      {
+        "number": "II",
+        "title": "Glass sobre movimiento",
+        "blocking": false
+      },
+      {
+        "number": "III",
+        "title": "Seguridad real, cero cartón",
+        "blocking": true
+      },
+      {
+        "number": "IV",
+        "title": "Contenido como datos, renderizado en servidor",
+        "blocking": false
+      },
+      {
+        "number": "V",
+        "title": "Rendimiento y accesibilidad medibles",
+        "blocking": false
+      },
+      {
+        "number": "VI",
+        "title": "Calidad verificable",
+        "blocking": false
+      },
+      {
+        "number": "VII",
+        "title": "Líneas de trabajo con propiedad exclusiva",
+        "blocking": true
+      },
+      {
+        "number": "VIII",
+        "title": "Simplicidad operativa",
+        "blocking": true
+      }
+    ]
+  },
+  "tests": {
+    "unit": 329,
+    "contract": 1,
+    "e2e": 109,
+    "tiers": [
+      "fast",
+      "full",
+      "exhaustive"
+    ],
+    "verify": "npm run lint && npm run typecheck && npm test && next build && npm audit --audit-level=high",
+    "prebuild": "npm run lint && npm run typecheck && vitest run --reporter=default --reporter=json --outputFile.json=.engineering/vitest.json"
+  },
+  "specs": [
+    {
+      "number": "001",
+      "slug": "evolutivo-cherced-world",
+      "main": "specs/001-evolutivo-cherced-world/spec.md",
+      "heading": "Feature Specification: Evolutivo CHERCED-WORLD 2026",
+      "statusText": "Draft",
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "speckit",
+        "units": 253,
+        "counts": {
+          "error": 0,
+          "warning": 7,
+          "note": 7
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 4,
+            "note": 0
+          },
+          "language": {
+            "error": 0,
+            "warning": 3,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 0,
+            "note": 7
+          }
+        },
+        "hash": "1e930cb0341c4a4ee7d070faa64b4c46af15dcc4abf7638d35680167f6212080"
+      }
+    },
+    {
+      "number": "002",
+      "slug": "refinamiento-impoluto",
+      "main": "specs/002-refinamiento-impoluto/spec.md",
+      "heading": "Feature Specification: Refinamiento impoluto de CHERCED-WORLD 2026",
+      "statusText": "Draft",
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "speckit",
+        "units": 131,
+        "counts": {
+          "error": 1,
+          "warning": 16,
+          "note": 2
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 16,
+            "note": 0
+          },
+          "ids": {
+            "error": 1,
+            "warning": 0,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 0,
+            "note": 2
+          }
+        },
+        "hash": "1ab9f646541dce8e1652d085e323899a2db6bd586686a92cb9aa933aa998207e"
+      }
+    },
+    {
+      "number": "003",
+      "slug": "laboratorio-ia",
+      "main": "specs/003-laboratorio-ia/spec.md",
+      "heading": "Feature Specification: Laboratorio de IA (AI Lab)",
+      "statusText": "Draft",
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "speckit",
+        "units": 213,
+        "counts": {
+          "error": 0,
+          "warning": 12,
+          "note": 2
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 12,
+            "note": 0
+          },
+          "language": {
+            "error": 0,
+            "warning": 0,
+            "note": 2
+          }
+        },
+        "hash": "d19a0b1358ae9256c824e5376c1cec81ba16059ad2b80871423a205679ba78b6"
+      }
+    },
+    {
+      "number": "004",
+      "slug": "contenido-presente",
+      "main": "specs/004-contenido-presente/spec.md",
+      "heading": "Feature Specification: Contenido presente de CHERCED-WORLD",
+      "statusText": "Draft",
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "speckit",
+        "units": 390,
+        "counts": {
+          "error": 1,
+          "warning": 38,
+          "note": 138
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 33,
+            "note": 0
+          },
+          "ids": {
+            "error": 0,
+            "warning": 0,
+            "note": 128
+          },
+          "language": {
+            "error": 0,
+            "warning": 1,
+            "note": 3
+          },
+          "numbers": {
+            "error": 0,
+            "warning": 1,
+            "note": 0
+          },
+          "references": {
+            "error": 1,
+            "warning": 0,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 3,
+            "note": 7
+          }
+        },
+        "hash": "0af9d2d80ec581d9dab94b48d33edbc5d3ca5d5567d291a2cd404b93a008d1b4"
+      }
+    },
+    {
+      "number": "005",
+      "slug": "blog",
+      "main": "specs/005-blog/spec.md",
+      "heading": "Feature Specification: El blog de un arquitecto que trabaja con agentes",
+      "statusText": "Draft",
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "speckit",
+        "units": 151,
+        "counts": {
+          "error": 0,
+          "warning": 6,
+          "note": 2
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 6,
+            "note": 0
+          },
+          "language": {
+            "error": 0,
+            "warning": 0,
+            "note": 1
+          },
+          "structure": {
+            "error": 0,
+            "warning": 0,
+            "note": 1
+          }
+        },
+        "hash": "4aed6cc995340cbaa3beed26ebc5f0db901f62d2898011f04430ef05d188ccbf"
+      }
+    },
+    {
+      "number": "006",
+      "slug": "movil-vivo",
+      "main": "specs/006-movil-vivo/spec.md",
+      "heading": "Feature Specification: Móvil vivo",
+      "statusText": "Draft",
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "speckit",
+        "units": 203,
+        "counts": {
+          "error": 0,
+          "warning": 8,
+          "note": 3
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 6,
+            "note": 0
+          },
+          "language": {
+            "error": 0,
+            "warning": 2,
+            "note": 1
+          },
+          "structure": {
+            "error": 0,
+            "warning": 0,
+            "note": 2
+          }
+        },
+        "hash": "9a28058ff2a290a1154aeaf3f2e58f5b6054eb9c2d2673bf1da68b0e0e18ad0c"
+      }
+    },
+    {
+      "number": "007",
+      "slug": "pulido-y-conversion",
+      "main": "specs/007-pulido-y-conversion/spec.md",
+      "heading": "Feature Specification: Pulido y conversión",
+      "statusText": "Draft",
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": null,
+        "units": 46,
+        "counts": {
+          "error": 0,
+          "warning": 6,
+          "note": 23
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 6,
+            "note": 0
+          },
+          "ids": {
+            "error": 0,
+            "warning": 0,
+            "note": 22
+          },
+          "structure": {
+            "error": 0,
+            "warning": 0,
+            "note": 1
+          }
+        },
+        "hash": "e7889880ea06918164998fd384d403874d5f11ed2529e5c8d72acfb61d5533b7"
+      }
+    },
+    {
+      "number": "008",
+      "slug": "seo",
+      "main": "specs/008-seo/spec.md",
+      "heading": "Feature Specification: SEO y dominio propio",
+      "statusText": "Implementado en la lane; pendiente de las respuestas del autor (P-801 a P-807) y de sus pasos fuera del repo",
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": null,
+        "units": 105,
+        "counts": {
+          "error": 3,
+          "warning": 8,
+          "note": 21
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 8,
+            "note": 0
+          },
+          "ids": {
+            "error": 0,
+            "warning": 0,
+            "note": 19
+          },
+          "references": {
+            "error": 3,
+            "warning": 0,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 0,
+            "note": 2
+          }
+        },
+        "hash": "c40626f2a2f375178c860dc9454687c52338ecacec266358c93e810b38d41d62"
+      }
+    },
+    {
+      "number": "009",
+      "slug": "synergos-showcase",
+      "main": "specs/009-synergos-showcase/spec.md",
+      "heading": "Feature Specification: Synergos, el showcase",
+      "statusText": "Draft, aprobado en boceto por el autor",
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": null,
+        "units": 112,
+        "counts": {
+          "error": 0,
+          "warning": 11,
+          "note": 44
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 11,
+            "note": 0
+          },
+          "ids": {
+            "error": 0,
+            "warning": 0,
+            "note": 41
+          },
+          "language": {
+            "error": 0,
+            "warning": 0,
+            "note": 1
+          },
+          "structure": {
+            "error": 0,
+            "warning": 0,
+            "note": 2
+          }
+        },
+        "hash": "fb3728489aaa1bd97137160d85def03e37e91475084c25f03b028bd8491bab15"
+      }
+    },
+    {
+      "number": "010",
+      "slug": "barrido-ux",
+      "main": "specs/010-barrido-ux/spec.md",
+      "heading": "Feature Specification: Barrido de coherencia y UX",
+      "statusText": "Draft",
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": null,
+        "units": 71,
+        "counts": {
+          "error": 0,
+          "warning": 10,
+          "note": 0
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 10,
+            "note": 0
+          }
+        },
+        "hash": "52f18a87b5f8f59a62685a9449007c417e65d43721785692f6b23a326a22ad2e"
+      }
+    },
+    {
+      "number": "011",
+      "slug": "continuidad-editorial",
+      "main": "specs/011-continuidad-editorial/spec.md",
+      "heading": "011 — Continuidad, edición privada y scroll progresivo",
+      "statusText": null,
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 18,
+        "counts": {
+          "error": 0,
+          "warning": 6,
+          "note": 2
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 4,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 2,
+            "note": 2
+          }
+        },
+        "hash": "e3b30dad759215474f163e19ed352b1d2d5c82d39e91bf3361890af8912b2ee0"
+      }
+    },
+    {
+      "number": "012",
+      "slug": "release-1",
+      "main": "specs/012-release-1/notas-del-release.md",
+      "heading": "Release 1: notas (R4.4)",
+      "statusText": null,
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": null
+    },
+    {
+      "number": "013",
+      "slug": "scroll-driven",
+      "main": "specs/013-scroll-driven/spec.md",
+      "heading": "013 — Animaciones guiadas por scroll donde aportan",
+      "statusText": "en curso, 2026-11-11. Entra antes del Release 1 (R3.5 del plan 012).",
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 19,
+        "counts": {
+          "error": 0,
+          "warning": 1,
+          "note": 2
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 1,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 0,
+            "note": 2
+          }
+        },
+        "hash": "0b75b9af92123a966e4c1c5d51ff4fa36de5e66650fc7f732a9e5cc80e3768f3"
+      }
+    },
+    {
+      "number": "014",
+      "slug": "gestor-de-specs",
+      "main": "specs/014-gestor-de-specs/propuesta.md",
+      "heading": "Propuesta 014: Cotejo, un gestor de specs que corre en local",
+      "statusText": null,
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": null
+    },
+    {
+      "number": "015",
+      "slug": "no-tocar",
+      "main": "specs/015-no-tocar/notas.md",
+      "heading": "015 · \"Cuidado, no tocar\" (nota de la sesión)",
+      "statusText": null,
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": null
+    },
+    {
+      "number": "016",
+      "slug": "publicar-desde-el-panel",
+      "main": "specs/016-publicar-desde-el-panel/spec.md",
+      "heading": "016 — Publicar posts desde el panel",
+      "statusText": null,
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 16,
+        "counts": {
+          "error": 0,
+          "warning": 2,
+          "note": 2
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 2,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 0,
+            "note": 2
+          }
+        },
+        "hash": "fd361d660f2deed8b52e5e2ffb4cf1d0e44fa2f8b916a8bc1718d1344932e655"
+      }
+    },
+    {
+      "number": "017",
+      "slug": "cuentas-e-ingreso",
+      "main": "specs/017-cuentas-e-ingreso/spec.md",
+      "heading": "Spec 017 · Cuentas e ingreso con Google",
+      "statusText": "en construcción, pendiente de revisión del autor antes de subir a dev.",
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": null,
+        "units": 30,
+        "counts": {
+          "error": 0,
+          "warning": 2,
+          "note": 0
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 2,
+            "note": 0
+          }
+        },
+        "hash": "02b6de42ba90a6b656164648eded4198d19d3919ddf972cfa79da6e27caa3e5a"
+      }
+    },
+    {
+      "number": "018",
+      "slug": "ia-de-google",
+      "main": "specs/018-ia-de-google/spec.md",
+      "heading": "018 — IA de Google: el agente de voz y el AI Lab con Gemini",
+      "statusText": null,
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 49,
+        "counts": {
+          "error": 0,
+          "warning": 5,
+          "note": 2
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 4,
+            "note": 0
+          },
+          "language": {
+            "error": 0,
+            "warning": 0,
+            "note": 1
+          },
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 1
+          }
+        },
+        "hash": "69e44a83bc50b9d20fbc8943c3c180c2b0641721a5606af81857691b65c5229f"
+      }
+    },
+    {
+      "number": "019",
+      "slug": "chibi-guia-al-ai-lab",
+      "main": "specs/019-chibi-guia-al-ai-lab/spec.md",
+      "heading": "019 — El chibi lleva al AI Lab, y \"AI Lab\" brilla",
+      "statusText": "construida el 2026-11-14 con los valores por defecto de las preguntas abiertas.",
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 93,
+        "counts": {
+          "error": 0,
+          "warning": 5,
+          "note": 1
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 3,
+            "note": 0
+          },
+          "language": {
+            "error": 0,
+            "warning": 1,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 1
+          }
+        },
+        "hash": "695c8005523b5ddd06325681ccbcf93dcd0803177d72a014b427e57c19136f7c"
+      }
+    },
+    {
+      "number": "020",
+      "slug": "ai-lab-con-gemini",
+      "main": "specs/020-ai-lab-con-gemini/spec.md",
+      "heading": "020 — AI Lab con Gemini: base común y refinamiento del laboratorio",
+      "statusText": "construida el 2026-11-15. El consentimiento común para \"corre en Google\" (FR-2003) se usa en cada experimento nuevo a medida que se construye.",
+      "outcome": true,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 38,
+        "counts": {
+          "error": 5,
+          "warning": 3,
+          "note": 1
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 2,
+            "note": 0
+          },
+          "ids": {
+            "error": 5,
+            "warning": 0,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 1
+          }
+        },
+        "hash": "20ce0367cfd76bbeb7c4d241346cf92096397a126863814ab197b416d281778f"
+      }
+    },
+    {
+      "number": "021",
+      "slug": "escuchar-con-gemini",
+      "main": "specs/021-escuchar-con-gemini/spec.md",
+      "heading": "021 — \"Escuchar este post\" con voz de Gemini",
+      "statusText": "construida el 2026-11-15 (ver «Cómo quedó»). Pendientes del autor: elegir las voces (P-2101) y decidir la pregeneración (P-2102).",
+      "outcome": true,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 26,
+        "counts": {
+          "error": 5,
+          "warning": 2,
+          "note": 1
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 1,
+            "note": 0
+          },
+          "ids": {
+            "error": 5,
+            "warning": 0,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 1
+          }
+        },
+        "hash": "11eeb10c60fe70b0e6927d456dc54c6b5cac44c6f83ca40fa3e6eeebe7625ae9"
+      }
+    },
+    {
+      "number": "022",
+      "slug": "pixelate",
+      "main": "specs/022-pixelate/spec.md",
+      "heading": "022 — Pixélate: tu foto como chibi pixel art",
+      "statusText": "construida el 2026-11-15 como tarjeta P1 (ver «Cómo quedó»).",
+      "outcome": true,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 27,
+        "counts": {
+          "error": 6,
+          "warning": 3,
+          "note": 1
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 2,
+            "note": 0
+          },
+          "ids": {
+            "error": 6,
+            "warning": 0,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 1
+          }
+        },
+        "hash": "775686c705a3f15fe93c1f4624c00dfee71a27d7be666f08b8aa51da4a373085"
+      }
+    },
+    {
+      "number": "023",
+      "slug": "subtitulos-en-vivo",
+      "main": "specs/023-subtitulos-en-vivo/spec.md",
+      "heading": "023 — Subtítulos en vivo español ↔ inglés (V6)",
+      "statusText": "construida el 2026-11-15 como tarjeta V6 (ver «Cómo quedó»).",
+      "outcome": true,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 24,
+        "counts": {
+          "error": 4,
+          "warning": 1,
+          "note": 1
+        },
+        "families": {
+          "ids": {
+            "error": 4,
+            "warning": 0,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 1
+          }
+        },
+        "hash": "d6ad0bd874ac32c345c2bafd62ed60666e059e9289023aecfd5a97a2d9ec2e90"
+      }
+    },
+    {
+      "number": "024",
+      "slug": "captura-a-componentes",
+      "main": "specs/024-captura-a-componentes/spec.md",
+      "heading": "024 — De captura a componentes (A6)",
+      "statusText": "construida el 2026-11-15 como tarjeta A8 (la A6 ya era «¿Encajo en tu vacante?»). Ver «Cómo quedó».",
+      "outcome": true,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 22,
+        "counts": {
+          "error": 3,
+          "warning": 1,
+          "note": 1
+        },
+        "families": {
+          "ids": {
+            "error": 3,
+            "warning": 0,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 1
+          }
+        },
+        "hash": "6b194ed9d1b61641c4114a6c750284bf626750822541bf06948948cf47e8c74b"
+      }
+    },
+    {
+      "number": "025",
+      "slug": "idea-a-spec",
+      "main": "specs/025-idea-a-spec/spec.md",
+      "heading": "025 — De idea a spec, ADR y haiku del commit (A7, A8 y C3)",
+      "statusText": "construida el 2026-11-15 como la tarjeta A7 del tema «Con Gemini».",
+      "outcome": true,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 22,
+        "counts": {
+          "error": 0,
+          "warning": 1,
+          "note": 1
+        },
+        "families": {
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 1
+          }
+        },
+        "hash": "a4047358418c0fbae1c30196bb2612acd5161639e6eeff656199af97d41e6919"
+      }
+    },
+    {
+      "number": "026",
+      "slug": "texto-a-diagrama",
+      "main": "specs/026-texto-a-diagrama/spec.md",
+      "heading": "026 — Texto → diagrama (A9)",
+      "statusText": "construida el 2026-11-15 como la tarjeta A9 del tema «Con Gemini».",
+      "outcome": true,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 19,
+        "counts": {
+          "error": 0,
+          "warning": 2,
+          "note": 1
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 1,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 1
+          }
+        },
+        "hash": "6f48de994eac81ef87dc7311f59877a6cc23f968dfc7211f10ea28c8cec64485"
+      }
+    },
+    {
+      "number": "027",
+      "slug": "panel-con-gemini",
+      "main": "specs/027-panel-con-gemini/spec.md",
+      "heading": "027 — El panel con Gemini",
+      "statusText": "construida el 2026-11-15 (ver «Cómo quedó»). La portada generada se descarga; guardarla en el sitio queda pendiente porque pide almacenamiento de imágenes.",
+      "outcome": true,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 26,
+        "counts": {
+          "error": 1,
+          "warning": 2,
+          "note": 1
+        },
+        "families": {
+          "ids": {
+            "error": 1,
+            "warning": 0,
+            "note": 0
+          },
+          "language": {
+            "error": 0,
+            "warning": 1,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 1
+          }
+        },
+        "hash": "59721a616690efb3ca91cf9fb0c7df451decc4f89d095403edfa7991e69d40ba"
+      }
+    },
+    {
+      "number": "028",
+      "slug": "mini-cherced-en-todo-el-sitio",
+      "main": "specs/028-mini-cherced-en-todo-el-sitio/spec.md",
+      "heading": "028 — Mini Cherced en todo el sitio",
+      "statusText": "construida el 2026-11-15 (ver «Cómo quedó»). Quedan para el autor la voz (P-1802) y los gestos nuevos.",
+      "outcome": true,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 26,
+        "counts": {
+          "error": 4,
+          "warning": 1,
+          "note": 1
+        },
+        "families": {
+          "ids": {
+            "error": 4,
+            "warning": 0,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 1
+          }
+        },
+        "hash": "0a5a969c6bba2561c6d6886aee1dc3138b0065926b950df16a40dababd997a34"
+      }
+    },
+    {
+      "number": "029",
+      "slug": "match-con-tu-vacante",
+      "main": "specs/029-match-con-tu-vacante/spec.md",
+      "heading": "029 — ¿Encajo en tu vacante?",
+      "statusText": "construida el 2026-11-14 como el experimento A6 del AI Lab, en el tema \"Agentes y plugins\". Probada con",
+      "outcome": true,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 33,
+        "counts": {
+          "error": 2,
+          "warning": 1,
+          "note": 1
+        },
+        "families": {
+          "ids": {
+            "error": 2,
+            "warning": 0,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 1
+          }
+        },
+        "hash": "37ae37b1f91ce86e0b606f3775502d4d2e24bb63108d093cd96f1f3ec22b934b"
+      }
+    },
+    {
+      "number": "030",
+      "slug": "modo-entrevista",
+      "main": "specs/030-modo-entrevista/spec.md",
+      "heading": "030 — Modo entrevista con Mini Cherced",
+      "statusText": "construida el 2026-11-15; la reanudación de sesión (FR-3004) el 2026-11-26. Falta FR-3005 (evals propias de cada pista).",
+      "outcome": true,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 33,
+        "counts": {
+          "error": 0,
+          "warning": 3,
+          "note": 1
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 1,
+            "note": 0
+          },
+          "language": {
+            "error": 0,
+            "warning": 1,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 1
+          }
+        },
+        "hash": "49912d543b82a5dbccea235fc56b9425454d4934a729163a0b9b31c42dc6f1f3"
+      }
+    },
+    {
+      "number": "031",
+      "slug": "caja-de-cristal-del-agente",
+      "main": "specs/031-caja-de-cristal-del-agente/spec.md",
+      "heading": "031 — Caja de cristal del agente",
+      "statusText": "construida el 2026-11-14. Probada en el simulador local (escritorio y celular) y con pruebas unitarias del",
+      "outcome": true,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 21,
+        "counts": {
+          "error": 0,
+          "warning": 2,
+          "note": 2
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 1,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 2
+          }
+        },
+        "hash": "9e03aa43c19e639f6699d2b886527273c43675241ea26872f400ef6b44121e87"
+      }
+    },
+    {
+      "number": "032",
+      "slug": "evals-y-red-team",
+      "main": "specs/032-evals-y-red-team/spec.md",
+      "heading": "032 — Evals públicas y red team de Mini Cherced",
+      "statusText": "construida el 2026-11-15. Falta la primera corrida contra Gemini, que la hace el autor con",
+      "outcome": true,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 24,
+        "counts": {
+          "error": 1,
+          "warning": 1,
+          "note": 3
+        },
+        "families": {
+          "ids": {
+            "error": 1,
+            "warning": 0,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 3
+          }
+        },
+        "hash": "f9eba22e6c8a7168421ef72e12f6173a34e55cc9ef06ecd5b7ba65c1b9ae68e4"
+      }
+    },
+    {
+      "number": "033",
+      "slug": "pitch-de-60-segundos",
+      "main": "specs/033-pitch-de-60-segundos/spec.md",
+      "heading": "033 — Pitch de 60 segundos por caso",
+      "statusText": "construida y publicada en dev el 2026-11-15, con la voz del navegador. El autor aprobó los cinco guiones (\"Sí, apruébalos\"). La voz de Gemini espera la 021.",
+      "outcome": true,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 18,
+        "counts": {
+          "error": 0,
+          "warning": 3,
+          "note": 1
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 2,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 1
+          }
+        },
+        "hash": "890b7d882d971d87ccb37001027ba878984f6fcb4d98d0b1313b5b566cd12824"
+      }
+    },
+    {
+      "number": "034",
+      "slug": "diseno-de-sistemas-en-vivo",
+      "main": "specs/034-diseno-de-sistemas-en-vivo/spec.md",
+      "heading": "034 — Diseño de sistemas en vivo con Mini Cherced",
+      "statusText": "construida el 2026-11-15 como la pista \"Diseño de sistemas\" del modo entrevista (030), con su propio dibujante de diagramas (la 026 sigue pendiente).",
+      "outcome": true,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 22,
+        "counts": {
+          "error": 0,
+          "warning": 1,
+          "note": 1
+        },
+        "families": {
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 1
+          }
+        },
+        "hash": "4901f2002afd0953c947bd35b5da2cab1f01cc61974ae9ea15239f835ea8101d"
+      }
+    },
+    {
+      "number": "035",
+      "slug": "recorrido-por-el-codigo",
+      "main": "specs/035-recorrido-por-el-codigo/spec.md",
+      "heading": "035 — Recorrido por el código",
+      "statusText": "construida el 2026-11-15 en /{lang}/ai-lab/codigo, con las piezas de este sitio. Los repos de Synergos quedan para cuando sean públicos.",
+      "outcome": true,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 23,
+        "counts": {
+          "error": 0,
+          "warning": 3,
+          "note": 1
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 2,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 1
+          }
+        },
+        "hash": "70b030c962b41346c08916ad16c601318dc4ac2f25b1a8dbec4a425cfaf01553"
+      }
+    },
+    {
+      "number": "036",
+      "slug": "identidad-de-mini-cherced",
+      "main": "specs/036-identidad-de-mini-cherced/spec.md",
+      "heading": "036 — Identidad de Mini Cherced",
+      "statusText": "construida el 2026-11-14 (pasos 1 a 4). Mini Cherced ya habla con la personalidad y el background aprobados,",
+      "outcome": true,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 24,
+        "counts": {
+          "error": 0,
+          "warning": 2,
+          "note": 2
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 1,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 2
+          }
+        },
+        "hash": "f9323c79350476321c48668f06b323cb30b3f56ea7840db0849cd43e0293218c"
+      }
+    },
+    {
+      "number": "037",
+      "slug": "escenario-3d-de-mini-cherced",
+      "main": "specs/037-escenario-3d-de-mini-cherced/spec.md",
+      "heading": "037 — Escenario 3D de Mini Cherced: vóxeles con Three.js",
+      "statusText": "fases 1 y 2 construidas detrás de ?escenario=3d en la URL del AI Lab, esperando la revisión del autor",
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 47,
+        "counts": {
+          "error": 0,
+          "warning": 2,
+          "note": 1
+        },
+        "families": {
+          "numbers": {
+            "error": 0,
+            "warning": 1,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 1
+          }
+        },
+        "hash": "3ca1d1992a919ed58d00c9bba407d92c42e492cf3a408f131de08fef4d9dc0ad"
+      }
+    },
+    {
+      "number": "038",
+      "slug": "trazas-y-acceso-con-cuenta",
+      "main": "specs/038-trazas-y-acceso-con-cuenta/spec.md",
+      "heading": "038 — Trazas del AI Lab y acceso con cuenta (freemium)",
+      "statusText": "construida el 2026-11-15 para Mini Cherced (V5); los eventos del AI Lab (lab_events) el 2026-11-26. Queda pendiente el análisis de la vacante (A6) con cuenta.",
+      "outcome": true,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 112,
+        "counts": {
+          "error": 3,
+          "warning": 4,
+          "note": 2
+        },
+        "families": {
+          "duplicates": {
+            "error": 0,
+            "warning": 0,
+            "note": 1
+          },
+          "glossary": {
+            "error": 0,
+            "warning": 3,
+            "note": 0
+          },
+          "ids": {
+            "error": 1,
+            "warning": 0,
+            "note": 0
+          },
+          "references": {
+            "error": 2,
+            "warning": 0,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 1
+          }
+        },
+        "hash": "b91359efb119a21a94cce7c3dede28424ca90559a3b6c4016a44edd25742336c"
+      }
+    },
+    {
+      "number": "039",
+      "slug": "modo-privado-de-mini-cherced",
+      "main": "specs/039-modo-privado-de-mini-cherced/spec.md",
+      "heading": "039 — Modo privado de Mini Cherced",
+      "statusText": "fase 1 construida el 2026-11-14 (hablar con ella, con reglas de cuidado); fases 2 y 3 construidas el",
+      "outcome": true,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 62,
+        "counts": {
+          "error": 0,
+          "warning": 1,
+          "note": 2
+        },
+        "families": {
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 2
+          }
+        },
+        "hash": "4374c8586f30c014579f3df90f240a51aabd2712b8a166ec3f72a76078aba6ae"
+      }
+    },
+    {
+      "number": "040",
+      "slug": "mi-cuenta-como-panel",
+      "main": "specs/040-mi-cuenta-como-panel/spec.md",
+      "heading": "040 — Mi cuenta como panel",
+      "statusText": "aprobada por el autor el 2026-11-14 con los valores por defecto (\"Sí, construye\"). Construida.",
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 165,
+        "counts": {
+          "error": 0,
+          "warning": 3,
+          "note": 1
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 3,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 0,
+            "note": 1
+          }
+        },
+        "hash": "b67fdf3ade02d6a051d00213b6b6539851a8b15dd18d346a207777e4789ff88c"
+      }
+    },
+    {
+      "number": "041",
+      "slug": "pruebame-en-vivo",
+      "main": "specs/041-pruebame-en-vivo/spec.md",
+      "heading": "041 — Pruébame en vivo: capacidades para entrevistas y proyectos de IA (paraguas)",
+      "statusText": "en curso. Upstream del 26 de noviembre de 2026, con la entrevista hecha (entrevista.md). La ola 1 (042, 044 y 045) está aprobada e integrada en dev; 043 y 046 a 050 esperan la decisión del autor. La 051, sumada el mismo…",
+      "outcome": false,
+      "wave": null,
+      "lane": null,
+      "cotejo": {
+        "profile": "cherced",
+        "units": 129,
+        "counts": {
+          "error": 0,
+          "warning": 8,
+          "note": 2
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 5,
+            "note": 0
+          },
+          "language": {
+            "error": 0,
+            "warning": 1,
+            "note": 0
+          },
+          "structure": {
+            "error": 0,
+            "warning": 2,
+            "note": 2
+          }
+        },
+        "hash": "38a253cf2d30d3876c6af1ac50614f3e1da8090fd21e3dca5d69de10457424eb"
+      }
+    },
+    {
+      "number": "042",
+      "slug": "ruta-de-10-minutos",
+      "main": "specs/042-ruta-de-10-minutos/spec.md",
+      "heading": "042 — Ruta de 10 minutos: el modo entrevistador",
+      "statusText": "aprobada por el autor el 26 de noviembre de 2026, con las preguntas abiertas en su valor por defecto; construida en la línea L1 e integrada en dev ese mismo día (ver «Cómo quedó»)",
+      "outcome": true,
+      "wave": 1,
+      "lane": "L1",
+      "cotejo": {
+        "profile": "cherced",
+        "units": 134,
+        "counts": {
+          "error": 0,
+          "warning": 5,
+          "note": 0
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 3,
+            "note": 0
+          },
+          "language": {
+            "error": 0,
+            "warning": 2,
+            "note": 0
+          }
+        },
+        "hash": "414cdd7a91b608536704106e691d3af374b67f54cd0d47c9c43a2ad7af808e75"
+      }
+    },
+    {
+      "number": "043",
+      "slug": "tres-proveedores-y-arena",
+      "main": "specs/043-tres-proveedores-y-arena/spec.md",
+      "heading": "043 — Tres proveedores y arena de modelos",
+      "statusText": "borrador para aprobación del autor. Nada se implementa sin su visto bueno",
+      "outcome": true,
+      "wave": 2,
+      "lane": "L4",
+      "cotejo": {
+        "profile": "cherced",
+        "units": 244,
+        "counts": {
+          "error": 0,
+          "warning": 4,
+          "note": 7
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 3,
+            "note": 0
+          },
+          "language": {
+            "error": 0,
+            "warning": 1,
+            "note": 3
+          },
+          "structure": {
+            "error": 0,
+            "warning": 0,
+            "note": 4
+          }
+        },
+        "hash": "bfb21ea11f6e68acc2e0e7eeacd1604f489181fa398b305b0bc52952d8f410ac"
+      }
+    },
+    {
+      "number": "044",
+      "slug": "mcp-publico-del-portafolio",
+      "main": "specs/044-mcp-publico-del-portafolio/spec.md",
+      "heading": "044 — MCP público del portafolio",
+      "statusText": "aprobada por el autor el 26 de noviembre de 2026, con las preguntas abiertas en su valor por defecto; construida en la línea L2 e integrada en dev ese mismo día; falta probarla con clientes reales, como pide SC-4401",
+      "outcome": true,
+      "wave": 1,
+      "lane": "L2",
+      "cotejo": {
+        "profile": "cherced",
+        "units": 140,
+        "counts": {
+          "error": 2,
+          "warning": 5,
+          "note": 0
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 4,
+            "note": 0
+          },
+          "ids": {
+            "error": 2,
+            "warning": 0,
+            "note": 0
+          },
+          "language": {
+            "error": 0,
+            "warning": 1,
+            "note": 0
+          }
+        },
+        "hash": "5db9ac80ddd715cabd13b65f17ec0d4170978a15af249463b36bd3982e7a254f"
+      }
+    },
+    {
+      "number": "045",
+      "slug": "tablero-de-ingenieria",
+      "main": "specs/045-tablero-de-ingenieria/spec.md",
+      "heading": "045 — Tablero de ingeniería vivo",
+      "statusText": "aprobada por el autor el 26 de noviembre de 2026 con las preguntas abiertas en su valor por defecto, y construida en la línea L3 e integrada en dev ese mismo día (ver «Cómo quedó»).",
+      "outcome": true,
+      "wave": 1,
+      "lane": "L3",
+      "cotejo": {
+        "profile": "cherced",
+        "units": 176,
+        "counts": {
+          "error": 0,
+          "warning": 5,
+          "note": 5
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 4,
+            "note": 0
+          },
+          "language": {
+            "error": 0,
+            "warning": 1,
+            "note": 2
+          },
+          "structure": {
+            "error": 0,
+            "warning": 0,
+            "note": 3
+          }
+        },
+        "hash": "010300dcaa0082436c1c9836a9a95a602c95c98cb43f248e1ed53520d416292c"
+      }
+    },
+    {
+      "number": "046",
+      "slug": "del-pedido-a-la-spec-con-gates",
+      "main": "specs/046-del-pedido-a-la-spec-con-gates/spec.md",
+      "heading": "046 — Del pedido a la spec, con gates y humano en el bucle",
+      "statusText": "borrador para aprobación del autor. Nada se implementa sin su visto bueno",
+      "outcome": true,
+      "wave": 2,
+      "lane": "L5",
+      "cotejo": {
+        "profile": "cherced",
+        "units": 263,
+        "counts": {
+          "error": 0,
+          "warning": 7,
+          "note": 6
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 3,
+            "note": 0
+          },
+          "language": {
+            "error": 0,
+            "warning": 3,
+            "note": 2
+          },
+          "structure": {
+            "error": 0,
+            "warning": 1,
+            "note": 4
+          }
+        },
+        "hash": "d29f37f582a03c558aa961d706dc1cac28fd94ec6db282a82478f9b564bc32b3"
+      }
+    },
+    {
+      "number": "047",
+      "slug": "cotejo-revisor-de-specs",
+      "main": "specs/047-cotejo-revisor-de-specs/spec.md",
+      "heading": "047 — Cotejo: revisor de specs local y determinista",
+      "statusText": "borrador para aprobación del autor. Nada se implementa sin su visto bueno",
+      "outcome": true,
+      "wave": 2,
+      "lane": "L6",
+      "cotejo": {
+        "profile": "cherced",
+        "units": 265,
+        "counts": {
+          "error": 0,
+          "warning": 13,
+          "note": 8
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 11,
+            "note": 0
+          },
+          "language": {
+            "error": 0,
+            "warning": 2,
+            "note": 2
+          },
+          "structure": {
+            "error": 0,
+            "warning": 0,
+            "note": 6
+          }
+        },
+        "hash": "b9b254ec54c437cfbdc9f00a4b1d9915037cd582b79437049350cd2688ab0481"
+      }
+    },
+    {
+      "number": "048",
+      "slug": "base-de-conocimiento-honesta",
+      "main": "specs/048-base-de-conocimiento-honesta/spec.md",
+      "heading": "048 — Base de conocimiento honesta",
+      "statusText": "borrador para aprobación del autor. Nada se implementa sin su visto bueno",
+      "outcome": true,
+      "wave": 3,
+      "lane": "L7",
+      "cotejo": {
+        "profile": "cherced",
+        "units": 178,
+        "counts": {
+          "error": 0,
+          "warning": 7,
+          "note": 4
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 4,
+            "note": 0
+          },
+          "language": {
+            "error": 0,
+            "warning": 3,
+            "note": 1
+          },
+          "structure": {
+            "error": 0,
+            "warning": 0,
+            "note": 3
+          }
+        },
+        "hash": "0ed8179fe55efd0f7dedf4a6cc5beeb71da9dfb4d5b164e55195bc3a5feecd1b"
+      }
+    },
+    {
+      "number": "049",
+      "slug": "plugins-por-profesion",
+      "main": "specs/049-plugins-por-profesion/spec.md",
+      "heading": "049 — Plugins por profesión: Despacho y Obra como productos",
+      "statusText": "borrador para aprobación del autor. Nada se implementa sin su visto bueno",
+      "outcome": true,
+      "wave": 3,
+      "lane": "L8",
+      "cotejo": {
+        "profile": "cherced",
+        "units": 202,
+        "counts": {
+          "error": 0,
+          "warning": 3,
+          "note": 4
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 3,
+            "note": 0
+          },
+          "language": {
+            "error": 0,
+            "warning": 0,
+            "note": 2
+          },
+          "structure": {
+            "error": 0,
+            "warning": 0,
+            "note": 2
+          }
+        },
+        "hash": "da1182725bf4e2c79da6370b2bda4d0aacb852155833488e04e07ce88dd17f66"
+      }
+    },
+    {
+      "number": "050",
+      "slug": "agente-de-operaciones-pyme",
+      "main": "specs/050-agente-de-operaciones-pyme/spec.md",
+      "heading": "050 — Agente de operaciones para una pyme",
+      "statusText": "borrador para aprobación del autor. Nada se implementa sin su visto bueno",
+      "outcome": true,
+      "wave": 3,
+      "lane": "L9",
+      "cotejo": {
+        "profile": "cherced",
+        "units": 221,
+        "counts": {
+          "error": 0,
+          "warning": 2,
+          "note": 7
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 2,
+            "note": 0
+          },
+          "language": {
+            "error": 0,
+            "warning": 0,
+            "note": 6
+          },
+          "structure": {
+            "error": 0,
+            "warning": 0,
+            "note": 1
+          }
+        },
+        "hash": "5dd3da5cd2053f26049036fd42a12258f57940ee122b9e949969b05a533cbe06"
+      }
+    },
+    {
+      "number": "051",
+      "slug": "kit-de-prueba-tecnica",
+      "main": "specs/051-kit-de-prueba-tecnica/spec.md",
+      "heading": "051 — Forja: de la spec de una prueba técnica a una solución probada",
+      "statusText": "en curso. Aprobada el 26 de noviembre de 2026; la fase A está construida y medida en un repo aparte, la fase B espera a P-4105 y la fase C, la firma CHERCED, está construida y medida.",
+      "outcome": true,
+      "wave": 2,
+      "lane": "L10",
+      "cotejo": {
+        "profile": "cherced",
+        "units": 331,
+        "counts": {
+          "error": 3,
+          "warning": 10,
+          "note": 3
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 9,
+            "note": 0
+          },
+          "ids": {
+            "error": 3,
+            "warning": 0,
+            "note": 0
+          },
+          "language": {
+            "error": 0,
+            "warning": 1,
+            "note": 1
+          },
+          "structure": {
+            "error": 0,
+            "warning": 0,
+            "note": 2
+          }
+        },
+        "hash": "bf499171f249bfc419513b51743ec3ba0461d521d07746c136903effbb231c5d"
+      }
+    },
+    {
+      "number": "052",
+      "slug": "asi-se-construye",
+      "main": "specs/052-asi-se-construye/spec.md",
+      "heading": "052 — Así se construye",
+      "statusText": "provisional, 29 de noviembre de 2026. Arranca con sus preguntas abiertas en su valor por defecto y el autor la",
+      "outcome": true,
+      "wave": 4,
+      "lane": "L11",
+      "cotejo": {
+        "profile": "cherced",
+        "units": 147,
+        "counts": {
+          "error": 0,
+          "warning": 0,
+          "note": 0
+        },
+        "families": {},
+        "hash": "4c2ee1f1da1cc103f980cbcd0ebe44b1d529ae236b06ebd066c9a955f81edb83"
+      }
+    }
+  ],
+  "events": [
+    {
+      "kind": "base",
+      "name": "041-base-ola1",
+      "date": "2026-11-26T09:39:43-05:00",
+      "sha": "89f511e"
+    },
+    {
+      "kind": "merge",
+      "name": "merge(041): integra la L1 (042, ruta de 10 minutos)",
+      "date": "2026-11-26T12:22:38-05:00",
+      "sha": "125ef73",
+      "lane": "L1",
+      "spec": "042",
+      "title": "ruta de 10 minutos"
+    },
+    {
+      "kind": "merge",
+      "name": "merge(041): integra la L2 (044, MCP público del portafolio)",
+      "date": "2026-11-26T12:30:59-05:00",
+      "sha": "32b7d61",
+      "lane": "L2",
+      "spec": "044",
+      "title": "MCP público del portafolio"
+    },
+    {
+      "kind": "merge",
+      "name": "merge(041): integra la L3 (045, tablero de ingeniería)",
+      "date": "2026-11-26T13:03:22-05:00",
+      "sha": "0d2b7a0",
+      "lane": "L3",
+      "spec": "045",
+      "title": "tablero de ingeniería"
+    },
+    {
+      "kind": "base",
+      "name": "041-base-ola2",
+      "date": "2026-11-27T19:35:18-05:00",
+      "sha": "00262a9"
+    },
+    {
+      "kind": "frozen",
+      "name": "043-base-congelada",
+      "date": "2026-11-27T20:09:30-05:00",
+      "sha": "cc25cef"
+    },
+    {
+      "kind": "frozen",
+      "name": "043-puerto-congelado",
+      "date": "2026-11-27T20:25:26-05:00",
+      "sha": "46c0e4b"
+    },
+    {
+      "kind": "merge",
+      "name": "merge(041): integra la L4 (043, tres proveedores y arena)",
+      "date": "2026-11-27T21:14:16-05:00",
+      "sha": "97d4029",
+      "lane": "L4",
+      "spec": "043",
+      "title": "tres proveedores y arena"
+    },
+    {
+      "kind": "base",
+      "name": "041-base-ola2b",
+      "date": "2026-11-27T21:29:10-05:00",
+      "sha": "89c8cf5"
+    },
+    {
+      "kind": "frozen",
+      "name": "046-base-congelada",
+      "date": "2026-11-27T21:43:16-05:00",
+      "sha": "938eb1f"
+    },
+    {
+      "kind": "frozen",
+      "name": "047-base-congelada",
+      "date": "2026-11-27T21:51:28-05:00",
+      "sha": "4a7015b"
+    },
+    {
+      "kind": "merge",
+      "name": "merge(041): integra la L5 (046, del pedido a la spec con gates)",
+      "date": "2026-11-28T08:58:24-05:00",
+      "sha": "8b4857e",
+      "lane": "L5",
+      "spec": "046",
+      "title": "del pedido a la spec con gates"
+    },
+    {
+      "kind": "merge",
+      "name": "merge(041): integra la L6 (047, Cotejo dentro del sitio)",
+      "date": "2026-11-28T09:14:04-05:00",
+      "sha": "2dfb2eb",
+      "lane": "L6",
+      "spec": "047",
+      "title": "Cotejo dentro del sitio"
+    },
+    {
+      "kind": "base",
+      "name": "041-base-ola3",
+      "date": "2026-11-28T09:50:30-05:00",
+      "sha": "3e815e0"
+    },
+    {
+      "kind": "frozen",
+      "name": "048-base",
+      "date": "2026-11-28T10:11:42-05:00",
+      "sha": "4c67e65"
+    },
+    {
+      "kind": "frozen",
+      "name": "050-base",
+      "date": "2026-11-28T10:12:46-05:00",
+      "sha": "e462c3a"
+    },
+    {
+      "kind": "frozen",
+      "name": "049-base",
+      "date": "2026-11-28T10:14:09-05:00",
+      "sha": "56b90e6"
+    },
+    {
+      "kind": "merge",
+      "name": "merge(041): integra la L7 (048, base de conocimiento honesta)",
+      "date": "2026-11-28T11:19:05-05:00",
+      "sha": "4d8f529",
+      "lane": "L7",
+      "spec": "048",
+      "title": "base de conocimiento honesta"
+    },
+    {
+      "kind": "merge",
+      "name": "merge(041): integra la L9 (050, agente de operaciones pyme)",
+      "date": "2026-11-28T20:51:27-05:00",
+      "sha": "278edbf",
+      "lane": "L9",
+      "spec": "050",
+      "title": "agente de operaciones pyme"
+    },
+    {
+      "kind": "merge",
+      "name": "merge(041): integra la L8 (049, plugins por profesión)",
+      "date": "2026-11-28T21:12:43-05:00",
+      "sha": "2db28e5",
+      "lane": "L8",
+      "spec": "049",
+      "title": "plugins por profesión"
+    },
+    {
+      "kind": "base",
+      "name": "041-base-ola4",
+      "date": "2026-11-29T08:54:58-05:00",
+      "sha": "d24d9fd"
+    }
+  ],
+  "approvals": [
+    {
+      "date": "26 de noviembre de 2026",
+      "specs": "042, 044 y 045",
+      "decision": "Aprobadas. Sus preguntas abiertas van con su valor por defecto",
+      "words": "«Apruebo 042, 044 y 045»"
+    },
+    {
+      "date": "26 de noviembre de 2026",
+      "specs": "051 (nueva)",
+      "decision": "Pedida y entrevistada; queda para tu aprobación. La corren ambos; Claude Code más MCP; Angular, .NET, Next.js y NestJS; diseño propio, con P-4105 antes de publicar",
+      "words": "«Eso del MCP está muy bacano, pero le falta»"
+    },
+    {
+      "date": "26 de noviembre de 2026",
+      "specs": "051",
+      "decision": "Aprobada. Sus preguntas abiertas van con su valor por defecto; la fase B sigue esperando a P-4105",
+      "words": "«Apruebo la 051»"
+    },
+    {
+      "date": "27 de noviembre de 2026",
+      "specs": "051",
+      "decision": "Corrida grabada: cruzado-turnos",
+      "words": "«cruzado-turnos»"
+    },
+    {
+      "date": "27 de noviembre de 2026",
+      "specs": "051",
+      "decision": "Los requisitos verificados por un comando que corrió Forja cuentan como cubiertos",
+      "words": "«Sí, que cuenten»"
+    },
+    {
+      "date": "27 de noviembre de 2026",
+      "specs": "051, fase C",
+      "decision": "Aprobada con los valores por defecto de P-5109 a P-5112",
+      "words": "«Apruebo la fase C con los valores por defecto»"
+    },
+    {
+      "date": "27 de noviembre de 2026",
+      "specs": "051, fase C",
+      "decision": "Las tres corridas con la firma, autorizadas",
+      "words": "«Sí, las tres»"
+    },
+    {
+      "date": "27 de noviembre de 2026",
+      "specs": "051, fase C",
+      "decision": "SC-5110 dado por cumplido (3,07 minutos de media contra 3, por variación entre corridas)",
+      "words": "«Darlo por cumplido»"
+    },
+    {
+      "date": "27 de noviembre de 2026",
+      "specs": "Next",
+      "decision": "Subir next, @next/mdx y eslint-config-next a 16.4.6 en un cambio aparte",
+      "words": "«Sí, súbelo»"
+    },
+    {
+      "date": "27 de noviembre de 2026",
+      "specs": "043, 047 y 046",
+      "decision": "Aprobadas, con sus preguntas abiertas en su valor por defecto. Siguen esperando lo que publica o gasta: las llaves, ai_budget, los modelos de OpenAI, el repo público de Cotejo, arena:run y evals:gates. La 048, la 049 y la 050 van después, en la ola 3",
+      "words": "«y sigue con las otras specs»"
+    },
+    {
+      "date": "27 de noviembre de 2026",
+      "specs": "047",
+      "decision": "P-4714: crear el repo público CHERCED-DEV/cotejo cuando el núcleo esté listo",
+      "words": "«Sí, créalo»"
+    },
+    {
+      "date": "28 de noviembre de 2026",
+      "specs": "048, 049 y 050",
+      "decision": "Aprobadas, con sus preguntas abiertas en su valor por defecto. Siguen esperando al autor la revisión de los datos ficticios antes de publicar (P-4802, P-4904 y P-5002), las horas medidas de la 049 (P-4902) y no enlazar el repo del espacio legal hasta cerrar P-420 (P-4903)",
+      "words": "«Sí, apruébalas»"
+    }
+  ],
+  "examples": [
+    {
+      "spec": "051",
+      "file": "specs/051-kit-de-prueba-tecnica/spec.md",
+      "line": 623,
+      "rule": "ids.duplicate",
+      "family": "ids",
+      "severity": "error",
+      "fragment": "SC-5108 Las tres corridas de front con la firma pasan su suite oculta igual que sin ella.",
+      "term": null,
+      "why": {
+        "es": "El ID SC-5108 está definido 2 veces.",
+        "en": "ID SC-5108 is defined 2 times."
+      }
+    },
+    {
+      "spec": "051",
+      "file": "specs/051-kit-de-prueba-tecnica/spec.md",
+      "line": 5,
+      "rule": "glossary.undefined-acronym",
+      "family": "glossary",
+      "severity": "warning",
+      "fragment": "… quieren un arnés que lleve un encargo acotado de la spec al código con pruebas. Depende de la 044 (núcleo MCP, ya …",
+      "term": "MCP",
+      "why": {
+        "es": "El acrónimo MCP se usa 31 veces y no está definido.",
+        "en": "Acronym MCP is used 31 times and is not defined."
+      }
+    },
+    {
+      "spec": "051",
+      "file": "specs/051-kit-de-prueba-tecnica/spec.md",
+      "line": 46,
+      "rule": "language.vague",
+      "family": "language",
+      "severity": "warning",
+      "fragment": "Prueba 4, entrega rápida con IA: la prueba técnica del propio entrevistador, resuelta en vivo dentro de su …",
+      "term": "rápida",
+      "why": {
+        "es": "«rápida» es vago: no se puede verificar con una prueba.",
+        "en": "«rápida» is vague: no test can verify it."
+      }
+    },
+    {
+      "spec": "046",
+      "file": "specs/046-del-pedido-a-la-spec-con-gates/spec.md",
+      "line": 319,
+      "rule": "structure.pending-marker",
+      "family": "structure",
+      "severity": "warning",
+      "fragment": "Claude, de referencia del 3 de noviembre de 2026, por confirmar el día de implementar;",
+      "term": null,
+      "why": {
+        "es": "Queda un marcador pendiente: «por confirmar».",
+        "en": "A pending marker remains: «por confirmar»."
+      }
+    }
+  ]
+}

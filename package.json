@@ -20,6 +20,7 @@
     "evals:pyme": "vitest run --config vitest.evals.config.ts evals/pyme.eval.ts",
     "evals:professions": "vitest run --config vitest.evals.config.ts evals/professions.eval.ts",
     "metrics:history": "node scripts/engineering-metrics.mjs",
+    "fabrica:datos": "node scripts/fabrica-datos.mjs",
     "e2e": "playwright test",
     "test:fast": "npm run lint && npm run typecheck && npm test && playwright test",
     "test:full": "npm run lint && npm run typecheck && npm test && playwright test",

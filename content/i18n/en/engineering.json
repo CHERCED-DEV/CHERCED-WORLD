@@ -3,6 +3,7 @@
   "engineering.meta.description": "Real numbers on how I build this site: the tests of every build, specs with their commits, deployments, evals and AI spend.",
   "engineering.lead": "Everything comes from the repo and the build: nothing is typed by hand. When a number is missing, I say so instead of showing one.",
   "engineering.timezone": "Dates and times are Colombia time (America/Bogota).",
+  "engineering.howBuilt": "How it is built: the method behind these numbers",
   "engineering.sections": "Dashboard sections",
   "engineering.source": "Source",
   "engineering.noData": "no data",
