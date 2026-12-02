@@ -4,9 +4,13 @@ import { useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { professionPieces } from '@/content/ailab/professions/despacho/extra-material'
 import { DESPACHO_SUGGESTED, pregeneratedDespacho, type DespachoSuggestedId } from '@/content/ailab/professions/despacho/suggested'
 import { DESPACHO_CASE } from '@/content/ailab/showcases/despacho'
+import { typicalCostUsd } from '@/lib/ai/models'
 import { despachoAnswerSchema, type DespachoAnswer } from '@/lib/ai/professions/despacho/schema'
+import { DESPACHO_LADDER_CAP_USD, PROFESSION_USES_PER_DAY } from '@/lib/ai/professions/limits'
 import type { Locale } from '@/lib/i18n/config'
-import { professionsList, professionsText, type ProfessionsCopyKey } from './copy'
+import { professionsList, professionsText, professionsUsd, type ProfessionsCopyKey } from './copy'
+import { LadderSessionView, LadderSummary } from './DespachoLadder'
+import { addToSession, EMPTY_SESSION, type LadderSession } from './ladder-session'
 import { ProfessionLive, type ProfessionStatusView } from './ProfessionLive'
 import styles from './Professions.module.scss'
 
@@ -32,6 +36,7 @@ export function DespachoAnswerView({ lang, answer, trace }: { lang: Locale; answ
           <span className={styles.badge}>{text('professions.simulated')}</span> {text('professions.simulated.note')}
         </p>
       ) : null}
+      <LadderSummary lang={lang} ladder={answer.ladder} />
       {answer.refusal ? (
         <div className={styles.refusal} role="note" data-cw-despacho-refusal={answer.law.kind}>
           <p className={styles.label}>{refusalTitle}</p>
@@ -61,6 +66,11 @@ export function DespachoAnswerView({ lang, answer, trace }: { lang: Locale; answ
                   <li key={`${citation.piece}-${citation.relation}-${citation.note}`} data-cw-despacho-citation={citation.piece} data-relation={citation.relation}>
                     <span className={styles.piece}>{citation.piece}</span> <span className={styles.relation}>{text(`professions.despacho.relation.${citation.relation}` as ProfessionsCopyKey)}</span>{' '}
                     <span className={styles.muted}>· {titles.get(citation.piece)}</span>
+                    {citation.quote ? (
+                      <span className={styles.quoteLine} data-cw-despacho-quote={citation.piece}>
+                        {text('professions.despacho.quote', { quote: citation.quote })}
+                      </span>
+                    ) : null}
                     <span className={styles.note}>{citation.note}</span>
                   </li>
                 ))}
@@ -116,15 +126,24 @@ export function DespachoAnswerView({ lang, answer, trace }: { lang: Locale; answ
 export function DespachoAgent({ lang, status, renderTrace }: DespachoAgentProps) {
   const text = professionsText(lang)
   const uid = useId()
-  const [selected, setSelected] = useState<DespachoSuggestedId | null>(DESPACHO_SUGGESTED[0]!.id)
+  const first = DESPACHO_SUGGESTED[0]!.id
+  const [selected, setSelected] = useState<DespachoSuggestedId | null>(first)
   const [live, setLive] = useState<DespachoAnswer | null>(null)
+  const [session, setSession] = useState<LadderSession>(() => addToSession(EMPTY_SESSION, `suggested-${first}`, pregeneratedDespacho(first, lang)?.ladder))
   const answerRef = useRef<HTMLDivElement>(null)
+  const liveCount = useRef(0)
   const answer = live ?? (selected ? pregeneratedDespacho(selected, lang) : null)
   const pieces = useMemo(() => professionPieces(), [])
+  const intro = text('professions.live.intro.despacho', {
+    usd: professionsUsd(typicalCostUsd('despacho') ?? 0, lang),
+    cap: professionsUsd(DESPACHO_LADDER_CAP_USD, lang),
+    uses: PROFESSION_USES_PER_DAY,
+  })
 
   const choose = (id: DespachoSuggestedId) => {
     setLive(null)
     setSelected(id)
+    setSession((current) => addToSession(current, `suggested-${id}`, pregeneratedDespacho(id, lang)?.ladder))
   }
 
   return (
@@ -175,8 +194,11 @@ export function DespachoAgent({ lang, status, renderTrace }: DespachoAgentProps)
         trade="despacho"
         status={status}
         read={readDespacho}
+        intro={intro}
         onStart={() => undefined}
         onDone={(value) => {
+          liveCount.current += 1
+          setSession((current) => addToSession(current, `live-${liveCount.current}`, value.ladder))
           setLive(value)
           setSelected(null)
           answerRef.current?.focus()
@@ -189,6 +211,7 @@ export function DespachoAgent({ lang, status, renderTrace }: DespachoAgentProps)
       <div ref={answerRef} tabIndex={-1} className={styles.answerWrap} data-cw-despacho-result="">
         {answer ? <DespachoAnswerView lang={lang} answer={answer} trace={renderTrace?.(answer)} /> : null}
       </div>
+      <LadderSessionView lang={lang} session={session} />
       <p className={styles.muted}>{text('professions.despacho.limits')}</p>
     </div>
   )

@@ -8,6 +8,8 @@ export const PROFESSION_LIVE_PER_DAY = 10
 
 export const PROFESSION_MCP_PER_HOUR = 60
 
+export const DESPACHO_LADDER_CAP_USD = 0.06
+
 export const PROFESSIONS_CARD = 'O1'
 
 export const PROFESSIONS_CARD_ANCHOR = 'lab-o1'

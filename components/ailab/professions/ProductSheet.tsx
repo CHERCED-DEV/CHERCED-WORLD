@@ -1,4 +1,4 @@
-import { PROFESSION_SHEETS, sheetCostUsd } from '@/content/ailab/professions/sheets'
+import { PROFESSION_SHEETS, sheetCostUsd, sheetDirectUsd } from '@/content/ailab/professions/sheets'
 import type { ProfessionTrade } from '@/lib/ai/professions/trace'
 import type { Locale } from '@/lib/i18n/config'
 import { professionsCop, professionsText, professionsUsd, type ProfessionsCopyKey } from './copy'
@@ -10,6 +10,7 @@ export function ProductSheet({ lang, trade }: ProductSheetProps) {
   const text = professionsText(lang)
   const sheet = PROFESSION_SHEETS[trade]
   const usd = sheetCostUsd(sheet)
+  const direct = sheetDirectUsd(sheet)
   const id = `professions-sheet-${trade}`
   return (
     <section className={styles.sheet} aria-labelledby={id} data-cw-professions-sheet={trade}>
@@ -52,7 +53,14 @@ export function ProductSheet({ lang, trade }: ProductSheetProps) {
         </div>
         <div data-cw-professions-cost="">
           <dt>{text('professions.sheet.cost')}</dt>
-          <dd>{text('professions.sheet.cost.value', { usd: professionsUsd(usd, lang), cop: professionsCop(usd, lang), model: sheet.cost.model })}</dd>
+          <dd>
+            {text('professions.sheet.cost.value', { usd: professionsUsd(usd, lang), cop: professionsCop(usd, lang), model: sheet.cost.model })}
+            {sheet.ladder && direct !== null ? (
+              <span className={styles.ladder} data-cw-professions-ladder="">
+                {text('professions.sheet.ladder', { cap: professionsUsd(sheet.ladder.capUsd, lang), direct: professionsUsd(direct, lang) })}
+              </span>
+            ) : null}
+          </dd>
         </div>
         <div>
           <dt>{text('professions.sheet.real')}</dt>

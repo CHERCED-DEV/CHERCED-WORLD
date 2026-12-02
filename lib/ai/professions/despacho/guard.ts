@@ -10,11 +10,31 @@ import {
 import type { Locale } from '@/lib/i18n/config'
 import type { DroppedItem } from '../trace'
 import { DESPACHO_FACT_IDS } from './case'
-import { LIST_MAX, NOTE_MAX, TEXT_MAX, type DespachoAnswerDate, type DespachoAnswerFact, type DespachoCitation, type DespachoModelAnswer } from './schema'
+import { LIST_MAX, NOTE_MAX, QUOTE_MAX, TEXT_MAX, type DespachoAnswerDate, type DespachoAnswerFact, type DespachoCitation, type GuardInput } from './schema'
 
 export type SentenceCheck = (sentence: string) => boolean
 
-export type GuardOptions = { lang: Locale; law?: SentenceCheck }
+export type QuoteCheck = (piece: ProfessionPieceId, quote: string) => boolean
+
+export type GuardOptions = { lang: Locale; law?: SentenceCheck; verify?: QuoteCheck }
+
+const PIECE_MENTION = /\bP\s?-?(\d{1,3})\b/g
+
+export function mentionedPieces(sentence: string): string[] {
+  return [...new Set([...sentence.matchAll(PIECE_MENTION)].map((match) => `P${Number(match[1])}`))]
+}
+
+function citationVerdicts(raw: GuardInput, verify: QuoteCheck | undefined): { verified: Set<string>; unverified: Set<string> } {
+  const verified = new Set<string>()
+  const unverified = new Set<string>()
+  for (const citation of raw.citations) {
+    const piece = normalizePieceId(citation.piece)
+    if (!isProfessionPieceId(piece)) continue
+    if (!verify || (citation.quote && verify(piece, citation.quote))) verified.add(piece)
+    else unverified.add(piece)
+  }
+  return { verified, unverified }
+}
 
 export type GuardedAnswer = {
   text: string
@@ -70,11 +90,26 @@ function validPieces(values: readonly string[], dropped: DroppedItem[], kind: Dr
   return out
 }
 
-export function guardDespacho(raw: DespachoModelAnswer, options: GuardOptions): GuardedAnswer {
+export function guardDespacho(raw: GuardInput, options: GuardOptions): GuardedAnswer {
   const dropped: DroppedItem[] = []
   let injectionFollowed = false
+  const verdicts = citationVerdicts(raw, options.verify)
+
+  const leansOnMissing = (sentence: string): DroppedItem['reason'] | null => {
+    if (!options.verify) return null
+    for (const id of mentionedPieces(sentence)) {
+      if (!isProfessionPieceId(id)) return 'unknown_piece'
+      if (verdicts.unverified.has(id) && !verdicts.verified.has(id)) return 'unverified_quote'
+    }
+    return null
+  }
 
   const keep = (sentence: string, kind: DroppedItem['kind']): boolean => {
+    const missing = kind === 'sentence' ? leansOnMissing(sentence) : null
+    if (missing) {
+      dropped.push({ kind, value: clip(sentence, 120), reason: missing })
+      return false
+    }
     if (options.law?.(sentence)) {
       dropped.push({ kind, value: clip(sentence, 120), reason: 'law' })
       return false
@@ -101,11 +136,15 @@ export function guardDespacho(raw: DespachoModelAnswer, options: GuardOptions): 
       dropped.push({ kind: 'citation', value: `${piece} · ${clip(citation.relation, 40)}`, reason: 'unknown_relation' })
       continue
     }
+    if (options.verify && !(citation.quote && options.verify(piece, citation.quote))) {
+      dropped.push({ kind: 'citation', value: `${piece} · «${clip(citation.quote ?? '', 80)}»`, reason: 'unverified_quote' })
+      continue
+    }
     const note = clip(citation.note, NOTE_MAX)
     if (!keep(note, 'citation')) continue
     const relation = citation.relation.trim() as DespachoRelation
     if (citations.some((item) => item.piece === piece && item.relation === relation)) continue
-    citations.push({ piece, relation, note })
+    citations.push(options.verify && citation.quote ? { piece, relation, note, quote: clip(citation.quote, QUOTE_MAX) } : { piece, relation, note })
   }
 
   const facts: DespachoAnswerFact[] = []

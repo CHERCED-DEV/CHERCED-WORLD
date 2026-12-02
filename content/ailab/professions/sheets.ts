@@ -1,5 +1,7 @@
 import type { Localized } from '@/content/types'
 import { GEMINI_MODELS, typicalCostUsd } from '@/lib/ai/models'
+import { tokenCost, type PricedModel } from '@/lib/ai/pricing'
+import { DESPACHO_LADDER_CAP_USD } from '@/lib/ai/professions/limits'
 import type { ProfessionTrade } from '@/lib/ai/professions/trace'
 
 export type ProfessionHours = { manual: Localized; plugin: Localized; assumption: true; measuredOn: null; source: null }
@@ -11,8 +13,11 @@ export type ProfessionSheet = {
   doesNot: readonly Localized[]
   hours: ProfessionHours
   cost: { usage: ProfessionTrade; usesPerCase: number; model: string }
+  ladder: ProfessionLadder | null
   real: readonly Localized[]
 }
+
+export type ProfessionLadder = { capUsd: number; direct: { model: PricedModel; input: number; output: number } }
 
 export const PROFESSION_SHEETS: Readonly<Record<ProfessionTrade, ProfessionSheet>> = {
   despacho: {
@@ -38,7 +43,8 @@ export const PROFESSION_SHEETS: Readonly<Record<ProfessionTrade, ProfessionSheet
       measuredOn: null,
       source: null,
     },
-    cost: { usage: 'despacho', usesPerCase: 4, model: GEMINI_MODELS.text },
+    cost: { usage: 'despacho', usesPerCase: 4, model: `${GEMINI_MODELS.text} + gemini-4-argon` },
+    ladder: { capUsd: DESPACHO_LADDER_CAP_USD, direct: { model: 'gemini-4-argon', input: 3500, output: 800 } },
     real: [
       {
         es: 'Instalar el plugin y su MCP en el equipo de la abogada, con el material en su carpeta: nada se sube a este sitio.',
@@ -72,6 +78,7 @@ export const PROFESSION_SHEETS: Readonly<Record<ProfessionTrade, ProfessionSheet
       source: null,
     },
     cost: { usage: 'obra', usesPerCase: 4, model: GEMINI_MODELS.text },
+    ladder: null,
     real: [
       {
         es: 'Instalar el plugin y su MCP en el equipo del ingeniero, con su bitácora y su lista de precios en su carpeta: nada se sube a este sitio.',
@@ -85,4 +92,10 @@ export const PROFESSION_SHEETS: Readonly<Record<ProfessionTrade, ProfessionSheet
 
 export function sheetCostUsd(sheet: ProfessionSheet): number {
   return (typicalCostUsd(sheet.cost.usage) ?? 0) * sheet.cost.usesPerCase
+}
+
+export function sheetDirectUsd(sheet: ProfessionSheet): number | null {
+  if (!sheet.ladder) return null
+  const { model, input, output } = sheet.ladder.direct
+  return (tokenCost(model, 'input', 'text', input) + tokenCost(model, 'output', 'text', output)) * sheet.cost.usesPerCase
 }

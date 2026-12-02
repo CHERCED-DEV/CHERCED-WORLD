@@ -1409,8 +1409,8 @@ const O1: LabExperiment = {
   privacy: copy('ailab.o1.privacy'),
   flow: [
     {
-      es: 'Eliges un oficio. En Despacho le preguntas al caso ficticio de la máquina de café y la respuesta cita cada pieza con su relación y cada fecha con su certeza; una pregunta de derecho recibe una negativa con una tarea sobre el material',
-      en: 'You pick a trade. In Despacho you ask the fictional coffee machine case and the answer cites each piece with its relation and each date with its certainty; a question of law gets a refusal with a task over the material',
+      es: 'Eliges un oficio. En Despacho le preguntas al caso ficticio de la máquina de café y la pregunta sube una escalera de costo: reglas, búsqueda en el caso, modelo barato, modelo fuerte y, si nada alcanza, falla cerrada. La respuesta cita cada pieza con un fragmento verificado y dice en qué peldaño se resolvió y cuánto ahorró; una pregunta de derecho recibe una negativa con una tarea sobre el material',
+      en: 'You pick a trade. In Despacho you ask the fictional coffee machine case and the question climbs a cost ladder: rules, search in the case, cheap model, strong model and, if nothing is enough, fail closed. The answer cites each piece with a checked fragment and says which rung settled it and how much it saved; a question of law gets a refusal with a task over the material',
     },
     {
       es: 'En Obra escribes una fundida como se dice en la obra; el agente la vuelve una entrada con sus medidas en metros, muestra cada conversión y no acepta lo que se sale de rango. Tú la confirmas y Python recalcula el estimado en tu navegador',
@@ -1445,10 +1445,21 @@ const O1: LabExperiment = {
       },
     },
     {
+      decision: { es: 'Una escalera de costo por pregunta', en: 'A cost ladder for each question' },
+      why: {
+        es: 'Las reglas y la búsqueda en el caso resuelven gratis lo que pueden; el modelo barato redacta solo con las piezas recuperadas y el servidor verifica cada fragmento citado; el fuerte entra si el barato no pudo citar o si las piezas se contradicen, con un tope de 0,06 USD por pregunta. Sobre las ocho preguntas sugeridas cuesta, estimado, un 60 % menos que mandarlo todo al modelo fuerte.',
+        en: 'Rules and search in the case settle for free what they can; the cheap model writes only with the retrieved pieces and the server checks every cited fragment; the strong model steps in if the cheap one could not cite or if the pieces contradict each other, with a cap of 0.06 USD per question. Over the eight suggested questions it costs, as an estimate, 60% less than sending everything to the strong model.',
+      },
+      tradeoff: {
+        es: 'Una pregunta con palabras que el caso no usa puede recibir «no está en el material», y las que cruzan piezas que se contradicen cuestan casi lo mismo que ir directo al modelo fuerte.',
+        en: 'A question with words the case does not use may get "not in the material", and those that cross contradicting pieces cost almost as much as going straight to the strong model.',
+      },
+    },
+    {
       decision: { es: 'Las horas ahorradas son un supuesto, no una medida', en: 'The hours saved are an assumption, not a measurement' },
       why: {
-        es: 'Despacho: unas 3 h a mano para ordenar 8 piezas, frente a unos 40 min de revisión con el plugin, por unos 0,03 USD de modelo por caso. Obra: unas 1,5 h para 4 fundidas, frente a unos 15 min, por unos 0,01 USD.',
-        en: 'Despacho: about 3 h by hand to sort 8 pieces, against about 40 min of review with the plugin, for about 0.03 USD of model per case. Obra: about 1.5 h for 4 pours, against about 15 min, for about 0.01 USD.',
+        es: 'Despacho: unas 3 h a mano para ordenar 8 piezas, frente a unos 40 min de revisión con el plugin, por unos 0,05 USD de modelo por caso. Obra: unas 1,5 h para 4 fundidas, frente a unos 15 min, por unos 0,01 USD.',
+        en: 'Despacho: about 3 h by hand to sort 8 pieces, against about 40 min of review with the plugin, for about 0.05 USD of model per case. Obra: about 1.5 h for 4 pours, against about 15 min, for about 0.01 USD.',
       },
       tradeoff: {
         es: 'No vienen de un cliente: se muestran marcadas como supuesto ilustrativo hasta tener horas medidas, con su fecha y su fuente.',

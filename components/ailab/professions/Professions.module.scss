@@ -614,3 +614,107 @@ $mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
   flex-wrap: wrap;
   gap: var(--cw-space-2);
 }
+
+.rungLine {
+  margin: 0;
+  font-size: var(--cw-text-sm);
+  line-height: var(--cw-leading-snug);
+  overflow-wrap: anywhere;
+}
+
+.rungBadge {
+  font-weight: 800;
+}
+
+.quoteLine {
+  display: block;
+  margin-top: var(--cw-space-1);
+  font-size: var(--cw-text-sm);
+  font-style: italic;
+  line-height: var(--cw-leading-snug);
+  overflow-wrap: anywhere;
+}
+
+.ladder,
+.session {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cw-space-2);
+  min-width: 0;
+}
+
+.ladder {
+  padding-bottom: var(--cw-space-3);
+  border-bottom: 1px solid var(--cw-glass-border);
+}
+
+.ladderSteps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cw-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ladderStep {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  min-width: 0;
+  padding: var(--cw-space-2) var(--cw-space-3);
+  border: 1px solid var(--cw-glass-border);
+  border-left-width: 4px;
+  border-radius: var(--cw-radius-sm);
+  overflow-wrap: anywhere;
+
+  &[data-state='unreached'] {
+    color: var(--cw-fg-muted);
+    border-left-style: dotted;
+  }
+
+  &[aria-current='step'] {
+    border-color: var(--cw-fg);
+  }
+}
+
+.ladderHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cw-space-1) var(--cw-space-2);
+  min-width: 0;
+}
+
+.rungName {
+  font-weight: 800;
+}
+
+.rungCost {
+  margin-inline-start: auto;
+  font-family: $mono;
+  font-weight: 700;
+}
+
+.saved {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.negative {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cw-space-2);
+  min-width: 0;
+  padding: var(--cw-space-3);
+  border: 1px solid var(--cw-fg);
+  border-left-width: 4px;
+  border-radius: var(--cw-radius-sm);
+}
+
+.session {
+  padding: var(--cw-space-3);
+  border: 1px dashed var(--cw-glass-border);
+  border-radius: var(--cw-radius-sm);
+}

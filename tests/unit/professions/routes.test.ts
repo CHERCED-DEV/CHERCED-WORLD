@@ -56,8 +56,8 @@ const ASK = { lang: 'es', text: '¿Qué prueba tengo de que la máquina llegó g
 const MODEL_REPLY = JSON.stringify({
   text: 'H3 está apoyado por P5 y P6.',
   citations: [
-    { piece: 'P5', relation: 'supports', note: 'Fotos del día siguiente.' },
-    { piece: 'P12', relation: 'supports', note: 'No existe.' },
+    { piece: 'P5', relation: 'supports', quote: 'Cuatro fotos de la carcasa abollada', note: 'Fotos del día siguiente.' },
+    { piece: 'P12', relation: 'supports', quote: 'Un video de la entrega', note: 'No existe.' },
   ],
   facts: [{ id: 'H3', status: 'supported', pieces: ['P5', 'P6'] }],
   dates: [],
@@ -137,6 +137,31 @@ describe('POST /api/ailab/professions/despacho (FR-4912)', () => {
     expect(parsed.dropped.map((item) => item.value)).toContain('P12')
     expect(parsed.simulated).toBe(false)
     expect(parsed.provider).toBe('gemini')
+  })
+
+  it('en vivo, una pregunta que resuelve la búsqueda en el caso no llama a ningún proveedor y cuesta 0 (057)', async () => {
+    const response = await post(despacho, DESPACHO, { ...ASK, text: '¿Qué dice la remisión de entrega firmada?' })
+    expect(response.status).toBe(200)
+    const { answer } = (await response.json()) as { answer: unknown }
+    const parsed = despachoAnswerSchema.parse(answer)
+    expect(parsed.ladder.resolvedAt).toBe('search')
+    expect(parsed.citations.map((item) => [item.piece, item.quote])).toEqual([['P4', 'recibido, sin revisar']])
+    expect(parsed.costUsd).toBe(0)
+    expect(calls()).toBe(0)
+    expect((await getRepos().rateLimits.peek('professions:cuenta-1'))?.count).toBe(1)
+  })
+
+  it('en vivo, el tope del mes se pide otra vez antes del modelo fuerte y, si no alcanza, falla cerrada (057)', async () => {
+    const month = new Date().toISOString().slice(0, 7)
+    await getRepos().budget.reserve(month, BUDGET_CAP_MICRO - 20_000, BUDGET_CAP_MICRO)
+    const response = await post(despacho, DESPACHO, { ...ASK, text: '¿Qué piezas hablan del plazo de entrega prometido?' })
+    expect(response.status).toBe(200)
+    const parsed = despachoAnswerSchema.parse(((await response.json()) as { answer: unknown }).answer)
+    expect(parsed.ladder.resolvedAt).toBe('closed')
+    expect(parsed.ladder.negative?.why).toBe('budget')
+    expect(parsed.ladder.steps.find((step) => step.rung === 'strong')).toMatchObject({ state: 'passed', reason: 'budget', calls: 0 })
+    expect(parsed.citations).toEqual([])
+    expect(state.requests.map((request) => classifier(request))).toEqual([true])
   })
 
   it('cobra el cupo por cuenta y el diario solo en vivo, y corta al pasarlo', async () => {

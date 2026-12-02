@@ -7,6 +7,7 @@ import { A4_CARD_ANCHOR } from '@/lib/ai/professions/limits'
 import { PROFESSION_TRADES, type ProfessionTrade } from '@/lib/ai/professions/trace'
 import { professionsText, type ProfessionsCopyKey } from './copy'
 import { DespachoAgent } from './DespachoAgent'
+import { DespachoLadder } from './DespachoLadder'
 import { ObraAgent } from './ObraAgent'
 import { PluginTree } from './PluginTree'
 import { ProductSheet } from './ProductSheet'
@@ -71,7 +72,15 @@ export function ProfessionsStage({ lang, experiment, downloads }: LabDemoProps) 
       {PROFESSION_TRADES.map((item) => (
         <section key={item} hidden={trade !== item} aria-label={text(`professions.trade.${item}` as ProfessionsCopyKey)} data-cw-professions-panel={item} className={styles.stage}>
           {item === 'despacho' ? (
-            <DespachoAgent lang={lang} status={statuses.despacho} renderTrace={(answer) => <ProfessionTrace lang={lang} trace={answer.trace} />} />
+            <DespachoAgent
+              lang={lang}
+              status={statuses.despacho}
+              renderTrace={(answer) => (
+                <ProfessionTrace lang={lang} trace={answer.trace}>
+                  <DespachoLadder lang={lang} ladder={answer.ladder} />
+                </ProfessionTrace>
+              )}
+            />
           ) : (
             <ObraAgent lang={lang} status={statuses.obra} experiment={experiment} downloads={downloads} renderTrace={(proposal) => <ProfessionTrace lang={lang} trace={proposal.trace} />} />
           )}

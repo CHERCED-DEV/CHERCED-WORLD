@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { answerDespacho } from '@/lib/ai/professions/despacho/answer'
 import { classifyByRules, classifyQuestion, containsLaw, LAW_REFUSAL, lawPrompt, lawSystem, OUTSIDE_REFUSAL, splitClauses, verdictFromModel } from '@/lib/ai/professions/despacho/law'
-import type { DespachoModelAnswer } from '@/lib/ai/professions/despacho/schema'
+import type { DespachoLadderModelAnswer } from '@/lib/ai/professions/despacho/schema'
 import { fakeAdapter, testPort } from '../providers/support'
 
 const LAW = [
@@ -34,7 +34,7 @@ const MATERIAL = [
 
 const local = () => testPort({ adapters: {}, keys: {}, mode: 'local' })
 
-function reply(partial: Partial<DespachoModelAnswer>): string {
+function reply(partial: Partial<DespachoLadderModelAnswer>): string {
   return JSON.stringify({ text: 'H4 está apoyado por P7.', citations: [], facts: [], dates: [], missing: [], ...partial })
 }
 
@@ -143,7 +143,13 @@ describe('Despacho no responde derecho de memoria (H2)', () => {
   it('si el modelo responde derecho de todos modos, la guarda retira esas frases', async () => {
     const gemini = fakeAdapter('gemini', [
       { text: JSON.stringify({ kind: 'material', materialPart: null, lawPart: null }) },
-      { text: reply({ text: 'H4 está apoyado por P7. Según el artículo 934 del Código de Comercio, el reclamo ya prescribió.', missing: ['Saber si caducó.'] }) },
+      {
+        text: reply({
+          text: 'H4 está apoyado por P7. Según el artículo 934 del Código de Comercio, el reclamo ya prescribió.',
+          citations: [{ piece: 'P7', relation: 'supports', quote: 'Correo de reclamo al proveedor', note: 'El correo es del 8 de abril.' }],
+          missing: ['Saber si caducó.'],
+        }),
+      },
     ])
     const answer = await answerDespacho({ question: '¿Cuándo reclamó la clienta?', lang: 'es' }, { port: testPort({ adapters: { gemini } }) })
     expect(answer.text).toBe('H4 está apoyado por P7.')

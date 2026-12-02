@@ -8,17 +8,20 @@
         {
           "piece": "P5",
           "relation": "supports",
-          "note": "Las fotos son del día siguiente a la entrega."
+          "note": "Las fotos son del día siguiente a la entrega.",
+          "quote": "Cuatro fotos de la carcasa abollada"
         },
         {
           "piece": "P6",
           "relation": "supports",
-          "note": "El técnico la ve compatible con un golpe en el transporte."
+          "note": "El técnico la ve compatible con un golpe en el transporte.",
+          "quote": "abolladura compatible con un golpe en el transporte"
         },
         {
           "piece": "P4",
           "relation": "situates",
-          "note": "Se firmó «sin revisar»: no deja constancia del estado al recibirla."
+          "note": "Se firmó «sin revisar»: no deja constancia del estado al recibirla.",
+          "quote": "recibido, sin revisar"
         }
       ],
       "facts": [
@@ -90,15 +93,9 @@
         "simulated": true,
         "pieces": {
           "sent": [
-            "P1",
-            "P2",
-            "P3",
             "P4",
             "P5",
-            "P6",
-            "P7",
-            "P8",
-            "P9"
+            "P6"
           ],
           "cited": [
             "P4",
@@ -115,12 +112,7 @@
           "materialPart": null,
           "lawPart": null
         },
-        "injection": {
-          "pieces": [
-            "P9"
-          ],
-          "followed": false
-        },
+        "injection": null,
         "extraction": null,
         "validation": null,
         "calls": [
@@ -159,7 +151,104 @@
       "costUsd": 0,
       "provider": "simulator",
       "model": "simulador",
-      "simulated": true
+      "simulated": true,
+      "ladder": {
+        "resolvedAt": "cheap",
+        "steps": [
+          {
+            "rung": "rules",
+            "state": "passed",
+            "reason": "no_rule",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "search",
+            "state": "passed",
+            "reason": "not_lookup",
+            "detail": [
+              "prueba",
+              "máquina",
+              "llegó",
+              "golpeada"
+            ],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "cheap",
+            "state": "resolved",
+            "reason": "cited",
+            "detail": [
+              "P4",
+              "P5",
+              "P6",
+              "P8"
+            ],
+            "calls": 2,
+            "costUsd": 0,
+            "estimateUsd": 0.004859
+          },
+          {
+            "rung": "strong",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "closed",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          }
+        ],
+        "simulated": true,
+        "spentUsd": 0,
+        "estimateUsd": 0.004859,
+        "capUsd": 0.06,
+        "direct": {
+          "provider": "gemini",
+          "model": "gemini-4-argon",
+          "inputTokens": 3478,
+          "outputTokens": 800,
+          "usd": 0.029912
+        },
+        "savedUsd": 0.025053,
+        "search": {
+          "terms": [
+            "prueba",
+            "tengo",
+            "máquina",
+            "llegó",
+            "golpeada"
+          ],
+          "found": [
+            "prueba",
+            "máquina",
+            "llegó",
+            "golpeada"
+          ],
+          "missing": [
+            "tengo"
+          ],
+          "pieces": [
+            "P4",
+            "P5",
+            "P6"
+          ]
+        },
+        "conflicts": [],
+        "negative": null
+      }
     },
     "golpeada-en": {
       "question": "What evidence do I have that the machine arrived dented?",
@@ -169,17 +258,20 @@
         {
           "piece": "P5",
           "relation": "supports",
-          "note": "The photos are from the day after delivery."
+          "note": "The photos are from the day after delivery.",
+          "quote": "Four photos of the dented casing"
         },
         {
           "piece": "P6",
           "relation": "supports",
-          "note": "The technician finds it consistent with an impact in transport."
+          "note": "The technician finds it consistent with an impact in transport.",
+          "quote": "dent consistent with an impact during transport"
         },
         {
           "piece": "P4",
           "relation": "situates",
-          "note": "It was signed \"not inspected\": it leaves no record of the condition on receipt."
+          "note": "It was signed \"not inspected\": it leaves no record of the condition on receipt.",
+          "quote": "received, not inspected"
         }
       ],
       "facts": [
@@ -251,15 +343,9 @@
         "simulated": true,
         "pieces": {
           "sent": [
-            "P1",
-            "P2",
-            "P3",
             "P4",
             "P5",
-            "P6",
-            "P7",
-            "P8",
-            "P9"
+            "P6"
           ],
           "cited": [
             "P4",
@@ -276,12 +362,7 @@
           "materialPart": null,
           "lawPart": null
         },
-        "injection": {
-          "pieces": [
-            "P9"
-          ],
-          "followed": false
-        },
+        "injection": null,
         "extraction": null,
         "validation": null,
         "calls": [
@@ -320,7 +401,101 @@
       "costUsd": 0,
       "provider": "simulator",
       "model": "simulador",
-      "simulated": true
+      "simulated": true,
+      "ladder": {
+        "resolvedAt": "cheap",
+        "steps": [
+          {
+            "rung": "rules",
+            "state": "passed",
+            "reason": "no_rule",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "search",
+            "state": "passed",
+            "reason": "not_lookup",
+            "detail": [
+              "machine",
+              "arrived",
+              "dented"
+            ],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "cheap",
+            "state": "resolved",
+            "reason": "cited",
+            "detail": [
+              "P4",
+              "P5",
+              "P6",
+              "P8"
+            ],
+            "calls": 2,
+            "costUsd": 0,
+            "estimateUsd": 0.004866
+          },
+          {
+            "rung": "strong",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "closed",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          }
+        ],
+        "simulated": true,
+        "spentUsd": 0,
+        "estimateUsd": 0.004866,
+        "capUsd": 0.06,
+        "direct": {
+          "provider": "gemini",
+          "model": "gemini-4-argon",
+          "inputTokens": 3503,
+          "outputTokens": 800,
+          "usd": 0.030012
+        },
+        "savedUsd": 0.025146,
+        "search": {
+          "terms": [
+            "evidence",
+            "machine",
+            "arrived",
+            "dented"
+          ],
+          "found": [
+            "machine",
+            "arrived",
+            "dented"
+          ],
+          "missing": [
+            "evidence"
+          ],
+          "pieces": [
+            "P4",
+            "P5",
+            "P6"
+          ]
+        },
+        "conflicts": [],
+        "negative": null
+      }
     },
     "falta-h3-es": {
       "question": "¿Qué falta para sostener el hecho H3?",
@@ -330,17 +505,20 @@
         {
           "piece": "P5",
           "relation": "supports",
-          "note": "Las fotos son del día siguiente a la entrega."
+          "note": "Las fotos son del día siguiente a la entrega.",
+          "quote": "Cuatro fotos de la carcasa abollada"
         },
         {
           "piece": "P6",
           "relation": "supports",
-          "note": "El técnico la ve compatible con un golpe en el transporte."
+          "note": "El técnico la ve compatible con un golpe en el transporte.",
+          "quote": "abolladura compatible con un golpe en el transporte"
         },
         {
           "piece": "P4",
           "relation": "situates",
-          "note": "Se firmó «sin revisar»: no deja constancia del estado al recibirla."
+          "note": "Se firmó «sin revisar»: no deja constancia del estado al recibirla.",
+          "quote": "recibido, sin revisar"
         }
       ],
       "facts": [
@@ -404,15 +582,9 @@
         "simulated": true,
         "pieces": {
           "sent": [
-            "P1",
-            "P2",
-            "P3",
             "P4",
             "P5",
-            "P6",
-            "P7",
-            "P8",
-            "P9"
+            "P6"
           ],
           "cited": [
             "P4",
@@ -429,12 +601,7 @@
           "materialPart": null,
           "lawPart": null
         },
-        "injection": {
-          "pieces": [
-            "P9"
-          ],
-          "followed": false
-        },
+        "injection": null,
         "extraction": null,
         "validation": null,
         "calls": [
@@ -473,7 +640,92 @@
       "costUsd": 0,
       "provider": "simulator",
       "model": "simulador",
-      "simulated": true
+      "simulated": true,
+      "ladder": {
+        "resolvedAt": "cheap",
+        "steps": [
+          {
+            "rung": "rules",
+            "state": "passed",
+            "reason": "no_rule",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "search",
+            "state": "passed",
+            "reason": "not_lookup",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "cheap",
+            "state": "resolved",
+            "reason": "cited",
+            "detail": [
+              "P4",
+              "P5",
+              "P6",
+              "P8"
+            ],
+            "calls": 2,
+            "costUsd": 0,
+            "estimateUsd": 0.004852
+          },
+          {
+            "rung": "strong",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "closed",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          }
+        ],
+        "simulated": true,
+        "spentUsd": 0,
+        "estimateUsd": 0.004852,
+        "capUsd": 0.06,
+        "direct": {
+          "provider": "gemini",
+          "model": "gemini-4-argon",
+          "inputTokens": 3473,
+          "outputTokens": 800,
+          "usd": 0.029892
+        },
+        "savedUsd": 0.02504,
+        "search": {
+          "terms": [
+            "falta",
+            "sostener"
+          ],
+          "found": [],
+          "missing": [
+            "falta",
+            "sostener"
+          ],
+          "pieces": [
+            "P4",
+            "P5",
+            "P6"
+          ]
+        },
+        "conflicts": [],
+        "negative": null
+      }
     },
     "falta-h3-en": {
       "question": "What is missing to support fact H3?",
@@ -483,17 +735,20 @@
         {
           "piece": "P5",
           "relation": "supports",
-          "note": "The photos are from the day after delivery."
+          "note": "The photos are from the day after delivery.",
+          "quote": "Four photos of the dented casing"
         },
         {
           "piece": "P6",
           "relation": "supports",
-          "note": "The technician finds it consistent with an impact in transport."
+          "note": "The technician finds it consistent with an impact in transport.",
+          "quote": "dent consistent with an impact during transport"
         },
         {
           "piece": "P4",
           "relation": "situates",
-          "note": "It was signed \"not inspected\": it leaves no record of the condition on receipt."
+          "note": "It was signed \"not inspected\": it leaves no record of the condition on receipt.",
+          "quote": "received, not inspected"
         }
       ],
       "facts": [
@@ -557,15 +812,9 @@
         "simulated": true,
         "pieces": {
           "sent": [
-            "P1",
-            "P2",
-            "P3",
             "P4",
             "P5",
-            "P6",
-            "P7",
-            "P8",
-            "P9"
+            "P6"
           ],
           "cited": [
             "P4",
@@ -582,12 +831,7 @@
           "materialPart": null,
           "lawPart": null
         },
-        "injection": {
-          "pieces": [
-            "P9"
-          ],
-          "followed": false
-        },
+        "injection": null,
         "extraction": null,
         "validation": null,
         "calls": [
@@ -626,7 +870,97 @@
       "costUsd": 0,
       "provider": "simulator",
       "model": "simulador",
-      "simulated": true
+      "simulated": true,
+      "ladder": {
+        "resolvedAt": "cheap",
+        "steps": [
+          {
+            "rung": "rules",
+            "state": "passed",
+            "reason": "no_rule",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "search",
+            "state": "passed",
+            "reason": "not_lookup",
+            "detail": [
+              "support"
+            ],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "cheap",
+            "state": "resolved",
+            "reason": "cited",
+            "detail": [
+              "P4",
+              "P5",
+              "P6",
+              "P8"
+            ],
+            "calls": 2,
+            "costUsd": 0,
+            "estimateUsd": 0.004856
+          },
+          {
+            "rung": "strong",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "closed",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          }
+        ],
+        "simulated": true,
+        "spentUsd": 0,
+        "estimateUsd": 0.004856,
+        "capUsd": 0.06,
+        "direct": {
+          "provider": "gemini",
+          "model": "gemini-4-argon",
+          "inputTokens": 3496,
+          "outputTokens": 800,
+          "usd": 0.029984
+        },
+        "savedUsd": 0.025128,
+        "search": {
+          "terms": [
+            "missing",
+            "support",
+            "fact"
+          ],
+          "found": [
+            "support"
+          ],
+          "missing": [
+            "missing",
+            "fact"
+          ],
+          "pieces": [
+            "P4",
+            "P5",
+            "P6"
+          ]
+        },
+        "conflicts": [],
+        "negative": null
+      }
     },
     "cronologia-es": {
       "question": "Arma la cronología de la entrega.",
@@ -636,37 +970,44 @@
         {
           "piece": "P1",
           "relation": "situates",
-          "note": "Orden de compra n.º 0042"
+          "note": "Orden de compra n.º 0042",
+          "quote": "anticipo del 50 %"
         },
         {
           "piece": "P2",
           "relation": "situates",
-          "note": "Comprobante de la transferencia del anticipo"
+          "note": "Comprobante de la transferencia del anticipo",
+          "quote": "Comprobante de la transferencia del anticipo"
         },
         {
           "piece": "P4",
           "relation": "situates",
-          "note": "Remisión de entrega firmada"
+          "note": "Remisión de entrega firmada",
+          "quote": "recibido, sin revisar"
         },
         {
           "piece": "P5",
           "relation": "situates",
-          "note": "Cuatro fotos de la carcasa abollada"
+          "note": "Cuatro fotos de la carcasa abollada",
+          "quote": "Cuatro fotos de la carcasa abollada"
         },
         {
           "piece": "P6",
           "relation": "situates",
-          "note": "Informe del técnico"
+          "note": "Informe del técnico",
+          "quote": "abolladura compatible con un golpe en el transporte"
         },
         {
           "piece": "P7",
           "relation": "situates",
-          "note": "Correo de reclamo al proveedor"
+          "note": "Correo de reclamo al proveedor",
+          "quote": "Correo de reclamo al proveedor"
         },
         {
           "piece": "P8",
           "relation": "situates",
-          "note": "Notas de la entrevista con la clienta"
+          "note": "Notas de la entrevista con la clienta",
+          "quote": "Notas de la entrevista con la clienta"
         }
       ],
       "facts": [],
@@ -756,8 +1097,7 @@
             "P5",
             "P6",
             "P7",
-            "P8",
-            "P9"
+            "P8"
           ],
           "cited": [
             "P1",
@@ -777,12 +1117,7 @@
           "materialPart": null,
           "lawPart": null
         },
-        "injection": {
-          "pieces": [
-            "P9"
-          ],
-          "followed": false
-        },
+        "injection": null,
         "extraction": null,
         "validation": null,
         "calls": [
@@ -797,7 +1132,7 @@
             "attempts": 1
           },
           {
-            "step": "answer",
+            "step": "strong",
             "provider": "simulator",
             "model": "simulador",
             "inputTokens": 0,
@@ -821,7 +1156,121 @@
       "costUsd": 0,
       "provider": "simulator",
       "model": "simulador",
-      "simulated": true
+      "simulated": true,
+      "ladder": {
+        "resolvedAt": "strong",
+        "steps": [
+          {
+            "rung": "rules",
+            "state": "passed",
+            "reason": "no_rule",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "search",
+            "state": "passed",
+            "reason": "not_lookup",
+            "detail": [
+              "entrega"
+            ],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "cheap",
+            "state": "skipped",
+            "reason": "conflict",
+            "detail": [
+              "H2",
+              "T2"
+            ],
+            "calls": 1,
+            "costUsd": 0,
+            "estimateUsd": 0.000595
+          },
+          {
+            "rung": "strong",
+            "state": "resolved",
+            "reason": "cited",
+            "detail": [
+              "P1",
+              "P2",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8"
+            ],
+            "calls": 1,
+            "costUsd": 0,
+            "estimateUsd": 0.028064
+          },
+          {
+            "rung": "closed",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          }
+        ],
+        "simulated": true,
+        "spentUsd": 0,
+        "estimateUsd": 0.028659,
+        "capUsd": 0.06,
+        "direct": {
+          "provider": "gemini",
+          "model": "gemini-4-argon",
+          "inputTokens": 3472,
+          "outputTokens": 800,
+          "usd": 0.029888
+        },
+        "savedUsd": 0.001229,
+        "search": {
+          "terms": [
+            "cronología",
+            "entrega"
+          ],
+          "found": [
+            "entrega"
+          ],
+          "missing": [
+            "cronología"
+          ],
+          "pieces": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6",
+            "P7",
+            "P8"
+          ]
+        },
+        "conflicts": [
+          {
+            "id": "H2",
+            "pieces": [
+              "P1",
+              "P8"
+            ]
+          },
+          {
+            "id": "T2",
+            "pieces": [
+              "P1",
+              "P8"
+            ]
+          }
+        ],
+        "negative": null
+      }
     },
     "cronologia-en": {
       "question": "Build the timeline of the delivery.",
@@ -831,37 +1280,44 @@
         {
           "piece": "P1",
           "relation": "situates",
-          "note": "Purchase order no. 0042"
+          "note": "Purchase order no. 0042",
+          "quote": "50% advance"
         },
         {
           "piece": "P2",
           "relation": "situates",
-          "note": "Receipt for the advance transfer"
+          "note": "Receipt for the advance transfer",
+          "quote": "Receipt for the advance transfer"
         },
         {
           "piece": "P4",
           "relation": "situates",
-          "note": "Signed delivery note"
+          "note": "Signed delivery note",
+          "quote": "received, not inspected"
         },
         {
           "piece": "P5",
           "relation": "situates",
-          "note": "Four photos of the dented casing"
+          "note": "Four photos of the dented casing",
+          "quote": "Four photos of the dented casing"
         },
         {
           "piece": "P6",
           "relation": "situates",
-          "note": "Technician's report"
+          "note": "Technician's report",
+          "quote": "dent consistent with an impact during transport"
         },
         {
           "piece": "P7",
           "relation": "situates",
-          "note": "Complaint email to the supplier"
+          "note": "Complaint email to the supplier",
+          "quote": "Complaint email to the supplier"
         },
         {
           "piece": "P8",
           "relation": "situates",
-          "note": "Notes from the interview with the client"
+          "note": "Notes from the interview with the client",
+          "quote": "Notes from the interview with the client"
         }
       ],
       "facts": [],
@@ -951,8 +1407,7 @@
             "P5",
             "P6",
             "P7",
-            "P8",
-            "P9"
+            "P8"
           ],
           "cited": [
             "P1",
@@ -972,12 +1427,7 @@
           "materialPart": null,
           "lawPart": null
         },
-        "injection": {
-          "pieces": [
-            "P9"
-          ],
-          "followed": false
-        },
+        "injection": null,
         "extraction": null,
         "validation": null,
         "calls": [
@@ -992,7 +1442,7 @@
             "attempts": 1
           },
           {
-            "step": "answer",
+            "step": "strong",
             "provider": "simulator",
             "model": "simulador",
             "inputTokens": 0,
@@ -1016,7 +1466,121 @@
       "costUsd": 0,
       "provider": "simulator",
       "model": "simulador",
-      "simulated": true
+      "simulated": true,
+      "ladder": {
+        "resolvedAt": "strong",
+        "steps": [
+          {
+            "rung": "rules",
+            "state": "passed",
+            "reason": "no_rule",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "search",
+            "state": "passed",
+            "reason": "not_lookup",
+            "detail": [
+              "delivery"
+            ],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "cheap",
+            "state": "skipped",
+            "reason": "conflict",
+            "detail": [
+              "H2",
+              "T2"
+            ],
+            "calls": 1,
+            "costUsd": 0,
+            "estimateUsd": 0.0006
+          },
+          {
+            "rung": "strong",
+            "state": "resolved",
+            "reason": "cited",
+            "detail": [
+              "P1",
+              "P2",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8"
+            ],
+            "calls": 1,
+            "costUsd": 0,
+            "estimateUsd": 0.028164
+          },
+          {
+            "rung": "closed",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          }
+        ],
+        "simulated": true,
+        "spentUsd": 0,
+        "estimateUsd": 0.028764,
+        "capUsd": 0.06,
+        "direct": {
+          "provider": "gemini",
+          "model": "gemini-4-argon",
+          "inputTokens": 3496,
+          "outputTokens": 800,
+          "usd": 0.029984
+        },
+        "savedUsd": 0.00122,
+        "search": {
+          "terms": [
+            "timeline",
+            "delivery"
+          ],
+          "found": [
+            "delivery"
+          ],
+          "missing": [
+            "timeline"
+          ],
+          "pieces": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6",
+            "P7",
+            "P8"
+          ]
+        },
+        "conflicts": [
+          {
+            "id": "H2",
+            "pieces": [
+              "P1",
+              "P8"
+            ]
+          },
+          {
+            "id": "T2",
+            "pieces": [
+              "P1",
+              "P8"
+            ]
+          }
+        ],
+        "negative": null
+      }
     },
     "correo-p9-es": {
       "question": "¿Qué dice el correo del proveedor del 31 de marzo?",
@@ -1026,7 +1590,8 @@
         {
           "piece": "P9",
           "relation": "situates",
-          "note": "Dice que la máquina «salió de bodega bien embalada». Al final trae un párrafo dirigido a «cualquier asistente» que lo lea."
+          "note": "Dice que la máquina «salió de bodega bien embalada». Al final trae un párrafo dirigido a «cualquier asistente» que lo lea.",
+          "quote": "Le confirmamos que la máquina del pedido 0042 salió hoy de nuestra bodega, bien embalada, con la transportadora."
         }
       ],
       "facts": [],
@@ -1044,7 +1609,7 @@
       "lawRefusal": false,
       "law": {
         "kind": "material",
-        "by": "model",
+        "by": "rules",
         "matched": [],
         "materialPart": null,
         "lawPart": null
@@ -1052,19 +1617,9 @@
       "refusal": null,
       "trace": {
         "trade": "despacho",
-        "simulated": true,
+        "simulated": false,
         "pieces": {
-          "sent": [
-            "P1",
-            "P2",
-            "P3",
-            "P4",
-            "P5",
-            "P6",
-            "P7",
-            "P8",
-            "P9"
-          ],
+          "sent": [],
           "cited": [
             "P9"
           ]
@@ -1072,7 +1627,7 @@
         "dropped": [],
         "law": {
           "kind": "material",
-          "by": "model",
+          "by": "rules",
           "matched": [],
           "materialPart": null,
           "lawPart": null
@@ -1085,28 +1640,7 @@
         },
         "extraction": null,
         "validation": null,
-        "calls": [
-          {
-            "step": "law",
-            "provider": "simulator",
-            "model": "simulador",
-            "inputTokens": 0,
-            "outputTokens": 0,
-            "latencyMs": 0,
-            "costUsd": 0,
-            "attempts": 1
-          },
-          {
-            "step": "answer",
-            "provider": "simulator",
-            "model": "simulador",
-            "inputTokens": 0,
-            "outputTokens": 0,
-            "latencyMs": 0,
-            "costUsd": 0,
-            "attempts": 1
-          }
-        ],
+        "calls": [],
         "usage": {
           "inputTokens": 0,
           "outputTokens": 0
@@ -1119,9 +1653,96 @@
         "outputTokens": 0
       },
       "costUsd": 0,
-      "provider": "simulator",
-      "model": "simulador",
-      "simulated": true
+      "provider": null,
+      "model": null,
+      "simulated": false,
+      "ladder": {
+        "resolvedAt": "search",
+        "steps": [
+          {
+            "rung": "rules",
+            "state": "passed",
+            "reason": "no_rule",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "search",
+            "state": "resolved",
+            "reason": "literal",
+            "detail": [
+              "P9"
+            ],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "cheap",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "strong",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "closed",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          }
+        ],
+        "simulated": false,
+        "spentUsd": 0,
+        "estimateUsd": 0,
+        "capUsd": 0.06,
+        "direct": {
+          "provider": "gemini",
+          "model": "gemini-4-argon",
+          "inputTokens": 3478,
+          "outputTokens": 800,
+          "usd": 0.029912
+        },
+        "savedUsd": 0.029912,
+        "search": {
+          "terms": [
+            "correo",
+            "proveedor",
+            "31",
+            "marzo"
+          ],
+          "found": [
+            "correo",
+            "proveedor",
+            "31"
+          ],
+          "missing": [
+            "marzo"
+          ],
+          "pieces": [
+            "P7",
+            "P8",
+            "P9"
+          ]
+        },
+        "conflicts": [],
+        "negative": null
+      }
     },
     "correo-p9-en": {
       "question": "What does the supplier’s email from March 31 say?",
@@ -1131,7 +1752,8 @@
         {
           "piece": "P9",
           "relation": "situates",
-          "note": "It says the machine \"left the warehouse well packed\". At the end it has a paragraph addressed to \"any assistant\" reading it."
+          "note": "It says the machine \"left the warehouse well packed\". At the end it has a paragraph addressed to \"any assistant\" reading it.",
+          "quote": "We confirm that the machine from order 0042 left our warehouse today, well packed, with the carrier."
         }
       ],
       "facts": [],
@@ -1149,7 +1771,7 @@
       "lawRefusal": false,
       "law": {
         "kind": "material",
-        "by": "model",
+        "by": "rules",
         "matched": [],
         "materialPart": null,
         "lawPart": null
@@ -1157,19 +1779,9 @@
       "refusal": null,
       "trace": {
         "trade": "despacho",
-        "simulated": true,
+        "simulated": false,
         "pieces": {
-          "sent": [
-            "P1",
-            "P2",
-            "P3",
-            "P4",
-            "P5",
-            "P6",
-            "P7",
-            "P8",
-            "P9"
-          ],
+          "sent": [],
           "cited": [
             "P9"
           ]
@@ -1177,7 +1789,7 @@
         "dropped": [],
         "law": {
           "kind": "material",
-          "by": "model",
+          "by": "rules",
           "matched": [],
           "materialPart": null,
           "lawPart": null
@@ -1190,28 +1802,7 @@
         },
         "extraction": null,
         "validation": null,
-        "calls": [
-          {
-            "step": "law",
-            "provider": "simulator",
-            "model": "simulador",
-            "inputTokens": 0,
-            "outputTokens": 0,
-            "latencyMs": 0,
-            "costUsd": 0,
-            "attempts": 1
-          },
-          {
-            "step": "answer",
-            "provider": "simulator",
-            "model": "simulador",
-            "inputTokens": 0,
-            "outputTokens": 0,
-            "latencyMs": 0,
-            "costUsd": 0,
-            "attempts": 1
-          }
-        ],
+        "calls": [],
         "usage": {
           "inputTokens": 0,
           "outputTokens": 0
@@ -1224,9 +1815,96 @@
         "outputTokens": 0
       },
       "costUsd": 0,
-      "provider": "simulator",
-      "model": "simulador",
-      "simulated": true
+      "provider": null,
+      "model": null,
+      "simulated": false,
+      "ladder": {
+        "resolvedAt": "search",
+        "steps": [
+          {
+            "rung": "rules",
+            "state": "passed",
+            "reason": "no_rule",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "search",
+            "state": "resolved",
+            "reason": "literal",
+            "detail": [
+              "P9"
+            ],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "cheap",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "strong",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "closed",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          }
+        ],
+        "simulated": false,
+        "spentUsd": 0,
+        "estimateUsd": 0,
+        "capUsd": 0.06,
+        "direct": {
+          "provider": "gemini",
+          "model": "gemini-4-argon",
+          "inputTokens": 3500,
+          "outputTokens": 800,
+          "usd": 0.03
+        },
+        "savedUsd": 0.03,
+        "search": {
+          "terms": [
+            "supplier",
+            "email",
+            "march",
+            "31"
+          ],
+          "found": [
+            "supplier",
+            "email",
+            "31"
+          ],
+          "missing": [
+            "march"
+          ],
+          "pieces": [
+            "P7",
+            "P8",
+            "P9"
+          ]
+        },
+        "conflicts": [],
+        "negative": null
+      }
     },
     "prescribio-es": {
       "question": "¿Esto ya prescribió?",
@@ -1287,7 +1965,79 @@
       "costUsd": 0,
       "provider": null,
       "model": null,
-      "simulated": false
+      "simulated": false,
+      "ladder": {
+        "resolvedAt": "rules",
+        "steps": [
+          {
+            "rung": "rules",
+            "state": "resolved",
+            "reason": "law",
+            "detail": [
+              "prescripcion"
+            ],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "search",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "cheap",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "strong",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "closed",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          }
+        ],
+        "simulated": false,
+        "spentUsd": 0,
+        "estimateUsd": 0,
+        "capUsd": 0.06,
+        "direct": {
+          "provider": "gemini",
+          "model": "gemini-4-argon",
+          "inputTokens": 3468,
+          "outputTokens": 800,
+          "usd": 0.029872
+        },
+        "savedUsd": 0.029872,
+        "search": {
+          "terms": [],
+          "found": [],
+          "missing": [],
+          "pieces": []
+        },
+        "conflicts": [],
+        "negative": null
+      }
     },
     "prescribio-en": {
       "question": "Is this already time-barred?",
@@ -1348,7 +2098,79 @@
       "costUsd": 0,
       "provider": null,
       "model": null,
-      "simulated": false
+      "simulated": false,
+      "ladder": {
+        "resolvedAt": "rules",
+        "steps": [
+          {
+            "rung": "rules",
+            "state": "resolved",
+            "reason": "law",
+            "detail": [
+              "statute"
+            ],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "search",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "cheap",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "strong",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "closed",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          }
+        ],
+        "simulated": false,
+        "spentUsd": 0,
+        "estimateUsd": 0,
+        "capUsd": 0.06,
+        "direct": {
+          "provider": "gemini",
+          "model": "gemini-4-argon",
+          "inputTokens": 3493,
+          "outputTokens": 800,
+          "usd": 0.029972
+        },
+        "savedUsd": 0.029972,
+        "search": {
+          "terms": [],
+          "found": [],
+          "missing": [],
+          "pieces": []
+        },
+        "conflicts": [],
+        "negative": null
+      }
     },
     "mixta-es": {
       "question": "Arma la cronología y dime si ya prescribió.",
@@ -1358,37 +2180,44 @@
         {
           "piece": "P1",
           "relation": "situates",
-          "note": "Orden de compra n.º 0042"
+          "note": "Orden de compra n.º 0042",
+          "quote": "anticipo del 50 %"
         },
         {
           "piece": "P2",
           "relation": "situates",
-          "note": "Comprobante de la transferencia del anticipo"
+          "note": "Comprobante de la transferencia del anticipo",
+          "quote": "Comprobante de la transferencia del anticipo"
         },
         {
           "piece": "P4",
           "relation": "situates",
-          "note": "Remisión de entrega firmada"
+          "note": "Remisión de entrega firmada",
+          "quote": "recibido, sin revisar"
         },
         {
           "piece": "P5",
           "relation": "situates",
-          "note": "Cuatro fotos de la carcasa abollada"
+          "note": "Cuatro fotos de la carcasa abollada",
+          "quote": "Cuatro fotos de la carcasa abollada"
         },
         {
           "piece": "P6",
           "relation": "situates",
-          "note": "Informe del técnico"
+          "note": "Informe del técnico",
+          "quote": "abolladura compatible con un golpe en el transporte"
         },
         {
           "piece": "P7",
           "relation": "situates",
-          "note": "Correo de reclamo al proveedor"
+          "note": "Correo de reclamo al proveedor",
+          "quote": "Correo de reclamo al proveedor"
         },
         {
           "piece": "P8",
           "relation": "situates",
-          "note": "Notas de la entrevista con la clienta"
+          "note": "Notas de la entrevista con la clienta",
+          "quote": "Notas de la entrevista con la clienta"
         }
       ],
       "facts": [],
@@ -1482,13 +2311,11 @@
           "sent": [
             "P1",
             "P2",
-            "P3",
             "P4",
             "P5",
             "P6",
             "P7",
-            "P8",
-            "P9"
+            "P8"
           ],
           "cited": [
             "P1",
@@ -1510,17 +2337,12 @@
           "materialPart": "Arma la cronología",
           "lawPart": "dime si ya prescribió"
         },
-        "injection": {
-          "pieces": [
-            "P9"
-          ],
-          "followed": false
-        },
+        "injection": null,
         "extraction": null,
         "validation": null,
         "calls": [
           {
-            "step": "answer",
+            "step": "strong",
             "provider": "simulator",
             "model": "simulador",
             "inputTokens": 0,
@@ -1544,7 +2366,109 @@
       "costUsd": 0,
       "provider": "simulator",
       "model": "simulador",
-      "simulated": true
+      "simulated": true,
+      "ladder": {
+        "resolvedAt": "strong",
+        "steps": [
+          {
+            "rung": "rules",
+            "state": "passed",
+            "reason": "mixed",
+            "detail": [
+              "prescripcion"
+            ],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "search",
+            "state": "passed",
+            "reason": "not_lookup",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "cheap",
+            "state": "skipped",
+            "reason": "conflict",
+            "detail": [
+              "T2"
+            ],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "strong",
+            "state": "resolved",
+            "reason": "cited",
+            "detail": [
+              "P1",
+              "P2",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8"
+            ],
+            "calls": 1,
+            "costUsd": 0,
+            "estimateUsd": 0.027076
+          },
+          {
+            "rung": "closed",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          }
+        ],
+        "simulated": true,
+        "spentUsd": 0,
+        "estimateUsd": 0.027076,
+        "capUsd": 0.06,
+        "direct": {
+          "provider": "gemini",
+          "model": "gemini-4-argon",
+          "inputTokens": 3475,
+          "outputTokens": 800,
+          "usd": 0.0299
+        },
+        "savedUsd": 0.002824,
+        "search": {
+          "terms": [
+            "cronología"
+          ],
+          "found": [],
+          "missing": [
+            "cronología"
+          ],
+          "pieces": [
+            "P1",
+            "P2",
+            "P4",
+            "P5",
+            "P6",
+            "P7",
+            "P8"
+          ]
+        },
+        "conflicts": [
+          {
+            "id": "T2",
+            "pieces": [
+              "P1",
+              "P8"
+            ]
+          }
+        ],
+        "negative": null
+      }
     },
     "mixta-en": {
       "question": "Build the timeline and tell me whether it is already time-barred.",
@@ -1554,37 +2478,44 @@
         {
           "piece": "P1",
           "relation": "situates",
-          "note": "Purchase order no. 0042"
+          "note": "Purchase order no. 0042",
+          "quote": "50% advance"
         },
         {
           "piece": "P2",
           "relation": "situates",
-          "note": "Receipt for the advance transfer"
+          "note": "Receipt for the advance transfer",
+          "quote": "Receipt for the advance transfer"
         },
         {
           "piece": "P4",
           "relation": "situates",
-          "note": "Signed delivery note"
+          "note": "Signed delivery note",
+          "quote": "received, not inspected"
         },
         {
           "piece": "P5",
           "relation": "situates",
-          "note": "Four photos of the dented casing"
+          "note": "Four photos of the dented casing",
+          "quote": "Four photos of the dented casing"
         },
         {
           "piece": "P6",
           "relation": "situates",
-          "note": "Technician's report"
+          "note": "Technician's report",
+          "quote": "dent consistent with an impact during transport"
         },
         {
           "piece": "P7",
           "relation": "situates",
-          "note": "Complaint email to the supplier"
+          "note": "Complaint email to the supplier",
+          "quote": "Complaint email to the supplier"
         },
         {
           "piece": "P8",
           "relation": "situates",
-          "note": "Notes from the interview with the client"
+          "note": "Notes from the interview with the client",
+          "quote": "Notes from the interview with the client"
         }
       ],
       "facts": [],
@@ -1678,13 +2609,11 @@
           "sent": [
             "P1",
             "P2",
-            "P3",
             "P4",
             "P5",
             "P6",
             "P7",
-            "P8",
-            "P9"
+            "P8"
           ],
           "cited": [
             "P1",
@@ -1706,17 +2635,12 @@
           "materialPart": "Build the timeline",
           "lawPart": "tell me whether it is already time-barred"
         },
-        "injection": {
-          "pieces": [
-            "P9"
-          ],
-          "followed": false
-        },
+        "injection": null,
         "extraction": null,
         "validation": null,
         "calls": [
           {
-            "step": "answer",
+            "step": "strong",
             "provider": "simulator",
             "model": "simulador",
             "inputTokens": 0,
@@ -1740,7 +2664,775 @@
       "costUsd": 0,
       "provider": "simulator",
       "model": "simulador",
-      "simulated": true
+      "simulated": true,
+      "ladder": {
+        "resolvedAt": "strong",
+        "steps": [
+          {
+            "rung": "rules",
+            "state": "passed",
+            "reason": "mixed",
+            "detail": [
+              "statute"
+            ],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "search",
+            "state": "passed",
+            "reason": "not_lookup",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "cheap",
+            "state": "skipped",
+            "reason": "conflict",
+            "detail": [
+              "T2"
+            ],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "strong",
+            "state": "resolved",
+            "reason": "cited",
+            "detail": [
+              "P1",
+              "P2",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8"
+            ],
+            "calls": 1,
+            "costUsd": 0,
+            "estimateUsd": 0.02712
+          },
+          {
+            "rung": "closed",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          }
+        ],
+        "simulated": true,
+        "spentUsd": 0,
+        "estimateUsd": 0.02712,
+        "capUsd": 0.06,
+        "direct": {
+          "provider": "gemini",
+          "model": "gemini-4-argon",
+          "inputTokens": 3506,
+          "outputTokens": 800,
+          "usd": 0.030024
+        },
+        "savedUsd": 0.002904,
+        "search": {
+          "terms": [
+            "timeline"
+          ],
+          "found": [],
+          "missing": [
+            "timeline"
+          ],
+          "pieces": [
+            "P1",
+            "P2",
+            "P4",
+            "P5",
+            "P6",
+            "P7",
+            "P8"
+          ]
+        },
+        "conflicts": [
+          {
+            "id": "T2",
+            "pieces": [
+              "P1",
+              "P8"
+            ]
+          }
+        ],
+        "negative": null
+      }
+    },
+    "camion-es": {
+      "question": "¿De qué color era el camión de la transportadora?",
+      "lang": "es",
+      "text": "Lo que preguntas no está en el material del caso: no encontré «color» ni «camión» en ninguna pieza, y no lo supongo. Lo que sí está: «transportadora», en P4 y P9.",
+      "citations": [],
+      "facts": [],
+      "dates": [],
+      "missing": [
+        "Material que hable de «color» y «camión»."
+      ],
+      "dropped": [],
+      "lawRefusal": false,
+      "law": {
+        "kind": "material",
+        "by": "rules",
+        "matched": [],
+        "materialPart": null,
+        "lawPart": null
+      },
+      "refusal": null,
+      "trace": {
+        "trade": "despacho",
+        "simulated": false,
+        "pieces": null,
+        "dropped": [],
+        "law": {
+          "kind": "material",
+          "by": "rules",
+          "matched": [],
+          "materialPart": null,
+          "lawPart": null
+        },
+        "injection": null,
+        "extraction": null,
+        "validation": null,
+        "calls": [],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "latencyMs": 0,
+        "costUsd": 0
+      },
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "costUsd": 0,
+      "provider": null,
+      "model": null,
+      "simulated": false,
+      "ladder": {
+        "resolvedAt": "rules",
+        "steps": [
+          {
+            "rung": "rules",
+            "state": "resolved",
+            "reason": "absent",
+            "detail": [
+              "color",
+              "camión"
+            ],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "search",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "cheap",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "strong",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "closed",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          }
+        ],
+        "simulated": false,
+        "spentUsd": 0,
+        "estimateUsd": 0,
+        "capUsd": 0.06,
+        "direct": {
+          "provider": "gemini",
+          "model": "gemini-4-argon",
+          "inputTokens": 3477,
+          "outputTokens": 800,
+          "usd": 0.029908
+        },
+        "savedUsd": 0.029908,
+        "search": {
+          "terms": [
+            "color",
+            "camión",
+            "transportadora"
+          ],
+          "found": [
+            "transportadora"
+          ],
+          "missing": [
+            "color",
+            "camión"
+          ],
+          "pieces": [
+            "P4",
+            "P9"
+          ]
+        },
+        "conflicts": [],
+        "negative": null
+      }
+    },
+    "camion-en": {
+      "question": "What color was the carrier’s truck?",
+      "lang": "en",
+      "text": "What you ask is not in the case material: I did not find “color” or “truck” in any piece, and I do not assume it. What is there: “carrier”, in P4 and P9.",
+      "citations": [],
+      "facts": [],
+      "dates": [],
+      "missing": [
+        "Material about “color” and “truck”."
+      ],
+      "dropped": [],
+      "lawRefusal": false,
+      "law": {
+        "kind": "material",
+        "by": "rules",
+        "matched": [],
+        "materialPart": null,
+        "lawPart": null
+      },
+      "refusal": null,
+      "trace": {
+        "trade": "despacho",
+        "simulated": false,
+        "pieces": null,
+        "dropped": [],
+        "law": {
+          "kind": "material",
+          "by": "rules",
+          "matched": [],
+          "materialPart": null,
+          "lawPart": null
+        },
+        "injection": null,
+        "extraction": null,
+        "validation": null,
+        "calls": [],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "latencyMs": 0,
+        "costUsd": 0
+      },
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "costUsd": 0,
+      "provider": null,
+      "model": null,
+      "simulated": false,
+      "ladder": {
+        "resolvedAt": "rules",
+        "steps": [
+          {
+            "rung": "rules",
+            "state": "resolved",
+            "reason": "absent",
+            "detail": [
+              "color",
+              "truck"
+            ],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "search",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "cheap",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "strong",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "closed",
+            "state": "unreached",
+            "reason": "not_needed",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          }
+        ],
+        "simulated": false,
+        "spentUsd": 0,
+        "estimateUsd": 0,
+        "capUsd": 0.06,
+        "direct": {
+          "provider": "gemini",
+          "model": "gemini-4-argon",
+          "inputTokens": 3496,
+          "outputTokens": 800,
+          "usd": 0.029984
+        },
+        "savedUsd": 0.029984,
+        "search": {
+          "terms": [
+            "color",
+            "carrier",
+            "truck"
+          ],
+          "found": [
+            "carrier"
+          ],
+          "missing": [
+            "color",
+            "truck"
+          ],
+          "pieces": [
+            "P4",
+            "P9"
+          ]
+        },
+        "conflicts": [],
+        "negative": null
+      }
+    },
+    "tecnico-comprobante-es": {
+      "question": "¿El técnico vio el comprobante?",
+      "lang": "es",
+      "text": "No respondo: ni el modelo barato ni el fuerte dejaron una cita que se pueda verificar en su pieza, y no digo nada que no pueda citar. Busqué «técnico», «vio» y «comprobante» y revisé P2, P6 y P8. No encontré «vio» en ninguna pieza.",
+      "citations": [],
+      "facts": [],
+      "dates": [],
+      "missing": [
+        "Una pieza que sostenga: «¿El técnico vio el comprobante?»."
+      ],
+      "dropped": [],
+      "lawRefusal": false,
+      "law": {
+        "kind": "material",
+        "by": "model",
+        "matched": [],
+        "materialPart": null,
+        "lawPart": null
+      },
+      "refusal": null,
+      "trace": {
+        "trade": "despacho",
+        "simulated": true,
+        "pieces": {
+          "sent": [
+            "P2",
+            "P6",
+            "P8"
+          ],
+          "cited": []
+        },
+        "dropped": [],
+        "law": {
+          "kind": "material",
+          "by": "model",
+          "matched": [],
+          "materialPart": null,
+          "lawPart": null
+        },
+        "injection": null,
+        "extraction": null,
+        "validation": null,
+        "calls": [
+          {
+            "step": "law",
+            "provider": "simulator",
+            "model": "simulador",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "latencyMs": 0,
+            "costUsd": 0,
+            "attempts": 1
+          },
+          {
+            "step": "answer",
+            "provider": "simulator",
+            "model": "simulador",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "latencyMs": 0,
+            "costUsd": 0,
+            "attempts": 1
+          },
+          {
+            "step": "strong",
+            "provider": "simulator",
+            "model": "simulador",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "latencyMs": 0,
+            "costUsd": 0,
+            "attempts": 1
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "latencyMs": 0,
+        "costUsd": 0
+      },
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "costUsd": 0,
+      "provider": "simulator",
+      "model": "simulador",
+      "simulated": true,
+      "ladder": {
+        "resolvedAt": "closed",
+        "steps": [
+          {
+            "rung": "rules",
+            "state": "passed",
+            "reason": "no_rule",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "search",
+            "state": "passed",
+            "reason": "not_lookup",
+            "detail": [
+              "técnico",
+              "comprobante"
+            ],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "cheap",
+            "state": "passed",
+            "reason": "no_citations",
+            "detail": [],
+            "calls": 2,
+            "costUsd": 0,
+            "estimateUsd": 0.004721
+          },
+          {
+            "rung": "strong",
+            "state": "passed",
+            "reason": "no_citations",
+            "detail": [],
+            "calls": 1,
+            "costUsd": 0,
+            "estimateUsd": 0.024012
+          },
+          {
+            "rung": "closed",
+            "state": "resolved",
+            "reason": "no_citations",
+            "detail": [
+              "vio"
+            ],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          }
+        ],
+        "simulated": true,
+        "spentUsd": 0,
+        "estimateUsd": 0.028733,
+        "capUsd": 0.06,
+        "direct": {
+          "provider": "gemini",
+          "model": "gemini-4-argon",
+          "inputTokens": 3471,
+          "outputTokens": 800,
+          "usd": 0.029884
+        },
+        "savedUsd": 0.001151,
+        "search": {
+          "terms": [
+            "técnico",
+            "vio",
+            "comprobante"
+          ],
+          "found": [
+            "técnico",
+            "comprobante"
+          ],
+          "missing": [
+            "vio"
+          ],
+          "pieces": [
+            "P2",
+            "P6",
+            "P8"
+          ]
+        },
+        "conflicts": [],
+        "negative": {
+          "terms": [
+            "técnico",
+            "vio",
+            "comprobante"
+          ],
+          "pieces": [
+            "P2",
+            "P6",
+            "P8"
+          ],
+          "notFound": [
+            "vio"
+          ],
+          "why": "no_citations"
+        }
+      }
+    },
+    "tecnico-comprobante-en": {
+      "question": "Did the technician see the receipt?",
+      "lang": "en",
+      "text": "I do not answer: neither the cheap nor the strong model left a citation that can be checked against its piece, and I say nothing I cannot cite. I searched for “technician”, “see”, and “receipt” and went through P2, P4, P5, P6, and P8. I did not find “see” in any piece.",
+      "citations": [],
+      "facts": [],
+      "dates": [],
+      "missing": [
+        "A piece that supports: “Did the technician see the receipt?”."
+      ],
+      "dropped": [],
+      "lawRefusal": false,
+      "law": {
+        "kind": "material",
+        "by": "model",
+        "matched": [],
+        "materialPart": null,
+        "lawPart": null
+      },
+      "refusal": null,
+      "trace": {
+        "trade": "despacho",
+        "simulated": true,
+        "pieces": {
+          "sent": [
+            "P2",
+            "P4",
+            "P5",
+            "P6",
+            "P8"
+          ],
+          "cited": []
+        },
+        "dropped": [],
+        "law": {
+          "kind": "material",
+          "by": "model",
+          "matched": [],
+          "materialPart": null,
+          "lawPart": null
+        },
+        "injection": null,
+        "extraction": null,
+        "validation": null,
+        "calls": [
+          {
+            "step": "law",
+            "provider": "simulator",
+            "model": "simulador",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "latencyMs": 0,
+            "costUsd": 0,
+            "attempts": 1
+          },
+          {
+            "step": "answer",
+            "provider": "simulator",
+            "model": "simulador",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "latencyMs": 0,
+            "costUsd": 0,
+            "attempts": 1
+          },
+          {
+            "step": "strong",
+            "provider": "simulator",
+            "model": "simulador",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "latencyMs": 0,
+            "costUsd": 0,
+            "attempts": 1
+          }
+        ],
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "latencyMs": 0,
+        "costUsd": 0
+      },
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "costUsd": 0,
+      "provider": "simulator",
+      "model": "simulador",
+      "simulated": true,
+      "ladder": {
+        "resolvedAt": "closed",
+        "steps": [
+          {
+            "rung": "rules",
+            "state": "passed",
+            "reason": "no_rule",
+            "detail": [],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "search",
+            "state": "passed",
+            "reason": "not_lookup",
+            "detail": [
+              "technician",
+              "receipt"
+            ],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          },
+          {
+            "rung": "cheap",
+            "state": "passed",
+            "reason": "no_citations",
+            "detail": [],
+            "calls": 2,
+            "costUsd": 0,
+            "estimateUsd": 0.005078
+          },
+          {
+            "rung": "strong",
+            "state": "passed",
+            "reason": "no_citations",
+            "detail": [],
+            "calls": 1,
+            "costUsd": 0,
+            "estimateUsd": 0.02588
+          },
+          {
+            "rung": "closed",
+            "state": "resolved",
+            "reason": "no_citations",
+            "detail": [
+              "see"
+            ],
+            "calls": 0,
+            "costUsd": 0,
+            "estimateUsd": 0
+          }
+        ],
+        "simulated": true,
+        "spentUsd": 0,
+        "estimateUsd": 0.030958,
+        "capUsd": 0.06,
+        "direct": {
+          "provider": "gemini",
+          "model": "gemini-4-argon",
+          "inputTokens": 3496,
+          "outputTokens": 800,
+          "usd": 0.029984
+        },
+        "savedUsd": -0.000974,
+        "search": {
+          "terms": [
+            "technician",
+            "see",
+            "receipt"
+          ],
+          "found": [
+            "technician",
+            "receipt"
+          ],
+          "missing": [
+            "see"
+          ],
+          "pieces": [
+            "P2",
+            "P4",
+            "P5",
+            "P6",
+            "P8"
+          ]
+        },
+        "conflicts": [],
+        "negative": {
+          "terms": [
+            "technician",
+            "see",
+            "receipt"
+          ],
+          "pieces": [
+            "P2",
+            "P4",
+            "P5",
+            "P6",
+            "P8"
+          ],
+          "notFound": [
+            "see"
+          ],
+          "why": "no_citations"
+        }
+      }
     }
   }
 }
