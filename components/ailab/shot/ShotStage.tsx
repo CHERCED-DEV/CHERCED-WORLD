@@ -3,6 +3,8 @@
 import { useId, useRef, useState, type ClipboardEvent, type DragEvent } from 'react'
 import { GeminiConsent } from '@/components/ailab/shell/GeminiConsent'
 import type { LabDemoProps } from '@/components/ailab/shell/types'
+import { DraftPanel } from '@/components/ailab/visor/DraftPanel'
+import { VisorLab } from '@/components/ailab/visor/VisorLab'
 import { Button } from '@/components/ui/Button'
 import { labRepoHref } from '@/content/ailab/catalog'
 import { NEW_PIECE, SHOT_SAMPLE_SRC, uiPiece } from '@/content/ailab/ui-pieces'
@@ -100,6 +102,10 @@ async function prepare(src: string): Promise<Prepared> {
   context.drawImage(image, 0, 0, width, height)
   const preview = canvas.toDataURL('image/jpeg', 0.85)
   return { mimeType: 'image/jpeg', data: preview.slice(preview.indexOf(',') + 1), preview, width, height }
+}
+
+function keepFocus(node: HTMLDivElement | null): void {
+  if (node && (!document.activeElement || document.activeElement === document.body)) node.focus()
 }
 
 function numbered(roots: ShotTreeNode[]): Map<string, number> {
@@ -223,124 +229,129 @@ export default function ShotStage({ lang }: LabDemoProps) {
   )
 
   return (
-    <GeminiConsent lang={lang} sends={copy.sends}>
-      <div className={styles.stage} data-cw-shot-stage="">
-        <div
-          className={styles.drop}
-          onPaste={onPaste}
-          onDragOver={(event) => event.preventDefault()}
-          onDrop={onDrop}
-          tabIndex={0}
-          aria-describedby={`${inputId}-hint`}
-          data-cw-shot-drop=""
-        >
-          <p id={`${inputId}-hint`}>{copy.drop}</p>
-          <div className={styles.row}>
-            <Button variant="glass" size="sm" onClick={() => fileRef.current?.click()} data-cw-shot-pick="">
-              {copy.pick}
-            </Button>
-            <Button variant="ghost" size="sm" onClick={() => void choose(SHOT_SAMPLE_SRC)} data-cw-shot-sample="">
-              {copy.sample}
-            </Button>
-          </div>
-          <input
-            ref={fileRef}
-            id={inputId}
-            type="file"
-            accept={SHOT_MIME_TYPES.join(',')}
-            className="cw-visually-hidden"
-            tabIndex={-1}
-            aria-hidden="true"
-            onChange={(event) => {
-              takeFile(event.target.files?.[0])
-              event.target.value = ''
-            }}
-          />
-        </div>
-
-        {image ? (
-          <div className={styles.preview}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={image.preview} alt={copy.preview} width={image.width} height={image.height} />
-            <Button variant="solid" onClick={() => void analyze()} disabled={pending} data-cw-shot-analyze="">
-              {pending ? copy.working : copy.analyze}
-            </Button>
-          </div>
-        ) : null}
-
-        <p role="status" aria-live="polite" className="cw-visually-hidden">
-          {pending ? copy.working : ''}
-        </p>
-        {error ? <p role="alert">{copy.errors[error]}</p> : null}
-
-        {result ? (
-          <div className={styles.result} data-cw-shot-result="">
-            {simulated ? <p className={styles.note}>{copy.simulated}</p> : null}
-            <p>{result.resumen}</p>
-            <div className={styles.columns}>
-              <section aria-labelledby={`${inputId}-sketch`}>
-                <h4 id={`${inputId}-sketch`}>{copy.sketch}</h4>
-                <svg
-                  className={styles.sketch}
-                  viewBox={`0 0 ${SKETCH_WIDTH} ${sketchHeight}`}
-                  role="img"
-                  aria-label={copy.sketchAlt(result.nodos.length)}
-                  shapeRendering="crispEdges"
-                  data-cw-shot-sketch=""
-                >
-                  <rect width={SKETCH_WIDTH} height={sketchHeight} fill="#050807" />
-                  {result.nodos.map((item) => {
-                    const x = item.caja.x * cellX
-                    const y = item.caja.y * cellY
-                    const fresh = item.pieza === NEW_PIECE
-                    return (
-                      <g key={item.id}>
-                        <rect
-                          x={x + 1}
-                          y={y + 1}
-                          width={Math.max(2, item.caja.an * cellX - 2)}
-                          height={Math.max(2, item.caja.al * cellY - 2)}
-                          fill={fresh ? 'rgba(255,196,0,0.10)' : 'rgba(37,237,158,0.08)'}
-                          stroke={fresh ? '#ffc400' : '#25ed9e'}
-                          strokeWidth={2}
-                          strokeDasharray={fresh ? '4 2' : undefined}
-                        />
-                        <rect x={x + 1} y={y + 1} width={10} height={9} fill={fresh ? '#ffc400' : '#25ed9e'} />
-                        <text x={x + 6} y={y + 8} fontSize={7} fontFamily="monospace" fontWeight={700} textAnchor="middle" fill="#050807">
-                          {order.get(item.id)}
-                        </text>
-                      </g>
-                    )
-                  })}
-                </svg>
-              </section>
-              <section aria-labelledby={`${inputId}-tree`}>
-                <h4 id={`${inputId}-tree`}>{copy.tree}</h4>
-                {branch(roots)}
-              </section>
-            </div>
-            <section aria-labelledby={`${inputId}-gaps`}>
-              <h4 id={`${inputId}-gaps`}>{copy.gaps}</h4>
-              {result.huecos.length ? (
-                <ul className={styles.gaps} data-cw-shot-gaps="">
-                  {result.huecos.map((gap, index) => (
-                    <li key={index}>
-                      <strong>{gap.que}.</strong> {gap.por_que}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p>{copy.noGaps}</p>
-              )}
-            </section>
+    <div className={styles.host}>
+      <GeminiConsent lang={lang} sends={copy.sends}>
+        <div className={styles.stage} data-cw-shot-stage="">
+          <div
+            ref={keepFocus}
+            className={styles.drop}
+            onPaste={onPaste}
+            onDragOver={(event) => event.preventDefault()}
+            onDrop={onDrop}
+            tabIndex={0}
+            aria-describedby={`${inputId}-hint`}
+            data-cw-shot-drop=""
+          >
+            <p id={`${inputId}-hint`}>{copy.drop}</p>
             <div className={styles.row}>
-              <Button variant="ghost" size="sm" onClick={download} data-cw-shot-json="">
-                {copy.json}
+              <Button variant="glass" size="sm" onClick={() => fileRef.current?.click()} data-cw-shot-pick="">
+                {copy.pick}
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => void choose(SHOT_SAMPLE_SRC)} data-cw-shot-sample="">
+                {copy.sample}
               </Button>
             </div>
+            <input
+              ref={fileRef}
+              id={inputId}
+              type="file"
+              accept={SHOT_MIME_TYPES.join(',')}
+              className="cw-visually-hidden"
+              tabIndex={-1}
+              aria-hidden="true"
+              onChange={(event) => {
+                takeFile(event.target.files?.[0])
+                event.target.value = ''
+              }}
+            />
           </div>
-        ) : null}
-      </div>
-    </GeminiConsent>
+
+          {image ? (
+            <div className={styles.preview}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={image.preview} alt={copy.preview} width={image.width} height={image.height} />
+              <Button variant="solid" onClick={() => void analyze()} disabled={pending} data-cw-shot-analyze="">
+                {pending ? copy.working : copy.analyze}
+              </Button>
+            </div>
+          ) : null}
+
+          <p role="status" aria-live="polite" className="cw-visually-hidden">
+            {pending ? copy.working : ''}
+          </p>
+          {error ? <p role="alert">{copy.errors[error]}</p> : null}
+
+          {result ? (
+            <div className={styles.result} data-cw-shot-result="">
+              {simulated ? <p className={styles.note}>{copy.simulated}</p> : null}
+              <p>{result.resumen}</p>
+              <div className={styles.columns}>
+                <section aria-labelledby={`${inputId}-sketch`}>
+                  <h4 id={`${inputId}-sketch`}>{copy.sketch}</h4>
+                  <svg
+                    className={styles.sketch}
+                    viewBox={`0 0 ${SKETCH_WIDTH} ${sketchHeight}`}
+                    role="img"
+                    aria-label={copy.sketchAlt(result.nodos.length)}
+                    shapeRendering="crispEdges"
+                    data-cw-shot-sketch=""
+                  >
+                    <rect width={SKETCH_WIDTH} height={sketchHeight} fill="#050807" />
+                    {result.nodos.map((item) => {
+                      const x = item.caja.x * cellX
+                      const y = item.caja.y * cellY
+                      const fresh = item.pieza === NEW_PIECE
+                      return (
+                        <g key={item.id}>
+                          <rect
+                            x={x + 1}
+                            y={y + 1}
+                            width={Math.max(2, item.caja.an * cellX - 2)}
+                            height={Math.max(2, item.caja.al * cellY - 2)}
+                            fill={fresh ? 'rgba(255,196,0,0.10)' : 'rgba(37,237,158,0.08)'}
+                            stroke={fresh ? '#ffc400' : '#25ed9e'}
+                            strokeWidth={2}
+                            strokeDasharray={fresh ? '4 2' : undefined}
+                          />
+                          <rect x={x + 1} y={y + 1} width={10} height={9} fill={fresh ? '#ffc400' : '#25ed9e'} />
+                          <text x={x + 6} y={y + 8} fontSize={7} fontFamily="monospace" fontWeight={700} textAnchor="middle" fill="#050807">
+                            {order.get(item.id)}
+                          </text>
+                        </g>
+                      )
+                    })}
+                  </svg>
+                </section>
+                <section aria-labelledby={`${inputId}-tree`}>
+                  <h4 id={`${inputId}-tree`}>{copy.tree}</h4>
+                  {branch(roots)}
+                </section>
+              </div>
+              <section aria-labelledby={`${inputId}-gaps`}>
+                <h4 id={`${inputId}-gaps`}>{copy.gaps}</h4>
+                {result.huecos.length ? (
+                  <ul className={styles.gaps} data-cw-shot-gaps="">
+                    {result.huecos.map((gap, index) => (
+                      <li key={index}>
+                        <strong>{gap.que}.</strong> {gap.por_que}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>{copy.noGaps}</p>
+                )}
+              </section>
+              <div className={styles.row}>
+                <Button variant="ghost" size="sm" onClick={download} data-cw-shot-json="">
+                  {copy.json}
+                </Button>
+              </div>
+              <DraftPanel lang={lang} result={result} width={image?.width} height={image?.height} />
+            </div>
+          ) : null}
+        </div>
+      </GeminiConsent>
+      <VisorLab lang={lang} />
+    </div>
   )
 }
