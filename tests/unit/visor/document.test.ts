@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { byteLength, VISOR_CSP, VISOR_CSP_META, VISOR_DENIED, VISOR_MAX_BYTES, VISOR_SANDBOX, visorDocument } from '@/lib/ailab/visor/document'
+import { visorView } from '@/lib/ailab/visor/view'
 
 describe('documento del visor (054, FR-5407 y FR-5408)', () => {
   it('la CSP no deja cargar nada de afuera, ni enviar formularios, ni cambiar la base', () => {
@@ -22,6 +23,14 @@ describe('documento del visor (054, FR-5407 y FR-5408)', () => {
     expect(doc).toContain('<title>Borrador &lt;x&gt;</title>')
     expect(doc).toContain('<html lang="es">')
     expect(doc).toContain('<meta name="referrer" content="no-referrer">')
+  })
+
+  it('la vista sanea, envuelve y pesa lo que entra y lo que sale', () => {
+    const view = visorView('<p onclick="x()">ñ</p>', { lang: 'en', title: 'Vista' })
+    expect(view.sanitized.html).toBe('<p>ñ</p>')
+    expect(view.doc).toContain('<body><p>ñ</p></body>')
+    expect(view.inputBytes).toBe(byteLength('<p onclick="x()">ñ</p>'))
+    expect(view.docBytes).toBe(byteLength(view.doc))
   })
 
   it('mide en bytes UTF-8, con un tope de 50 KB', () => {
