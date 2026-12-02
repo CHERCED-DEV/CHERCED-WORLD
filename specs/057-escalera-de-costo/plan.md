@@ -59,9 +59,13 @@ No hay violaciones que justificar.
 | `lib/ai/professions/despacho/quotes.ts` | Texto citable de cada pieza, verificación de fragmentos y el fragmento que usa el simulador |
 | `lib/ai/professions/despacho/ladder-cost.ts` | Estimados por peldaño, reserva para el tope, exclusiones del fuerte y contrafactual directo |
 | `lib/ai/professions/despacho/ladder-copy.ts` | Los textos de las respuestas armadas en el servidor (no está, cita literal, falla cerrada) en ES y EN |
+| `lib/ai/professions/despacho/ladder-schema.ts` | El esquema de la escalera, sus peldaños, estados y motivos |
+| `lib/ai/professions/limits.ts` | `DESPACHO_LADDER_CAP_USD`, el tope por pregunta que leen la escalera, la ficha y el cliente |
 | `lib/ai/professions/despacho/{answer,guard,prompt,schema,simulator}.ts` | `answerDespacho` llama a la escalera; la guarda verifica fragmentos; el prompt del material recortado; el esquema con `quote` y `ladder`; el simulador exporta sus armados |
 | `lib/ai/professions/trace.ts` | La razón `unverified_quote` y el paso `strong` |
-| `components/ailab/professions/DespachoLadder.tsx` | La escalera en la caja de cristal y el contador de la sesión |
+| `components/ailab/professions/DespachoLadder.tsx` | La línea del peldaño, la escalera en la caja de cristal y el contador de la sesión |
+| `components/ailab/professions/ladder-session.ts` | La suma del contador, pura y probada |
+| `components/ailab/professions/ProductSheet.{tsx,module.scss}` | La línea de la escalera en la ficha de Despacho |
 | `components/ailab/professions/{DespachoAgent,ProfessionTrace,ProfessionLive,ProfessionsStage}.tsx` | El peldaño en la respuesta, la cita con su fragmento, la escalera dentro de la caja, el contador y el texto de costo en vivo |
 | `components/ailab/professions/Professions.module.scss` | Los estilos de la escalera |
 | `content/ailab/professions/despacho/{suggested.ts,pregenerated.json}` | Dos sugeridas más y los pregenerados con la escalera |
@@ -80,8 +84,11 @@ Van en commits `base(057):` aparte, para que el integrador las revise solas:
 2. `content/i18n/{es,en}/ailab.json`: `ailab.o1.privacy` dice que la pregunta propia primero la intentan las reglas y la
    búsqueda, sin salir del sitio, y que solo va a un proveedor si hace falta un modelo. El título y el resumen no
    cambian, así que la instrucción de Mini Cherced no crece.
-3. `lib/ai/models.ts`: `TYPICAL_USE.despacho` pasa a la pregunta pagada típica de la escalera (clasificar y redactar
-   con las piezas recuperadas), medida con el prompt real. `O1` sigue apuntando al mismo uso.
+3. `lib/ai/models.ts`: `TYPICAL_USE.despacho` pasa al promedio estimado por pregunta de las ocho sugeridas con la
+   escalera (1.100 + 300 tokens en el barato y 1.000 + 300 en el fuerte), medido con los prompts reales. `O1` sigue
+   apuntando al mismo uso.
+4. `app/api/ailab/professions/despacho/route.ts` (no estaba en el pedido): en vivo, le pasa `assertMonthlyBudget` a la
+   escalera para que lo pida antes de cada peldaño con modelo. Las guardas y los límites de la ruta no cambian.
 
 No se toca el registro de estaciones (`content/ailab/route/index.ts`), ni `lib/ai/providers/**`, ni
 `lib/ai/budget/**`.
@@ -118,6 +125,8 @@ No se toca el registro de estaciones (`content/ailab/route/index.ts`), ni `lib/a
   }
   ```
 - `DespachoCitation.quote`: el fragmento verificado.
+- `DespachoDeps` suma `assertBudget` y `capUsd`, los dos opcionales: la firma que usan la ruta, las evals y los
+  pregenerados (`answerDespacho({ question, lang }, { port })`) no cambia.
 - La razón de descarte `unverified_quote` y el paso de traza `strong`.
 
 ## Diseño de la escalera
@@ -156,6 +165,8 @@ No se toca el registro de estaciones (`content/ailab/route/index.ts`), ni `lib/a
 | El contrafactual usa todo el material, como la 049 | Es la solución ingenua real: sin reglas ni recuperación | Es un estimado con salida típica, no una corrida |
 | Gemini como referencia de lo simulado | Es la referencia de los costos del sitio | Con Claude Haiku el barato saldría más barato aún |
 | El contador vive en el estado de la tarjeta | El principio IV no deja usar el almacenamiento del navegador para esto | Se pierde al recargar la página |
+| Tope de 0,06 USD y no de 0,05 | La reserva del fuerte de Claude cubre su modelo de respaldo, más caro, y con la cronología completa pasaba de 0,05 | El peor mes sube de 15 a 18 USD, dentro del techo de 25 |
+| Para la cita literal se prefiere la nota o el cuerpo de la pieza; el título, solo si no hay otra cosa | «¿Qué dice la remisión?» pide lo que dice, no cómo se llama | En piezas que solo traen título, el fragmento es el título |
 
 ## Riesgos y mitigaciones
 

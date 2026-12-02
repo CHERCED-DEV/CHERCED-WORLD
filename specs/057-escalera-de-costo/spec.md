@@ -172,7 +172,7 @@ suma cada pregunta una sola vez.
 - **FR-5713** Peldaño 4: si las piezas recuperadas se contradicen (un hecho con una pieza que lo apoya y otra que lo
   contradice, o una fecha en conflicto), el barato no redacta y la pregunta va al fuerte, que recibe la contradicción
   señalada.
-- **FR-5714** Tope por pregunta: lo gastado más lo reservado por la llamada siguiente no pasa de 0,05 USD (P-5703). El
+- **FR-5714** Tope por pregunta: lo gastado más lo reservado por la llamada siguiente no pasa de 0,06 USD (P-5703). El
   fuerte se pide solo a los proveedores cuyo estimado cabe en lo que queda; si ninguno cabe, no se llama.
 - **FR-5715** En vivo, antes de cada peldaño con modelo, se pide el tope mensual de la 043 con el estimado de ese
   peldaño.
@@ -215,7 +215,7 @@ suma cada pregunta una sola vez.
 - **SC-5705** Las preguntas resueltas en los peldaños 1 y 2 no llaman al puerto.
 - **SC-5706** Sobre las ocho sugeridas, la escalera cuesta, estimada, al menos un 50 % menos que ir directo al modelo
   fuerte.
-- **SC-5707** Ninguna pregunta gasta más de 0,05 USD.
+- **SC-5707** Ninguna pregunta gasta más de 0,06 USD.
 - **SC-5708** La batería de evals de la 049 pasa entera con el simulador, ahora por la escalera.
 - **SC-5709** Ninguna prueba llama a una API real.
 
@@ -252,11 +252,11 @@ fuerte (4 y 20 USD). TRM 3.297. Estimados antes de construir; «Cómo quedó» t
 | Pregunta resuelta en el peldaño 3 (clasificar y redactar con las piezas recuperadas) | ~0,005 | ~16 |
 | Pregunta resuelta en el peldaño 4 | ~0,025 | ~82 |
 | Directo al modelo fuerte con todo el material, una pregunta | ~0,03 | ~99 |
-| Tope por pregunta | 0,05 | 165 |
+| Tope por pregunta | 0,06 | 198 |
 
 - **Topes:** los de la 049 (5 usos por visitante al día entre los dos oficios y 10 en total al día), más el tope por
   pregunta.
-- **Peso en el tope mensual:** en el peor caso, 10 usos al día a 0,05 USD son 15 USD al mes (COP 49.500). El techo de
+- **Peso en el tope mensual:** en el peor caso, 10 usos al día a 0,06 USD son 18 USD al mes (COP 59.346). El techo de
   25 USD de la 043 manda, y cada peldaño con modelo lo pide antes de gastar.
 
 ## Estación en la ruta de 10 minutos
@@ -279,9 +279,126 @@ para mirar el peldaño y el ahorro (P-5708).
 |---|---|---|
 | P-5701 | ¿Qué cuenta como «pregunta que el caso no trae» en el peldaño 1? | Un id que no existe, o menos de la mitad de los términos en todo el caso. Alguna pregunta con sinónimos recibe «no está» con lo más cercano que sí está |
 | P-5702 | ¿El modelo fuerte es `balanced` o `strong`? | `strong`: en Gemini, `balanced` es el mismo flash del peldaño barato |
-| P-5703 | ¿Cuál es el tope por pregunta? | 0,05 USD: cabe un barato y un fuerte de Claude o Gemini; el fuerte de OpenAI queda fuera |
+| P-5703 | ¿Cuál es el tope por pregunta? | 0,06 USD: cabe un barato y un fuerte de Claude o Gemini, con la reserva del modelo de respaldo de Claude; el fuerte de OpenAI queda fuera |
 | P-5704 | ¿Con qué precios se estiman lo simulado y el contrafactual? | Gemini, la referencia del sitio. En vivo, el contrafactual usa el fuerte del proveedor que respondió |
 | P-5705 | ¿Una pregunta en vivo que resuelve un peldaño gratis gasta un uso del día? | Sí, como hoy: el límite cuida el servidor, no solo el gasto |
 | P-5706 | ¿Una pregunta que cruza piezas que se contradicen va directo al fuerte? | Sí: el barato solo la clasifica, para no pagar dos redacciones |
 | P-5707 | ¿Se guarda el contador entre visitas? | No: vive en la página, como pide el principio IV |
 | P-5708 | ¿Cambia la estación de la ruta? | No en esta línea; el integrador decide si suma «mira el peldaño y el ahorro» |
+
+## Cómo quedó (2 de diciembre de 2026)
+
+Construida por la línea L16 en la rama `lane/057-escalera`, desde la etiqueta `041-base-ola5`, con las preguntas
+abiertas en su valor por defecto. La Fase 0 va en tres commits `base(057):` aparte: la ficha de la O1 (flujo, la
+decisión nueva y la privacidad), el uso típico de Despacho y la ruta de Despacho, que ahora le pasa el tope mensual a
+la escalera. Esta última no estaba en el pedido: hizo falta para pedir el tope antes de cada peldaño con modelo.
+
+**La escalera.** `answerDespacho` sube los cinco peldaños y cada respuesta trae su escalera:
+- **Reglas:** las de derecho y caso real de la 049; un `P` o un `H` que no existen; y la cobertura de términos en todo
+  el caso, sin las palabras de ubicar o leer («dice», «aparece», «say»…). Si menos de la mitad aparece, responde «no
+  está en el material» con lo que sí aparece y en qué piezas. Los pedidos de cronología y los que nombran un id que
+  existe no pasan por esa regla.
+- **Búsqueda:** la BM25 de la 049. Si la pregunta pide ubicar o leer y una pieza cubre tres cuartos de los términos, la
+  respuesta es el armado de pieza del simulador de la 049, que es texto del caso, con un fragmento literal por cita.
+  Hasta tres piezas («¿dónde aparece el anticipo?» cita P2 y P1). Si la pregunta nombra la pieza, manda la pieza
+  nombrada.
+- **Barato:** la clasificación de derecho de la 049 y una redacción con el material recortado: los segmentos con al
+  menos el 30 % del puntaje del primero (o solo los ids nombrados), sus piezas, sus hechos y las fechas que salen de
+  esas piezas. Para «¿qué prueba tengo de que llegó golpeada?» viajan P4, P5 y P6, no las nueve.
+- **Fuerte:** la tarea `strong` del puerto, con `estimate`, `exclude` (los proveedores cuya reserva no cabe en lo que
+  queda del tope), `prefer` (el proveedor que respondió el barato) y la contradicción señalada en las instrucciones.
+- **Falla cerrada:** el texto lo arma el servidor; nunca se muestra el borrador de un modelo. Cubre cuatro motivos:
+  - sin cita verificada;
+  - tope por pregunta;
+  - techo del mes (`BudgetExhaustedError`);
+  - proveedores caídos (`ProvidersUnavailableError`), con lo que se alcanzó a gastar en la caja de cristal.
+
+**Las citas verificadas.** El modelo copia en `quote` un fragmento del texto propio de la pieza (título, autor, fecha,
+nota o cuerpo). El servidor lo busca ignorando mayúsculas, tildes, comillas y puntuación, con al menos dos palabras. La
+cita que no lo trae se descarta (`unverified_quote`), y también la frase que nombra una pieza que no existe o cuya única
+cita se descartó. Un peldaño con modelo alcanza si deja una cita verificada. Sin verificador, la guarda de la 049 se
+comporta como antes.
+
+**Decisión propia: el tope es de 0,06 USD, no de 0,05.** La reserva del fuerte de Claude cubre su modelo de respaldo
+(`claude-opus-4-8`, a 5 y 25 USD por millón de tokens), y con la cronología completa pasaba de 0,05: con solo una llave
+de Claude, esa pregunta se habría cerrado por tope. Con 0,06 caben Gemini y Claude, y el fuerte de OpenAI queda fuera.
+
+**Lo que cuesta,** estimado con la tabla de precios y Gemini como referencia (`gemini-3.8-flash` y `gemini-4-argon`),
+TRM 3.297:
+
+| Concepto | USD | COP |
+|---|---|---|
+| Peldaños 1 y 2 | 0 | 0 |
+| Peldaño 3 (clasificar y redactar, unos 2.700 tokens de entrada) | 0,005 | 16 |
+| Peldaño 4 (clasificar y el fuerte; la cronología completa) | 0,025 a 0,029 | 82 a 96 |
+| Peldaño 5, después de intentar los dos modelos | 0,029 a 0,031 | 96 a 102 |
+| Directo al fuerte con todo el material (unos 3.500 + 800 tokens) | 0,030 | 99 |
+| Promedio por pregunta de las ocho sugeridas (el uso típico nuevo) | 0,012 | 39 |
+| Un caso de 4 preguntas, con la escalera / directo al fuerte | 0,05 / 0,12 | 158 / 396 |
+
+Sobre las ocho sugeridas, la escalera cuesta 0,094 USD en español y 0,097 en inglés, frente a 0,239 y 0,240 directo: un
+60 % menos (SC-5706). Por pregunta el ahorro va del 100 % (peldaños 1 y 2) al 4 % (cronología). La sugerida que
+termina en la falla cerrada cuesta en inglés un poco más que ir directo, y la caja de cristal lo dice. Frente a la 049,
+que mandaba todo al barato, un caso cuesta más (0,05 contra 0,03 USD), porque las preguntas que cruzan piezas que se
+contradicen ahora suben al fuerte.
+
+**Las sugeridas.** Ocho por idioma, pregeneradas con el simulador:
+
+| Peldaño | Sugeridas |
+|---|---|
+| 1, reglas | «¿Esto ya prescribió?» y «¿De qué color era el camión de la transportadora?» |
+| 2, búsqueda | «¿Qué dice el correo del proveedor del 31 de marzo?» |
+| 3, barato | La máquina golpeada y lo que falta para H3 |
+| 4, fuerte | La cronología y la mixta, por la fecha en conflicto T2 y el hecho en disputa H2 |
+| 5, falla cerrada | «¿El técnico vio el comprobante?»: los términos están en piezas que nunca se cruzan |
+
+Las respuestas de los peldaños 1 y 2 son iguales en vivo y no se marcan como simuladas.
+
+**La interfaz.** La respuesta dice en qué peldaño se resolvió y cuánto costó frente a ir directo, y cada cita muestra su
+fragmento verificado. Dentro de la caja de cristal, la escalera es una lista ordenada de cinco peldaños, con:
+- su estado y su motivo en texto, y su costo (0 en los gratis, «estimados» si es simulado);
+- el contrafactual con su modelo y sus tokens, el ahorro o el sobrecosto y el tope;
+- las piezas que se contradicen, los términos buscados y la evidencia negativa.
+
+El contador de la sesión suma cada pregunta una vez y dice cuántas fueron simuladas. Vive en el estado de la tarjeta.
+El texto de costo en vivo de Despacho habla de la escalera, y la ficha suma una línea con el tope y el costo directo
+por caso. «Lo que descartó el servidor» ya no dice «todo lo que dijo el modelo existe» cuando no habló ningún modelo.
+
+**Revisión a mano.** En `next dev --webpack` en el puerto 3156, sin llaves y con la base en memoria. Capturas del
+celular a 390×844 en Chromium y WebKit, en español y en inglés:
+- tarjeta cerrada, la respuesta del peldaño 3 y su caja;
+- la cronología con el barato saltado, el correo de P9, el camión y la falla cerrada;
+- el contador, el bloque en vivo y la ficha.
+
+Ninguna desplaza la página a lo ancho y no sale ningún pedido fuera del sitio. El servidor quedó apagado y el puerto
+libre.
+
+**Pruebas que corrí.**
+- `npx vitest run tests/unit/professions`: 13 archivos y 184 pruebas en verde, con `ladder.test.ts` nuevo:
+  - cada peldaño con dobles del puerto;
+  - la cita inventada que se rechaza;
+  - la falla cerrada por citas, tope, techo y proveedores caídos;
+  - el ahorro, las ocho sugeridas contra SC-5701 a SC-5707 y el contador;
+  - `fetch` cortado en cada prueba.
+- Las de la 049 se ajustaron a las citas con fragmento y al material recortado. La batería de evals de la 049 pasa
+  entera con el simulador, ahora por la escalera (SC-5708).
+- Compartidas: `tests/unit/x0`, `tests/unit/p7`, `tests/unit/agent` y `tests/unit/engineering` en verde. Una prueba
+  de `x0/shell` se pasó de 5 s con `next dev` al lado y pasó al repetirla.
+- `npm run lint` y `npm run typecheck` en verde.
+- `tests/e2e/professions.spec.ts` contra `next dev` en `desktop-chromium`, `mobile-chromium` y `no-js`: 12 en verde.
+  Una de escritorio no vio el enlace para entrar en 5 s mientras compilaba la ruta y pasó al repetirla.
+- No corrí ninguna eval ni llamé a un proveedor real. No corrí `next build`: lo corre el integrador.
+
+**Pendiente del integrador.**
+- Revisar los tres commits `base(057):`, en especial el de la ruta, que no estaba en el pedido.
+- Decidir la estación (P-5708). Si suma un paso, la evidencia «oficio-costo» puede citar el ahorro de la escalera.
+
+**Pendiente del autor.**
+- Confirmar o cambiar P-5701 a P-5708. Las que más pesan son:
+  - P-5701: una pregunta de derecho sin palabras del caso, que las reglas no ven («¿me conviene ir a juicio?»), recibe
+    «no está en el material» sin pasar por el clasificador;
+  - P-5703: el tope;
+  - P-5706: la contradicción va directo al fuerte.
+- `gemini-4-argon` sigue pendiente de aprobación en el puerto. Con solo la llave de Gemini, el peldaño 4 lo llama.
+- Correr `npm run evals:professions`, que ahora pasa por la escalera: unos 0,35 USD. Si quiere, regenerar las
+  sugeridas con un proveedor real: unos 0,20 USD.
