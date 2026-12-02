@@ -184,6 +184,19 @@ aprobadas.
   al registro de la ruta con sus textos de evidencia, y los tres MCP nuevos al `README.md`: `/api/mcp/empresa`,
   `/api/mcp/despacho` y `/api/mcp/obra`. Las tres tocaron además `tests/contract/signatures.ts`, por el
   namespace nuevo, y `lib/i18n/config.ts`.
+- **F4, ola 4 de crecimiento (29 de noviembre a 2 de diciembre de 2026), en provisional:** la 052, la 053, la 054 y la
+  055. Cada línea escribió su spec y su Fase 0 en commits `base(05x):`; la sesión principal resolvió los choques al
+  integrar.
+  - **052 (`052-base`):** el namespace `fabrica`, `/asi-se-construye` en el sitemap, el script `fabrica:datos` y un
+    enlace de texto desde `/ingenieria`.
+  - **053 (`053-base`):** la tarjeta A14 y el namespace `pizarra`. La A13 sigue reservada para la fase B de la 051.
+  - **054 (`054-base`):** la ficha de la A8 con su borrador y su visor seguro, sin tarjeta nueva.
+  - **055:** no tocó archivos compartidos del sitio. La sesión principal publicó Cotejo 0.2.0 y 0.3.0 y pasó el sitio
+    a cada versión.
+  - **El shell del AI Lab** ganó una ranura `noscript` por tarjeta (pulido de la 049), que hoy usan la O1, la A8 y la
+    A14.
+  - **La sesión principal** sumó `fabricaStation`, `pizarraStation` y `visorStation` al registro de la ruta, con sus
+    textos de evidencia.
 - **Fase B de la 051, al cerrar P-4105:** E-5101 a E-5108 de su plan:
   - el namespace `kit` y las acciones `mcpKit` y `mcpKitCheck`;
   - `forja-core` por tarball;
