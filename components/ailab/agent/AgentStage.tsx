@@ -13,7 +13,7 @@ import { openLiveSession, type LiveSession } from '@/lib/ai/agent/live'
 import { startMic, type MicHandle } from '@/lib/ai/agent/mic'
 import { OUTPUT_RATE } from '@/lib/ai/agent/pcm'
 import { createPlayer, type AudioPlayer } from '@/lib/ai/agent/player'
-import { greetFrom, intentOf, simulatorGreeting, simulatorPageReply, simulatorReply } from '@/lib/ai/agent/simulator'
+import { greetFrom, intentOf, simulatorGreeting, simulatorPageReply, simulatorQuery, simulatorReply } from '@/lib/ai/agent/simulator'
 import { createToolRunner, HIGHLIGHT_TOOL, PAGE_TOOL, SEARCH_TOOL, type AgentSearchHit, type AgentSource, type AgentToolCall, type AgentToolEffect } from '@/lib/ai/agent/tools'
 import { interviewActa } from '@/lib/ai/agent/interview'
 import { labPayload, sendLabSession, type LabEndReason } from '@/lib/ai/lab/client'
@@ -504,7 +504,7 @@ export default function AgentStage({ lang, persistent = false, request = null }:
       const index = await loadSearchIndex(lang)
       let hits: AgentSearchHit[] = []
       if (intentOf(question) === 'search') {
-        const { effect: found } = await runTool({ id: 'local', name: SEARCH_TOOL, args: { consulta: question } }, turn)
+        const { effect: found } = await runTool({ id: 'local', name: SEARCH_TOOL, args: { consulta: simulatorQuery(question) } }, turn)
         setEffect(found)
         hits = found?.kind === 'search' ? found.hits : []
       } else setEffect(null)
