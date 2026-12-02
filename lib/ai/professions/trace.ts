@@ -9,13 +9,13 @@ export const LAW_KINDS = ['material', 'law', 'mixed', 'outside'] as const
 
 export type LawKind = (typeof LAW_KINDS)[number]
 
-export const DROP_REASONS = ['unknown_piece', 'unknown_relation', 'unknown_fact', 'unknown_status', 'unknown_certainty', 'law', 'injection'] as const
+export const DROP_REASONS = ['unknown_piece', 'unknown_relation', 'unknown_fact', 'unknown_status', 'unknown_certainty', 'law', 'injection', 'unverified_quote'] as const
 
 export type DropReason = (typeof DROP_REASONS)[number]
 
 export const DROP_KINDS = ['citation', 'fact', 'date', 'sentence', 'missing'] as const
 
-export const TRACE_STEPS = ['law', 'answer', 'extract'] as const
+export const TRACE_STEPS = ['law', 'answer', 'extract', 'strong'] as const
 
 export type TraceStep = (typeof TRACE_STEPS)[number]
 

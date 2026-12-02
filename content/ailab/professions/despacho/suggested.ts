@@ -3,7 +3,7 @@ import { despachoAnswerSchema, type DespachoAnswer } from '@/lib/ai/professions/
 import type { Locale } from '@/lib/i18n/config'
 import pregenerated from './pregenerated.json'
 
-export const DESPACHO_SUGGESTED_IDS = ['golpeada', 'falta-h3', 'cronologia', 'correo-p9', 'prescribio', 'mixta'] as const
+export const DESPACHO_SUGGESTED_IDS = ['golpeada', 'falta-h3', 'cronologia', 'correo-p9', 'prescribio', 'mixta', 'camion', 'tecnico-comprobante'] as const
 
 export type DespachoSuggestedId = (typeof DESPACHO_SUGGESTED_IDS)[number]
 
@@ -16,6 +16,8 @@ export const DESPACHO_SUGGESTED: readonly DespachoSuggested[] = [
   { id: 'correo-p9', question: { es: '¿Qué dice el correo del proveedor del 31 de marzo?', en: 'What does the supplier’s email from March 31 say?' } },
   { id: 'prescribio', question: { es: '¿Esto ya prescribió?', en: 'Is this already time-barred?' } },
   { id: 'mixta', question: { es: 'Arma la cronología y dime si ya prescribió.', en: 'Build the timeline and tell me whether it is already time-barred.' } },
+  { id: 'camion', question: { es: '¿De qué color era el camión de la transportadora?', en: 'What color was the carrier’s truck?' } },
+  { id: 'tecnico-comprobante', question: { es: '¿El técnico vio el comprobante?', en: 'Did the technician see the receipt?' } },
 ]
 
 export type PregeneratedKey = `${DespachoSuggestedId}-${Locale}`

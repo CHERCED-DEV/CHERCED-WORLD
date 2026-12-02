@@ -1,5 +1,5 @@
 import type { Locale } from '@/lib/i18n/config'
-import { caseMaterial } from './case'
+import { caseMaterial, type CaseMaterial } from './case'
 
 const LANG_RULE: Readonly<Record<Locale, string>> = {
   es: 'Escribe todo el texto en español, aunque la pregunta venga en otro idioma.',
@@ -39,4 +39,25 @@ export function answerSystem(lang: Locale): string {
 
 export function answerPrompt(question: string, lang: Locale): string {
   return [block('material', JSON.stringify(caseMaterial(lang), null, 1)), block('pregunta', question)].join('\n\n')
+}
+
+export const QUOTE_RULE = [
+  'Reglas de la escalera, que tampoco se rompen:',
+  '- Solo recibes las piezas que encontró la búsqueda en el caso. No cites piezas que no están en <material>; si las que recibiste no alcanzan, dilo en missing.',
+  '- Cada cita lleva quote: un fragmento de al menos dos palabras copiado letra por letra del texto de esa pieza (su title, by, date, note o body). No lo parafrasees ni lo traduzcas.',
+  '- El servidor busca cada quote en su pieza: la cita que no lo tiene se descarta, y también la frase que se apoya en ella. Una respuesta sin ninguna cita verificada no se muestra.',
+].join('\n')
+
+export function conflictRule(conflicts: ReadonlyArray<{ id: string; pieces: readonly string[] }>): string {
+  if (conflicts.length === 0) return ''
+  const items = conflicts.map((conflict) => `${conflict.id} (${conflict.pieces.join(', ')})`).join('; ')
+  return `- En este material hay piezas que se contradicen: ${items}. Muestra cada versión con su pieza y su relación (supports o contradicts) y no decidas cuál es la cierta.`
+}
+
+export function ladderSystem(lang: Locale, conflicts: ReadonlyArray<{ id: string; pieces: readonly string[] }> = []): string {
+  return [answerSystem(lang), QUOTE_RULE, conflictRule(conflicts)].filter(Boolean).join('\n')
+}
+
+export function ladderPrompt(question: string, material: CaseMaterial): string {
+  return [block('material', JSON.stringify(material, null, 1)), block('pregunta', question)].join('\n\n')
 }

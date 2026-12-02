@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { PROFESSION_PIECE_IDS } from '@/content/ailab/professions/despacho/extra-material'
 import { DESPACHO_CERTAINTIES, DESPACHO_FACT_STATUSES, DESPACHO_RELATIONS } from '@/content/ailab/showcases/despacho'
 import { droppedSchema, lawVerdictSchema, LAW_KINDS, professionTraceSchema, TRACE_PROVIDERS } from '../trace'
+import { ladderSchema } from './ladder-schema'
 
 export const QUESTION_MIN = 3
 
@@ -51,6 +52,25 @@ export const despachoModelSchema = z.object({
 
 export type DespachoModelAnswer = z.infer<typeof despachoModelSchema>
 
+export const QUOTE_MAX = 300
+
+export const despachoLadderModelSchema = despachoModelSchema.extend({
+  citations: z
+    .array(
+      z.object({
+        piece: z.string().describe('Id de una pieza del material recibido.'),
+        relation: z.string().describe('Una de: supports, contradicts, situates.'),
+        quote: z.string().describe('Un fragmento copiado letra por letra del texto de esa pieza: su title, by, date, note o body. Sin parafrasear.'),
+        note: z.string().describe('Por qué esa pieza apoya, contradice o sitúa, en una frase.'),
+      }),
+    )
+    .describe('Cada pieza que usaste, con su relación y el fragmento que lo muestra.'),
+})
+
+export type DespachoLadderModelAnswer = z.infer<typeof despachoLadderModelSchema>
+
+export type GuardInput = Omit<DespachoModelAnswer, 'citations'> & { citations: Array<DespachoModelAnswer['citations'][number] & { quote?: string }> }
+
 export const lawClassSchema = z.object({
   kind: z.enum(LAW_KINDS).describe('material, law, mixed u outside.'),
   materialPart: z.string().nullable().describe('En una pregunta mixta, la parte que pide trabajar con el material. Si no es mixta, null.'),
@@ -61,7 +81,7 @@ export type LawClass = z.infer<typeof lawClassSchema>
 
 const pieceId = z.enum(PROFESSION_PIECE_IDS)
 
-export const despachoCitationSchema = z.object({ piece: pieceId, relation: z.enum(DESPACHO_RELATIONS), note: z.string().max(NOTE_MAX + 1) })
+export const despachoCitationSchema = z.object({ piece: pieceId, relation: z.enum(DESPACHO_RELATIONS), note: z.string().max(NOTE_MAX + 1), quote: z.string().max(QUOTE_MAX + 1).optional() })
 
 export const despachoFactSchema = z.object({ id: z.string(), status: z.enum(DESPACHO_FACT_STATUSES), pieces: z.array(pieceId), downgraded: z.boolean() })
 
@@ -87,6 +107,7 @@ export const despachoAnswerSchema = z.object({
   provider: z.enum(TRACE_PROVIDERS).nullable(),
   model: z.string().nullable(),
   simulated: z.boolean(),
+  ladder: ladderSchema,
 })
 
 export type DespachoAnswer = z.infer<typeof despachoAnswerSchema>

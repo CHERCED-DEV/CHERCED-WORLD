@@ -28,9 +28,9 @@ async function simulatedDespacho(): Promise<Record<string, DespachoAnswer>> {
   return out
 }
 
-describe('preguntas sugeridas de Despacho con resultado pregenerado y versionado (FR-4911)', () => {
-  it('seis por idioma, todas con su resultado; las simuladas, iguales a lo que produce hoy el código', async () => {
-    expect(DESPACHO_SUGGESTED).toHaveLength(6)
+describe('preguntas sugeridas de Despacho con resultado pregenerado y versionado (FR-4911, FR-5721)', () => {
+  it('ocho por idioma, todas con su resultado; las simuladas, iguales a lo que produce hoy el código', async () => {
+    expect(DESPACHO_SUGGESTED).toHaveLength(8)
     const path = join(process.cwd(), DESPACHO_PREGENERATED_FILE)
     const fresh = await simulatedDespacho()
     if (WRITE) writeFileSync(path, `${JSON.stringify({ answers: fresh }, null, 2)}\n`)

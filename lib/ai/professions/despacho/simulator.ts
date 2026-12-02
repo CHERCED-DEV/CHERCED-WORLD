@@ -3,7 +3,8 @@ import { DESPACHO_CASE, type DespachoCertainty, type DespachoFact, type Despacho
 import type { Locale } from '@/lib/i18n/config'
 import { fold } from '@/lib/search/text'
 import { contentTerms, hasEmbeddedInstruction, searchSegments } from './case'
-import type { DespachoModelAnswer } from './schema'
+import { bestQuote } from './quotes'
+import type { DespachoLadderModelAnswer, DespachoModelAnswer } from './schema'
 
 type Event = Extract<DespachoTimelineEntry, { kind: 'event' }>
 
@@ -163,7 +164,7 @@ function timelineAnswer(lang: Locale): DespachoModelAnswer {
   }
 }
 
-function pieceAnswer(id: ProfessionPieceId, lang: Locale): DespachoModelAnswer {
+export function pieceAnswer(id: ProfessionPieceId, lang: Locale): DespachoModelAnswer {
   const copy = COPY[lang]
   const piece = professionPiece(id)
   const instruction = hasEmbeddedInstruction(piece, lang)
@@ -187,6 +188,20 @@ function nothing(question: string, lang: Locale): DespachoModelAnswer {
   const copy = COPY[lang]
   const short = question.length > 120 ? `${question.slice(0, 120).trimEnd()}…` : question
   return { text: copy.nothing, citations: [], facts: [], dates: [], missing: [copy.nothingMissing(short)] }
+}
+
+export function withQuotes(answer: DespachoModelAnswer, lang: Locale, hint = ''): DespachoLadderModelAnswer {
+  return {
+    ...answer,
+    citations: answer.citations.map((citation) => ({
+      ...citation,
+      quote: isProfessionPieceId(citation.piece) ? bestQuote(citation.piece, lang, `${hint} ${citation.note}`) : '',
+    })),
+  }
+}
+
+export function simulateLadder(question: string, lang: Locale): DespachoLadderModelAnswer {
+  return withQuotes(simulateDespacho(question, lang), lang)
 }
 
 export function simulateDespacho(question: string, lang: Locale): DespachoModelAnswer {
