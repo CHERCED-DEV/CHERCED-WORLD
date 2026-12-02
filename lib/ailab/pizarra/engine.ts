@@ -1,6 +1,6 @@
 import { agentProgram, type PizarraAction, type PizarraProgram, type PizarraYieldReason } from './agents'
 import { EMPTY_STORE, handlePizarra, pizarraEntry, type PizarraErrorBody, type PizarraResponse, type PizarraStatus, type PizarraStore } from './api'
-import { hasAporte, PIZARRA_AGENTS, type PizarraAgent, type PizarraMode, type PizarraScript } from './model'
+import { hasAporte, PIZARRA_AGENTS, type PizarraAgent, type PizarraAporte, type PizarraMode, type PizarraScript } from './model'
 import { agentSeed, mulberry32 } from './random'
 
 export const PIZARRA_MAX_EVENTS = 600
@@ -21,7 +21,7 @@ export type PizarraHttpEvent = EventBase & {
   aporte?: string
   retry: boolean
   erased: readonly PizarraLoss[]
-  restored: readonly string[]
+  restored: readonly PizarraAporte[]
 }
 
 export type PizarraMergeEvent = EventBase & { kind: 'merge'; aporte: string; onto: number | null; cause: 409 | 412 }
@@ -84,11 +84,11 @@ class Ledger {
   private readonly confirmed = new Map<string, Confirmed>()
   private readonly erasedBy = new Map<string, PizarraAgent>()
 
-  write(before: PizarraStore, after: PizarraStore, card: string, agent: PizarraAgent, aporte: string | undefined): { erased: PizarraLoss[]; restored: string[] } {
+  write(before: PizarraStore, after: PizarraStore, card: string, agent: PizarraAgent, aporte: string | undefined): { erased: PizarraLoss[]; restored: PizarraAporte[] } {
     const previous = pizarraEntry(before, card)?.card.aportes ?? []
     const next = pizarraEntry(after, card)?.card
     const erased: PizarraLoss[] = []
-    const restored: string[] = []
+    const restored: PizarraAporte[] = []
     for (const item of previous) {
       if (next && hasAporte(next, item.id)) continue
       erased.push({ aporte: item.id, autor: item.autor, card, by: agent })
@@ -96,7 +96,7 @@ class Ledger {
     }
     for (const item of next?.aportes ?? []) {
       if (previous.some((known) => known.id === item.id) || !this.erasedBy.has(item.id)) continue
-      restored.push(item.id)
+      restored.push(item)
       this.erasedBy.delete(item.id)
     }
     if (aporte !== undefined && !this.confirmed.has(aporte)) this.confirmed.set(aporte, { autor: agent, card })

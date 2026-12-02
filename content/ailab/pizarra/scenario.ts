@@ -5,11 +5,6 @@ export const PIZARRA_CARDS = ['novedades', 'correcciones', 'riesgos', 'resumen']
 
 export type PizarraCardId = (typeof PIZARRA_CARDS)[number]
 
-export const PIZARRA_RELEASE: Localized = {
-  es: 'Notas de la versión 2.4 de una app de tareas inventada',
-  en: 'Release notes for version 2.4 of a made-up to-do app',
-}
-
 export const PIZARRA_CARD_TITLES: Readonly<Record<PizarraCardId, Localized>> = {
   novedades: { es: 'Novedades', en: 'New features' },
   correcciones: { es: 'Correcciones', en: 'Fixes' },

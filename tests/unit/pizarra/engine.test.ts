@@ -181,7 +181,7 @@ describe('la corrida, paso a paso (FR-5330, FR-5331, FR-5336)', () => {
     const run = runPizarra({ mode: 'lww', seed: 1, script })
     expect(run.events.map(line)).toEqual(['P PUT resumen - 201', 'R GET resumen - 200', 'C PUT resumen - 200 borra resumen-plan', 'R PUT resumen - 200 borra resumen-critica'])
     expect(run.frames[3]!.lost).toEqual([{ aporte: 'resumen-plan', autor: 'planificador', card: 'resumen', by: 'critico' }])
-    expect(run.events[3]).toMatchObject({ restored: ['resumen-plan'] })
+    expect(run.events[3]).toMatchObject({ restored: [{ id: 'resumen-plan', autor: 'planificador' }] })
     expect(run.final.lost).toEqual([{ aporte: 'resumen-critica', autor: 'critico', card: 'resumen', by: 'redactor' }])
     expect(run.final.counters.lost).toBe(1)
   })
