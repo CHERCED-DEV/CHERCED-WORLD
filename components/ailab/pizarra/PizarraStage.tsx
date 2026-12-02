@@ -176,7 +176,7 @@ export function PizarraView({ lang, initialMode = 'lww', initialSeed = PIZARRA_D
                 {agentName(text, agent)}
               </span>
               <span className={styles.agentRole}>{text(`pizarra.role.${agent}` as PizarraCopyKey)}</span>
-              <span className={styles.agentLast} data-cw-pizarra-last="">
+              <span className={styles.agentLast} data-cw-pizarra-last={frame.last[agent]?.kind ?? 'idle'}>
                 {lastAction(frame.last[agent], text)}
               </span>
             </li>

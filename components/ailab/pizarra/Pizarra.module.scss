@@ -255,7 +255,12 @@
 
 .agentLast {
   flex-basis: 100%;
-  font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+  color: var(--cw-fg-muted);
+
+  &[data-cw-pizarra-last='http'] {
+    color: var(--cw-fg);
+    font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+  }
 }
 
 .autor {
@@ -370,7 +375,9 @@
   font-weight: 700;
 
   &[data-cw-pizarra-estado='hecha'] {
-    color: var(--cw-graphic-accent);
+    padding: 0 var(--cw-space-2);
+    border: 1px solid var(--cw-graphic-accent);
+    border-radius: 999px;
   }
 }
 
@@ -470,7 +477,8 @@
   }
 
   &[data-cw-pizarra-entry='merge'] .what {
-    color: var(--cw-graphic-accent);
+    padding-left: var(--cw-space-2);
+    border-left: 2px solid var(--cw-graphic-accent);
   }
 
   &[data-cw-pizarra-entry='yield'] .what {
@@ -533,7 +541,7 @@
 }
 
 .restored {
-  color: var(--cw-graphic-accent);
+  font-weight: 700;
 }
 
 .outcome {
@@ -581,7 +589,10 @@
   }
 
   th[aria-current='true'] {
-    color: var(--cw-graphic-accent);
+    text-decoration: underline;
+    text-decoration-color: var(--cw-graphic-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
   }
 
   td[data-alert] {
