@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "takenAt": "2026-12-02T14:28:32.485Z",
-  "head": "6ed4c82",
+  "takenAt": "2026-12-02T16:58:50.570Z",
+  "head": "83a38c4",
   "cotejo": {
     "version": "0.3.0"
   },
@@ -51,9 +51,9 @@
     ]
   },
   "tests": {
-    "unit": 329,
+    "unit": 347,
     "contract": 1,
-    "e2e": 109,
+    "e2e": 111,
     "tiers": [
       "fast",
       "full",
@@ -1797,6 +1797,92 @@
         "families": {},
         "hash": "4c2ee1f1da1cc103f980cbcd0ebe44b1d529ae236b06ebd066c9a955f81edb83"
       }
+    },
+    {
+      "number": "053",
+      "slug": "pizarra-multiagente",
+      "main": "specs/053-pizarra-multiagente/spec.md",
+      "heading": "053 — Pizarra multiagente con concurrencia optimista",
+      "statusText": "provisional, 29 de noviembre de 2026.",
+      "outcome": true,
+      "wave": 4,
+      "lane": "L12",
+      "cotejo": {
+        "profile": "cherced",
+        "units": 209,
+        "counts": {
+          "error": 0,
+          "warning": 1,
+          "note": 6
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 1,
+            "note": 0
+          },
+          "language": {
+            "error": 0,
+            "warning": 0,
+            "note": 6
+          }
+        },
+        "hash": "62a34fb9948a54a4f485642bbbc7fce35f6c9739631acfaf555788f4062b4ced"
+      }
+    },
+    {
+      "number": "054",
+      "slug": "visor-seguro-de-html",
+      "main": "specs/054-visor-seguro-de-html/spec.md",
+      "heading": "054 — Visor seguro del HTML que genera la IA",
+      "statusText": "provisional, 29 de noviembre de 2026. Se construye con las preguntas abiertas en su valor por defecto, y el",
+      "outcome": true,
+      "wave": 4,
+      "lane": "L14",
+      "cotejo": {
+        "profile": "cherced",
+        "units": 201,
+        "counts": {
+          "error": 0,
+          "warning": 3,
+          "note": 0
+        },
+        "families": {
+          "glossary": {
+            "error": 0,
+            "warning": 3,
+            "note": 0
+          }
+        },
+        "hash": "61582409aab5aa1ed8cd840048877cd81abe1ddc1a3555c00671bda65ad31977"
+      }
+    },
+    {
+      "number": "055",
+      "slug": "cotejo-reglas-de-oficio",
+      "main": "specs/055-cotejo-reglas-de-oficio/spec.md",
+      "heading": "055 — Cotejo 0.3.0: reglas de oficio para specs",
+      "statusText": "provisional, 29 de noviembre de 2026. Se construye con las preguntas abiertas en su valor por defecto, y el",
+      "outcome": true,
+      "wave": 4,
+      "lane": "L13",
+      "cotejo": {
+        "profile": "cherced",
+        "units": 162,
+        "counts": {
+          "error": 0,
+          "warning": 1,
+          "note": 0
+        },
+        "families": {
+          "language": {
+            "error": 0,
+            "warning": 1,
+            "note": 0
+          }
+        },
+        "hash": "fe8cedebbe497908eabd387ef6a8e889ea153838ff4a57054381290826d71c9f"
+      }
     }
   ],
   "events": [
@@ -1952,6 +2038,72 @@
       "name": "041-base-ola4",
       "date": "2026-11-29T08:54:58-05:00",
       "sha": "d24d9fd"
+    },
+    {
+      "kind": "base",
+      "name": "041-base-ola4b",
+      "date": "2026-12-02T07:54:55-05:00",
+      "sha": "2850364"
+    },
+    {
+      "kind": "frozen",
+      "name": "052-base",
+      "date": "2026-12-02T08:01:21-05:00",
+      "sha": "9c65048"
+    },
+    {
+      "kind": "frozen",
+      "name": "053-base",
+      "date": "2026-12-02T08:30:15-05:00",
+      "sha": "77f6cfd"
+    },
+    {
+      "kind": "base",
+      "name": "041-base-ola4c",
+      "date": "2026-12-02T08:50:14-05:00",
+      "sha": "8a8a1fb"
+    },
+    {
+      "kind": "merge",
+      "name": "merge(041): integra la L13 (055, reglas de oficio de Cotejo 0.3.0)",
+      "date": "2026-12-02T08:50:14-05:00",
+      "sha": "8a8a1fb",
+      "lane": "L13",
+      "spec": "055",
+      "title": "reglas de oficio de Cotejo 0.3.0"
+    },
+    {
+      "kind": "frozen",
+      "name": "054-base",
+      "date": "2026-12-02T09:21:21-05:00",
+      "sha": "6af86a6"
+    },
+    {
+      "kind": "merge",
+      "name": "merge(041): integra la L11 (052, así se construye)",
+      "date": "2026-12-02T09:34:18-05:00",
+      "sha": "fad022b",
+      "lane": "L11",
+      "spec": "052",
+      "title": "así se construye"
+    },
+    {
+      "kind": "merge",
+      "name": "merge(041): integra la L12 (053, pizarra multiagente)",
+      "date": "2026-12-02T11:18:33-05:00",
+      "sha": "2896093",
+      "lane": "L12",
+      "spec": "053",
+      "title": "pizarra multiagente"
+    },
+    {
+      "kind": "merge",
+      "name": "merge(041): integra la L14 (054, visor seguro del HTML que genera la IA)",
+      "date": "2026-12-02T11:55:52-05:00",
+      "sha": "1a34ddc",
+      "lane": "L14",
+      "spec": "054",
+      "title": "visor seguro del HTML que genera la IA"
     }
   ],
   "approvals": [
@@ -2044,27 +2196,27 @@
       }
     },
     {
-      "spec": "051",
-      "file": "specs/051-kit-de-prueba-tecnica/spec.md",
-      "line": 5,
+      "spec": "054",
+      "file": "specs/054-visor-seguro-de-html/spec.md",
+      "line": 36,
       "rule": "glossary.undefined-acronym",
       "family": "glossary",
       "severity": "warning",
-      "fragment": "… quieren un arnés que lleve un encargo acotado de la spec al código con pruebas. Depende de la 044 (núcleo MCP, ya …",
-      "term": "MCP",
+      "fragment": "… aterrizaje. Pegarlo tal cual en la página abre la puerta a un XSS por inyección indirecta: el modelo copia un …",
+      "term": "XSS",
       "why": {
-        "es": "El acrónimo MCP se usa 31 veces y no está definido.",
-        "en": "Acronym MCP is used 31 times and is not defined."
+        "es": "El acrónimo XSS se usa 1 veces y no está definido.",
+        "en": "Acronym XSS is used 1 times and is not defined."
       }
     },
     {
-      "spec": "051",
-      "file": "specs/051-kit-de-prueba-tecnica/spec.md",
-      "line": 46,
+      "spec": "055",
+      "file": "specs/055-cotejo-reglas-de-oficio/spec.md",
+      "line": 27,
       "rule": "language.vague",
       "family": "language",
       "severity": "warning",
-      "fragment": "Prueba 4, entrega rápida con IA: la prueba técnica del propio entrevistador, resuelta en vivo dentro de su …",
+      "fragment": "Prueba 4, entrega rápida con IA: un agente que escribe una spec tiende a mezclar el qué con el cómo, a olvidar lo …",
       "term": "rápida",
       "why": {
         "es": "«rápida» es vago: no se puede verificar con una prueba.",
