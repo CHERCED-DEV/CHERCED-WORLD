@@ -1,10 +1,13 @@
+import Link from 'next/link'
 import type { Dashboard } from '@/lib/engineering/dashboard'
+import { FABRICA_PATH } from '@/lib/fabrica/paths'
 import type { Locale } from '@/lib/i18n/config'
 import { t, type Dictionary } from '@/lib/i18n/translate'
 import { BUDGETS_SECTION_ID, BudgetsPanel } from './BudgetsPanel'
 import { DELIVERY_SECTION_ID, DeliveryPanel } from './DeliveryPanel'
 import { DEPLOY_SECTION_ID, DeployStrip } from './DeployStrip'
 import { EVALS_SECTION_ID, EvalsPanel } from './EvalsPanel'
+import { localized } from './links'
 import { SPECS_SECTION_ID, SpecsTable } from './SpecsTable'
 import { SPEND_SECTION_ID } from './spend-config'
 import { SpendSection } from './SpendSection'
@@ -32,6 +35,11 @@ export function EngineeringDashboard({ lang, dict, dashboard, spend }: Props) {
         <h1 className={styles.h1}>{t(dict, 'engineering.title')}</h1>
         <p className={styles.lead}>{t(dict, 'engineering.lead')}</p>
         <p className={styles.muted}>{t(dict, 'engineering.timezone')}</p>
+        <p className={styles.muted}>
+          <Link className={styles.link} href={localized(lang, FABRICA_PATH)} prefetch={false} data-cw-eng-how-built="">
+            {t(dict, 'engineering.howBuilt')}
+          </Link>
+        </p>
       </header>
       <DeployStrip lang={lang} dict={dict} dashboard={dashboard} />
       <SpecsTable lang={lang} dict={dict} dashboard={dashboard} />
