@@ -5,6 +5,7 @@ vi.mock('@/content/posts/registry', async () => {
 })
 
 const { buildSearchIndex } = await import('@/lib/search/build-index')
+const { isLabDoc, isSitePageDoc } = await import('@/lib/search/pages')
 const { catalogText, evidenceCatalog, evidenceOf } = await import('@/lib/ai/match/catalog')
 const { coverageOf, isMatchResult, MATCH_MAX_EVIDENCE, MATCH_MAX_REQUIREMENTS, MATCH_QUESTIONS, MATCH_TEXT_MAX } = await import('@/lib/ai/match/config')
 const { MATCH_OUTPUT_SCHEMA, MatchOutputError, parseModelMatch, sanitizeMatch } = await import('@/lib/ai/match/sanitize')
@@ -23,7 +24,8 @@ describe('catálogo de evidencia (029)', () => {
   it('trae los documentos públicos del índice y una entrada por cada decisión de los casos', () => {
     const ids = catalog.entries.map((entry) => entry.id)
     expect(new Set(ids).size).toBe(ids.length)
-    for (const doc of index.docs.filter((item) => !/\.pdf/i.test(item.url))) expect(ids).toContain(doc.id)
+    for (const doc of index.docs.filter((item) => !/\.pdf/i.test(item.url) && !isLabDoc(item) && !isSitePageDoc(item))) expect(ids).toContain(doc.id)
+    for (const doc of index.docs.filter((item) => isLabDoc(item) || isSitePageDoc(item))) expect(ids, '058: la A6 no los usa como evidencia').not.toContain(doc.id)
     const decisions = catalog.entries.filter((entry) => entry.kind === 'decision')
     expect(decisions).toHaveLength(index.facts.projects.reduce((total, project) => total + project.adrs.length, 0))
     expect(decisions[0]!.id).toMatch(/^decision:[\w-]+-1$/)

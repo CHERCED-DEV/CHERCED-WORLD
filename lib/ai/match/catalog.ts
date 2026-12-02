@@ -1,4 +1,5 @@
 import { isIndexedDoc } from '@/lib/ailab/search/glassbox'
+import { isLabDoc, isSitePageDoc } from '@/lib/search/pages'
 import type { SearchDoc, SearchDocKind, SearchIndex } from '@/lib/search/types'
 import type { MatchEvidence } from './config'
 
@@ -19,8 +20,12 @@ function docEntry(doc: SearchDoc): EvidenceEntry {
   return { id: doc.id, kind: doc.kind, title: doc.title, url: doc.url, text: squash(doc.text, TEXT_MAX[doc.kind]) }
 }
 
+export function evidenceDocs(index: Pick<SearchIndex, 'docs'>): SearchDoc[] {
+  return index.docs.filter((doc) => isIndexedDoc(doc) && !isLabDoc(doc) && !isSitePageDoc(doc))
+}
+
 export function evidenceCatalog(index: SearchIndex): EvidenceCatalog {
-  const entries: EvidenceEntry[] = index.docs.filter(isIndexedDoc).map(docEntry)
+  const entries: EvidenceEntry[] = evidenceDocs(index).map(docEntry)
   for (const project of index.facts.projects) {
     project.adrs.forEach((adr, position) => {
       entries.push({
