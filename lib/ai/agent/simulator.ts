@@ -35,7 +35,7 @@ export function isLabCardRoute(path: string): boolean {
   return LAB_CARD_ROUTE.test(path)
 }
 
-export type SimulatorIntent ='page' | 'whoami' | 'greeting' | 'name' | 'camilo' | 'identity' | 'work' | 'contact' | 'projects' | 'best' | 'search'
+export type SimulatorIntent = 'page' | 'whoami' | 'greeting' | 'name' | 'camilo' | 'identity' | 'work' | 'contact' | 'projects' | 'best' | 'search'
 
 const INTENTS: Array<[Exclude<SimulatorIntent, 'search'>, RegExp]> = [
   ['page', /(esta p[aá]gina|d[oó]nde estoy|qu[eé] hay (aqu[ií]|ac[aá])|this page|where am i|what'?s (on )?here)/i],

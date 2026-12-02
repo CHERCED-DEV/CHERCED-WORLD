@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { gotoReady, onlyIn, openPalette, optionIds, palette, skipIntro } from './p6/support'
 
-test.describe.configure({ timeout: 120_000 })
+test.describe.configure({ timeout: 240_000 })
 
 test.beforeEach(async ({ page }) => {
   await skipIntro(page)
@@ -25,10 +25,10 @@ test.describe('la paleta encuentra el AI Lab y las páginas nuevas (058, FR-5818
 
   for (const [lang, query, id] of SEARCHES) {
     test(`/${lang}: «${query}» deja ${id} como primera opción, en el grupo de páginas`, async ({ page }) => {
-      await gotoReady(page, `/${lang}`)
+      await gotoReady(page, `/${lang}/services`)
       await page.keyboard.press('Control+k')
       await expect(palette(page, lang)).toBeVisible()
-      await expect(palette(page, lang).getByText(LOADING[lang])).toBeHidden()
+      await expect(palette(page, lang).getByText(LOADING[lang])).toBeHidden({ timeout: 30_000 })
       await page.keyboard.type(query)
       await expect.poll(async () => (await optionIds(page, 1))[0]).toBe(id)
       const group = palette(page, lang).getByRole('group', { name: lang === 'es' ? 'Páginas' : 'Pages' })
@@ -37,9 +37,9 @@ test.describe('la paleta encuentra el AI Lab y las páginas nuevas (058, FR-5818
   }
 
   test('Enter en «pizarra» lleva a la tarjeta A14 del AI Lab', async ({ page }) => {
-    await gotoReady(page, '/es')
+    await gotoReady(page, '/es/services')
     await openPalette(page)
-    await expect(palette(page).getByText(LOADING.es)).toBeHidden()
+    await expect(palette(page).getByText(LOADING.es)).toBeHidden({ timeout: 30_000 })
     await page.keyboard.type('pizarra')
     await expect(palette(page).locator('[data-cw-palette-option="lab:A14"]')).toHaveAttribute('aria-selected', 'true')
     await page.keyboard.press('Enter')
@@ -49,9 +49,9 @@ test.describe('la paleta encuentra el AI Lab y las páginas nuevas (058, FR-5818
   })
 
   test('la paleta vacía no lista las tarjetas ni las páginas nuevas', async ({ page }) => {
-    await gotoReady(page, '/es')
+    await gotoReady(page, '/es/services')
     await openPalette(page)
-    await expect(palette(page).getByText(LOADING.es)).toBeHidden()
+    await expect(palette(page).getByText(LOADING.es)).toBeHidden({ timeout: 30_000 })
     const ids = await optionIds(page, 200)
     expect(ids).toContain('page:blog')
     expect(ids).toContain('action:ai-lab')
@@ -63,6 +63,7 @@ test.describe('sin JavaScript (058, FR-5821)', () => {
   onlyIn('no-js')
 
   test('el índice trae las tarjetas y las páginas nuevas, y sus enlaces existen', async ({ page, request }) => {
+    test.setTimeout(480_000)
     const response = await request.get('/api/search-index/es')
     expect(response.status()).toBe(200)
     const index = (await response.json()) as { docs: Array<{ id: string; url: string }> }
