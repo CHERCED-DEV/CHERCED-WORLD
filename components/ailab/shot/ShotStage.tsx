@@ -104,6 +104,10 @@ async function prepare(src: string): Promise<Prepared> {
   return { mimeType: 'image/jpeg', data: preview.slice(preview.indexOf(',') + 1), preview, width, height }
 }
 
+function keepFocus(node: HTMLDivElement | null): void {
+  if (node && (!document.activeElement || document.activeElement === document.body)) node.focus()
+}
+
 function numbered(roots: ShotTreeNode[]): Map<string, number> {
   const order = new Map<string, number>()
   const walk = (list: ShotTreeNode[]) => {
@@ -229,6 +233,7 @@ export default function ShotStage({ lang }: LabDemoProps) {
       <GeminiConsent lang={lang} sends={copy.sends}>
         <div className={styles.stage} data-cw-shot-stage="">
           <div
+            ref={keepFocus}
             className={styles.drop}
             onPaste={onPaste}
             onDragOver={(event) => event.preventDefault()}

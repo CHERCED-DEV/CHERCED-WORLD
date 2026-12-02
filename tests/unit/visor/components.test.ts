@@ -21,10 +21,11 @@ const srcdoc = (html: string) => {
 }
 
 describe('el visor (054, FR-5407)', () => {
-  it('es un iframe con sandbox vacío, el documento por srcdoc y su título', () => {
+  it('es un iframe con sandbox vacío, el documento por srcdoc, su título y fuera del orden de Tab', () => {
     const html = render(createElement(VisorFrame, { doc: '<p>x</p>', title: 'Visor', kind: 'gallery' }))
     expect(html).toMatch(/^<iframe [^>]*sandbox=""/)
     expect(html).toContain('title="Visor"')
+    expect(html).toContain('tabindex="-1"')
     expect(html).toMatch(/referrerpolicy="no-referrer"/i)
     expect(html).toContain('data-cw-visor-frame="gallery"')
     expect(srcdoc(html)).toBe('<p>x</p>')
