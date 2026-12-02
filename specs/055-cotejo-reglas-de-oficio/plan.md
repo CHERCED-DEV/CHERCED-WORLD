@@ -53,6 +53,7 @@ No hay violaciones que justificar.
 | Cotejo | `rules/dictionaries/{es,en}.yml` | Vocabulario nuevo (ver «Contratos») |
 | Cotejo | `packages/core/src/rules/craft.ts` | Las tres reglas, en un módulo propio |
 | Cotejo | `packages/core/src/{ingest,types,rules-data,findings}.ts`, `rules/{context,structure,index}.ts` | Lo que las reglas necesitan del modelo del documento y del contexto |
+| Cotejo | `packages/core/src/parse.ts` y `packages/core/test/rules/data.test.ts` | El arreglo del ítem de lista vacío, con sus pruebas de regresión (salió al medir) |
 | Cotejo | `packages/core/src/default-rules.ts` | Regenerado desde los YAML |
 | Cotejo | `packages/core/test/rules/craft.test.ts` | Casos positivos y negativos en ES y EN |
 | Cotejo | `package.json`, `package-lock.json`, `packages/*/package.json`, `action/package.json`, `packages/core/src/version.ts` | 0.3.0 |
@@ -81,13 +82,15 @@ contexto de reglas.
   | `structure.excludes-required` | `warning` | `fact` | `cherced`, `breve` | `reason` (`missing`, `empty`, `placeholder`), `section` y `detail` |
   | `structure.compound-criterion` | `note` | `signal`, peso 0,6 | todos, y sin perfil | `criterion`, `reason` (`figures`, `results`, `actions`), `first` y `second` |
 
-- **Diccionarios:** listas nuevas `resultVerbs`, `comparators`, `determiners`, `clitics`, `relativeWords`,
-  `conjunctions`, `emptyMarkers` y `fileColumns`. Un diccionario propio sin ellas sigue siendo válido: quedan vacías.
+- **Diccionarios:** nueve listas nuevas: `resultVerbs`, `comparatorsBefore`, `comparatorsAfter`, `determiners`,
+  `preverbs` (clíticos, pronombres y adverbios que van antes del verbo), `relativeWords`, `conjunctions`,
+  `emptyMarkers` y `fileColumns`. Un diccionario propio sin ellas sigue siendo válido: quedan vacías.
 - **Parámetros de las reglas:**
-  - `implementation-detail`: `shellLanguages`, `shellCommands`, `skipSections`, `minFileRows` (2) y las frases de
-    cada tipo en `es.<tipo>` y `en.<tipo>`;
+  - `implementation-detail`: `shellLanguages`, `shellCommands`, `fileExtensions`, `skipSections`, `minFileRows` (2)
+    y las frases de cada tipo en `es.<tipo>` y `en.<tipo>`;
   - `excludes-required`: las frases de cada motivo en `es.<motivo>` y `en.<motivo>`;
-  - `compound-criterion`: `scenarioResults` (`false`), `window` (4) y las frases de cada motivo.
+  - `compound-criterion`: `scenarioResults` (`false`), `window` (4), `thenWords` y las frases del sujeto y de cada
+    motivo.
 - **Modelo del documento:** `DocModel` suma `tables` (encabezado, línea y filas de cada tabla) y `codeBlocks` (línea,
   fin, marca y sección de cada bloque), y cada `Unit` suma `source` (`item`, `paragraph`, `row` o `heading`).
 - **Hallazgos:** `makeFinding` acepta `langVars`, variables propias de cada idioma para los mensajes. La forma del
@@ -121,9 +124,10 @@ contexto de reglas.
 3. Metas: un número que no es etiqueta (ni año, ni versión, ni percentil) con un comparador justo antes o justo
    después. Dos metas con valor o unidad distintos son compuestas.
 4. Resultados: el texto, sin paréntesis, comillas ni código, se parte en «y», «e» o «and». Es compuesto si la parte
-   izquierda tiene un verbo y la derecha empieza una oración: un verbo o un modal, tras negaciones y clíticos, o un
-   determinante seguido de un verbo dentro de `window` palabras, sin pasar por un relativo. En escenarios solo cuenta
-   con `scenarioResults`.
+   izquierda tiene un verbo (que no siga a un determinante) y la derecha empieza una oración: un verbo o un modal,
+   tras negaciones y `preverbs`, o un determinante con un verbo desde la segunda palabra y dentro de `window`, sin
+   pasar por un relativo. La palabra que sigue al determinante es el sustantivo, así «la carga y la exportación
+   tardan» no cuenta. En escenarios solo cuenta con `scenarioResults`.
 5. Las frases de la nota citan las dos partes, recortadas, para que se vea qué partir.
 
 ## Decisiones de diseño

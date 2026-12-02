@@ -139,8 +139,8 @@ portafolio, con los hallazgos contados por regla.
 - **Enumeración:** «aparece con su título, su resumen y su enlace» es una comprobación.
 - **Rango:** «entre 2 y 5 s» es una meta.
 - **Dos «No incluye»:** basta con que uno tenga contenido real.
-- **«No incluye» que solo marca pendiente** («por definir»): ya lo marca la regla de marcadores pendientes, y no sale
-  un segundo hallazgo.
+- **«No incluye» que solo trae un marcador pendiente:** ya lo marca la regla de marcadores pendientes, y no sale un
+  segundo hallazgo.
 
 ## Requisitos
 
@@ -242,8 +242,75 @@ No cambia. La estación de la A11 sigue siendo la de la 047, y sus cifras no deb
 |---|---|---|
 | P-5501 | ¿Severidades? | Las del pedido: `note` para el detalle de implementación y los criterios compuestos, `warning` para «No incluye» |
 | P-5502 | ¿Se revisan las secciones de cierre? | No: «Cómo quedó» y sus equivalentes en inglés se saltan, porque son el acta de lo construido |
-| P-5503 | ¿Dos resultados de una misma acción en un escenario cuentan como compuestos? | No, porque en BDD es una sola conducta con dos efectos. Un parámetro de la regla lo enciende |
+| P-5503 | ¿Dos resultados de una misma acción en un escenario cuentan como compuestos? | No, porque en el desarrollo guiado por comportamiento (BDD) es una sola conducta con dos efectos. Un parámetro de la regla lo enciende |
 | P-5504 | ¿El perfil `speckit` exige «No incluye»? | No, porque su plantilla no lo trae |
 | P-5505 | ¿En qué familia van las reglas? | «Estructura», sin familias nuevas |
 | P-5506 | ¿Se siembran las reglas nuevas en el corpus sintético? | No: el generador usa una sola secuencia aleatoria, y cualquier línea nueva cambia las huellas publicadas |
 | P-5507 | ¿Versión del conjunto de reglas? | 1.1.0, porque suma reglas sin quitar ninguna |
+
+## Cómo quedó (2 de diciembre de 2026)
+
+Construida por la línea L13 en la rama `lane/055-cotejo-reglas`, desde la etiqueta `041-base-ola4`, con las preguntas
+abiertas en su valor por defecto. La línea no toca archivos compartidos del sitio, así que no hay commits `base(055):`.
+En el repo de Cotejo quedan siete commits locales sobre la 0.2.0, sin push, sin etiqueta y sin release:
+1. `fix(core)`: el parser ya no se cae con un ítem de lista vacío (ver abajo);
+2. `feat(core)`: el modelo del documento guarda tablas, bloques de código y el origen de cada unidad, y los mensajes
+   aceptan variables por idioma;
+3. a 5. `feat(core)`: una regla por commit, cada una con sus pruebas;
+6. `chore(release)`: 0.3.0 en todos los paquetes, el lock y `CORE_VERSION`; reglas 1.1.0; los dos README y el bench;
+7. `test(core)`: dos casos negativos en inglés que pedía SC-5507.
+
+**Un arreglo que no estaba en el pedido.** Al correr el núcleo sobre todas las specs, la 0.2.0 se caía con la 051: una
+línea partida que empieza con «28.» abría un ítem de lista vacío, y cualquier ítem vacío tumbaba el parser. Ahora el
+ítem vacío conserva su línea, y un número distinto de 1 no interrumpe el texto que continúa, como en CommonMark. Dos
+pruebas de regresión lo fijan.
+
+**Ajustes que salieron de medir.**
+- «Cómo quedaron» se suma a las secciones de cierre (la 039 tiene «Cómo quedaron las fases 2 y 3»).
+- La palabra que sigue a un determinante es un sustantivo: «la carga y la exportación tardan…» ya no cuenta como dos
+  resultados.
+- La coma y el punto de un número no cortan la frase: «0,06 USD» se cita entero.
+- `export` sale de los comandos, porque también es una palabra de TypeScript.
+
+**La muestra de la A11.** El núcleo nuevo da los mismos 31 hallazgos en español y en inglés, ninguno de las reglas
+nuevas. La precisión sigue en 1,00 y la verdad no cambia (SC-5503 y SC-5504).
+
+**Las specs del portafolio** (49, corridas en solo lectura):
+
+| Regla | Specs | Hallazgos | Qué encontró |
+|---|---|---|---|
+| `structure.implementation-detail` | 12 (24 %) | 20 notas | Comandos en línea como los de evals, arena y push, y una tabla de archivos (036). Tres de la 004 son los comandos de la terminal falsa que la spec describe: son contenido del producto, para aceptar en la línea base |
+| `structure.excludes-required` | 24 (49 %) | 24 advertencias | Todas por falta, en specs `cherced` escritas antes de que la casa pidiera la sección: 011, 018 a 039 y 041. Ninguna spec con contenido real sale marcada (SC-5506) |
+| `structure.compound-criterion` | 14 (29 %) | 34 notas | 16 con dos metas (dos métricas web en el mismo criterio, precisión con recall, una capa con la corrida completa), 16 con dos resultados y 2 con dos escenarios en un mismo ítem (001) |
+
+Ninguna regla de nota pasa del 80 % (SC-5505). La propia 055 no da ningún hallazgo de las tres.
+
+**El corpus sintético.** Con las tres semillas, las métricas por detector, los hallazgos (1.153, 1.128 y 1.119) y los
+tokens del resumen son los de la 0.2.0 (SC-5501). Las semillas no traen perfil y sus 4.174 criterios no dan ninguna
+nota. No se sembraron las reglas nuevas (P-5506).
+
+**El tiempo (SC-5502, sin cerrar).** El bench corrió con la CPU de la máquina al 100 % por otras sesiones: de 1.968 a
+2.737 ms en frío, que no se comparan con los 745 a 997 ms de la 0.2.0. Alternando las dos versiones en la misma tanda,
+las medianas fueron de 1.431 a 1.926 ms con la 0.2.0 y de 1.291 a 1.766 ms con la 0.3.0, así que las reglas nuevas no
+se distinguen del ruido. Los README lo dicen. Falta repetir el bench en una máquina quieta antes del release.
+
+**Pruebas.** Tipos, lint, 138 pruebas y el chequeo del Worker en verde con Node 22.16; el bench con Node 20.19, el de la
+medición publicada. Cada regla tiene casos positivos y negativos en los dos idiomas (SC-5507 y SC-5508).
+
+**Lo que cambia el integrador al pasar el sitio a la 0.3.0**, después del push y el release de la sesión principal:
+- las tres URL de los tarballs y sus hashes en el lock;
+- `PINNED` en la prueba de contrato del sitio, y la línea que espera «cotejo 0.2.0» en el resumen de la prueba de la
+  demo;
+- la versión de respaldo de la introducción de la A11 (`CotejoStage.tsx`), que aún dice 0.2.0;
+- la verdad de la muestra no cambia, ni los textos de la A11: las reglas nuevas caen en «Estructura»;
+- la 046 lee la versión del núcleo y descarta las notas. Solo una spec breve cuyo «No incluye» diga «Nada» o «None»
+  sumaría una advertencia nueva;
+- opcional: el workflow de Cotejo del sitio fija la Action en la 0.1.0, que se cae con un ítem vacío. Conviene subirlo
+  al commit de la 0.3.0;
+- la línea de la 052, que corre Cotejo sobre las specs del autor, verá con la 0.3.0 los hallazgos de la tabla de
+  arriba.
+
+**Pendiente del autor.**
+- Confirmar o cambiar P-5501 a P-5507; las que más pesan son P-5502 (saltar «Cómo quedó») y P-5503 (escenarios).
+- Decidir si las 24 specs viejas sin «No incluye» lo suman o se aceptan en una línea base.
+- Repetir el bench en una máquina quieta antes de etiquetar la 0.3.0.
