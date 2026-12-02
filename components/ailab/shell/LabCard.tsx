@@ -17,7 +17,7 @@ import { RunsInBadge } from './RunsInBadge'
 import { StatusBadge } from './StatusBadge'
 import type { LabTryLabels } from './types'
 
-export type LabCardSlots = { demo?: ReactNode; how?: ReactNode; code?: ReactNode }
+export type LabCardSlots = { demo?: ReactNode; how?: ReactNode; code?: ReactNode; noscript?: ReactNode }
 
 export type LabCardViewProps = LabCardSlots & {
   lang: Locale
@@ -136,7 +136,7 @@ function Facts({ lang, experiment, labels, id }: { lang: Locale; experiment: Lab
   )
 }
 
-export function LabCardView({ lang, experiment, labels, tryLabels, copy, demo, how, code }: LabCardViewProps) {
+export function LabCardView({ lang, experiment, labels, tryLabels, copy, demo, how, code, noscript }: LabCardViewProps) {
   const base = labCardId(experiment.id)
   const titleId = `${base}-title`
   const briefId = `${base}-brief`
@@ -193,6 +193,13 @@ export function LabCardView({ lang, experiment, labels, tryLabels, copy, demo, h
           <p className={styles.noscript} data-cw-lab-noscript="">
             {labels.noscript}
           </p>
+          {noscript ? (
+            <noscript>
+              <div className={styles.noscriptBlock} data-cw-lab-noscript-block="">
+                {noscript}
+              </div>
+            </noscript>
+          ) : null}
         </div>
       </section>
 

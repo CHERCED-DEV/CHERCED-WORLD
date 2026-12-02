@@ -1,0 +1,57 @@
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cw-space-3);
+  min-width: 0;
+  padding: var(--cw-space-3);
+  border: 1px solid var(--cw-glass-border);
+  border-radius: var(--cw-radius-sm);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--cw-text-md);
+  font-weight: 800;
+}
+
+.sheetGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cw-space-3);
+  margin: 0;
+
+  @container (min-width: 720px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--cw-space-1);
+    min-width: 0;
+  }
+
+  dt {
+    font-weight: 800;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+
+    ul {
+      margin: 0;
+      padding-inline-start: 1.2em;
+    }
+  }
+}
+
+.assumption {
+  display: inline-block;
+  margin-top: var(--cw-space-1);
+  font-size: var(--cw-text-xs);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}

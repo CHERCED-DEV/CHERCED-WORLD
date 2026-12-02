@@ -1,8 +1,11 @@
 import Link from 'next/link'
+import type { ReactNode } from 'react'
+import { ProductSheet } from '@/components/ailab/professions/ProductSheet'
 import { labCatalog, labThemes } from '@/content/ailab/catalog'
-import type { LabExperiment } from '@/content/types'
+import type { LabExperiment, LabExperimentId } from '@/content/types'
 import { SectionTitle } from '@/components/site/SectionTitle'
 import { GlowOrb, GridLines, Hairline } from '@/components/ui/graphics'
+import { PROFESSION_TRADES } from '@/lib/ai/professions/trace'
 import { localizedPath, type Locale } from '@/lib/i18n'
 import { getDictionary } from '@/lib/i18n/server'
 import { ConsentDialog } from './ConsentDialog'
@@ -21,7 +24,7 @@ import {
 import styles from './LabPage.module.scss'
 import type { LabClearLabels, LabConsentLabels, LabTryLabels } from './types'
 
-export type LabCardInput = { experiment: LabExperiment; tryLabels: LabTryLabels; copy: Record<string, string> }
+export type LabCardInput = { experiment: LabExperiment; tryLabels: LabTryLabels; copy: Record<string, string>; noscript?: ReactNode }
 
 export type LabPageViewProps = {
   lang: Locale
@@ -38,6 +41,10 @@ const MCP_ACCESS = { es: 'MCP público del portafolio', en: "The portfolio's pub
 
 export function themeSectionId(theme: string): string {
   return `ailab-${theme}`
+}
+
+export function labNoscriptBlock(id: LabExperimentId, lang: Locale): ReactNode {
+  return id === 'O1' ? PROFESSION_TRADES.map((trade) => <ProductSheet key={trade} lang={lang} trade={trade} />) : null
 }
 
 export function LabPageView({ lang, labels, cardLabels, consentLabels, clearLabels, cards }: LabPageViewProps) {
@@ -119,6 +126,7 @@ export function LabPageView({ lang, labels, cardLabels, consentLabels, clearLabe
                     labels={cardLabels}
                     tryLabels={card.tryLabels}
                     copy={card.copy}
+                    noscript={card.noscript}
                   />
                 )
               })}
@@ -145,6 +153,7 @@ export async function LabPage({ lang, catalog = labCatalog }: { lang: Locale; ca
         experiment,
         tryLabels: labTryLabels(ailab, experiment.title[lang]),
         copy: labDemoCopy(ailab, experiment.id),
+        noscript: labNoscriptBlock(experiment.id, lang),
       }))}
     />
   )

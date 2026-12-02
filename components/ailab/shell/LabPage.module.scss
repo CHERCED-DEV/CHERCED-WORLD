@@ -179,7 +179,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
     > :only-child,
-    > :has([data-cw-lab-try][data-phase='open']) {
+    > :has([data-cw-lab-try][data-phase='open']),
+    > :has([data-cw-lab-noscript-block]) {
       grid-column: 1 / -1;
     }
   }

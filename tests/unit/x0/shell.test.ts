@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { consentBody } from '@/components/ailab/shell/ConsentDialog'
 import { labDemos } from '@/components/ailab/shell/demos'
 import { LabCardView } from '@/components/ailab/shell/LabCard'
-import { LabPageView } from '@/components/ailab/shell/LabPage'
+import { LabPageView, labNoscriptBlock } from '@/components/ailab/shell/LabPage'
 import {
   labCardLabels,
   labClearLabels,
@@ -130,6 +130,19 @@ describe('formato de la tarjeta (FR-303)', () => {
     expect(html).not.toContain('data-cw-adr=""')
   })
 
+  it('la ranura noscript pinta su bloque del servidor dentro de <noscript>, debajo del aviso, sin quitar la demo', async () => {
+    const { ailab, site, blog } = await dictionaries('es')
+    const experiment = labExperiment('J1')
+    const props = { lang: 'es' as const, experiment, labels: labCardLabels(ailab, site, blog), tryLabels: labTryLabels(ailab, experiment.title.es), copy: {} }
+    const html = render(createElement(LabCardView, { ...props, noscript: createElement('p', { 'data-sin-js': 'propio' }, 'Ficha') }))
+    expect(html).toMatch(/<noscript><div class="[^"]*" data-cw-lab-noscript-block=""><p data-sin-js="propio">Ficha<\/p><\/div><\/noscript>/)
+    expect(html.indexOf('data-cw-lab-noscript-block')).toBeGreaterThan(html.indexOf('data-cw-lab-noscript=""'))
+    expect(html).toContain('data-cw-lab-open')
+    const plain = render(createElement(LabCardView, props))
+    expect(plain).not.toContain('<noscript')
+    expect(plain).not.toContain('data-cw-lab-noscript-block')
+  })
+
   it('la demo de cada experimento recibe solo su copy y el compartido', async () => {
     const { ailab } = await dictionaries('es')
     const copy = labDemoCopy(ailab, 'V1')
@@ -167,6 +180,32 @@ describe('página del laboratorio (FR-301)', () => {
     expect(html).toContain('data-cw-lab-clear=""')
     expect(html).toContain('<dialog')
     expect(html.indexOf(ailab['ailab.plugins']!.slice(0, 40))).toBeGreaterThan(html.indexOf('data-cw-ailab-theme="agents"'))
+  })
+
+  it.each(['es', 'en'] as const)('%s: solo la O1 trae un bloque sin JavaScript, con la ficha de cada oficio', async (lang) => {
+    const { ailab, site, blog } = await dictionaries(lang)
+    const html = render(
+      createElement(LabPageView, {
+        lang,
+        labels: labPageLabels(ailab),
+        cardLabels: labCardLabels(ailab, site, blog),
+        consentLabels: labConsentLabels(ailab),
+        clearLabels: labClearLabels(ailab),
+        cards: labCatalog.map((experiment) => ({
+          experiment,
+          tryLabels: labTryLabels(ailab, experiment.title[lang]),
+          copy: labDemoCopy(ailab, experiment.id),
+          noscript: labNoscriptBlock(experiment.id, lang),
+        })),
+      }),
+    )
+    expect(labCatalog.filter((experiment) => labNoscriptBlock(experiment.id, lang) !== null).map((experiment) => experiment.id)).toEqual(['O1'])
+    expect(count(html, /data-cw-lab-noscript-block=""/)).toBe(1)
+    const start = html.indexOf('data-cw-lab-card="O1"')
+    const o1 = html.slice(start, html.indexOf('data-cw-lab-card=', start + 1))
+    expect(o1).toMatch(/<noscript><div class="[^"]*" data-cw-lab-noscript-block="">/)
+    expect([...o1.matchAll(/data-cw-professions-sheet="(\w+)"/g)].map((match) => match[1])).toEqual(['despacho', 'obra'])
+    expect(count(html, /data-cw-professions-sheet=/)).toBe(2)
   })
 })
 

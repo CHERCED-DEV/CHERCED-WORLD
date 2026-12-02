@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page, type Request } from '@playwright/test'
 import ailabEs from '@/content/i18n/es/ailab.json'
+import { PROFESSION_SHEETS } from '@/content/ailab/professions/sheets'
 import professionsEs from '@/content/i18n/es/professions.json'
 
 const HEAVY = /huggingface\.co|hf\.co|cdn\.jsdelivr\.net|\.wasm(\?|$)|\.onnx(\?|$)|pyodide/i
@@ -102,6 +103,9 @@ test.describe('Oficios con agente en el AI Lab (049)', () => {
       await expect(plugin.locator('[data-cw-professions-file]')).toContainText(professionsEs['professions.plugin.hook'])
       await expect(plugin.locator('[data-cw-professions-connect="despacho"]')).toContainText('claude mcp add --transport http despacho-demo')
       await expect(stage.locator('[data-cw-professions-sheet="despacho"] [data-cw-professions-assumption]')).toBeVisible()
+      await expect(page.locator('[data-cw-lab-noscript-block]')).toHaveCount(0)
+      await expect(page.locator('[data-cw-professions-sheet]')).toHaveCount(2)
+      await expect(stage.locator('[data-cw-professions-sheet]')).toHaveCount(2)
     })
 
     test('sin violaciones críticas de accesibilidad en la tarjeta abierta', async ({ page }) => {
@@ -138,6 +142,26 @@ test.describe('Oficios con agente en el AI Lab (049)', () => {
       await expect(card.locator('[data-cw-lab-flow] li')).toHaveCount(3)
       await expect(card).toContainText('Las horas ahorradas son un supuesto, no una medida')
       await expect(page.locator('[data-cw-lab-card="A4"]')).toBeVisible()
+    })
+
+    test('la tarjeta O1 trae la ficha completa de los dos oficios, y ninguna otra tarjeta trae bloque', async ({ page }) => {
+      await page.goto('/es/ai-lab')
+      await expect(page.locator('[data-cw-lab-noscript-block]')).toHaveCount(1)
+      const block = page.locator('[data-cw-lab-card="O1"] [data-cw-lab-noscript-block]')
+      await expect(block).toBeVisible()
+      const terms = (['problem', 'does', 'doesNot', 'hours', 'cost', 'real'] as const).map((key) => professionsEs[`professions.sheet.${key}`])
+      for (const trade of ['despacho', 'obra'] as const) {
+        const sheet = block.locator(`[data-cw-professions-sheet="${trade}"]`)
+        await expect(sheet).toBeVisible()
+        await expect(sheet.getByRole('heading', { level: 6 })).toHaveText(`${professionsEs['professions.sheet.title']} · ${professionsEs[`professions.trade.${trade}`]}`)
+        await expect(sheet.locator('dt')).toHaveText(terms)
+        await expect(sheet).toContainText(PROFESSION_SHEETS[trade].problem.es)
+        await expect(sheet.locator('dd li')).toHaveCount(PROFESSION_SHEETS[trade].does.length + PROFESSION_SHEETS[trade].doesNot.length + PROFESSION_SHEETS[trade].real.length)
+        await expect(sheet.locator('[data-cw-professions-assumption]')).toHaveText(professionsEs['professions.sheet.assumption'])
+        await expect(sheet.locator('[data-cw-professions-cost]')).toContainText(PROFESSION_SHEETS[trade].cost.model)
+      }
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+      expect(overflow).toBeLessThanOrEqual(0)
     })
   })
 })
