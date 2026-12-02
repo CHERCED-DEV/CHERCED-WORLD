@@ -19,6 +19,7 @@ const SPEC_FILE = /^specs\/(\d{3})-([^/]+)\/([^/]+\.md)$/
 const STATUS_LINE = /^\s*(?:[-*]\s+)?\**\s*(?:Estado|Status)\s*\**\s*:\s*\**\s*(.+?)\s*$/i
 const ORIGIN_LINE = /\bola\s+(\d+)\s*,\s*l[ií]nea\s+(L\d+)\b/i
 const OUTCOME = /^##\s+C[oó]mo qued[oó](?![\p{L}\p{N}])/imu
+const BLOCK_START = /^\s*(?:[-*+]\s|\d+\.\s|#|\||>)/
 const PRINCIPLE = /^###\s+([IVXLC]+)\.\s+(.+?)\s*$/
 const BLOCKING = /\(\s*NON-NEGOTIABLE\s*\)/i
 const VERSION = /^\*\*Version\*\*:\s*([\d.]+)/m
@@ -79,7 +80,8 @@ function clean(text, max = TEXT_MAX) {
 function plain(text) {
   return text
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/[*_`]+/g, '')
+    .replace(/[*`]+/g, '')
+    .replace(/(^|[\s(])_([^_\s][^_]*?)_(?=[\s.,;:)]|$)/g, '$1$2')
     .replace(/\s+/g, ' ')
     .trim()
 }
@@ -179,6 +181,16 @@ function specs() {
   return { list, found }
 }
 
+function excerpt(lines, line) {
+  const raw = lines[line - 1] ?? ''
+  const next = lines[line] ?? ''
+  const text = plain(raw).replace(/^[-*>|]\s*/, '')
+  if (!text) return ''
+  const continues = !BLOCK_START.test(raw) && (lines[line - 2] ?? '').trim() !== ''
+  const goesOn = next.trim() !== '' && !BLOCK_START.test(next)
+  return `${continues ? '… ' : ''}${text}${goesOn ? ' …' : ''}`
+}
+
 function termOf(finding) {
   const value = finding.components.term ?? finding.components.acronym ?? null
   return typeof value === 'string' && value.trim() ? clean(value, 60) : null
@@ -217,7 +229,7 @@ function examples(found) {
         rule: pick.finding.rule,
         family: pick.finding.family,
         severity: pick.finding.severity,
-        fragment: clean(plain(pick.lines[evidence.line - 1] ?? '').replace(/^[-*>|]\s*/, '') || evidence.fragment, FRAGMENT_MAX),
+        fragment: clean(excerpt(pick.lines, evidence.line) || evidence.fragment, FRAGMENT_MAX),
         term: termOf(pick.finding),
         why: { es: clean(pick.finding.why.es), en: clean(pick.finding.why.en) },
       }

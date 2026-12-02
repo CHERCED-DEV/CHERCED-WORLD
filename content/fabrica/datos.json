@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "takenAt": "2026-12-02T13:03:13.089Z",
-  "head": "9c65048",
+  "takenAt": "2026-12-02T13:32:27.874Z",
+  "head": "8c44af2",
   "cotejo": {
     "version": "0.2.0"
   },
@@ -51,7 +51,7 @@
     ]
   },
   "tests": {
-    "unit": 322,
+    "unit": 328,
     "contract": 1,
     "e2e": 108,
     "tiers": [
@@ -1239,7 +1239,7 @@
       "slug": "trazas-y-acceso-con-cuenta",
       "main": "specs/038-trazas-y-acceso-con-cuenta/spec.md",
       "heading": "038 — Trazas del AI Lab y acceso con cuenta (freemium)",
-      "statusText": "construida el 2026-11-15 para Mini Cherced (V5); los eventos del AI Lab (labevents) el 2026-11-26. Queda pendiente el análisis de la vacante (A6) con cuenta.",
+      "statusText": "construida el 2026-11-15 para Mini Cherced (V5); los eventos del AI Lab (lab_events) el 2026-11-26. Queda pendiente el análisis de la vacante (A6) con cuenta.",
       "outcome": true,
       "wave": null,
       "lane": null,
@@ -1923,7 +1923,7 @@
     {
       "date": "27 de noviembre de 2026",
       "specs": "043, 047 y 046",
-      "decision": "Aprobadas, con sus preguntas abiertas en su valor por defecto. Siguen esperando lo que publica o gasta: las llaves, aibudget, los modelos de OpenAI, el repo público de Cotejo, arena:run y evals:gates. La 048, la 049 y la 050 van después, en la ola 3",
+      "decision": "Aprobadas, con sus preguntas abiertas en su valor por defecto. Siguen esperando lo que publica o gasta: las llaves, ai_budget, los modelos de OpenAI, el repo público de Cotejo, arena:run y evals:gates. La 048, la 049 y la 050 van después, en la ola 3",
       "words": "«y sigue con las otras specs»"
     },
     {
@@ -1953,7 +1953,7 @@
       "rule": "ids.duplicate",
       "family": "ids",
       "severity": "error",
-      "fragment": "SC-4401 Al menos tres clientes conectan, listan y llaman herramientas, con la fecha de la prueba: Claude Code,",
+      "fragment": "SC-4401 Al menos tres clientes conectan, listan y llaman herramientas, con la fecha de la prueba: Claude Code, …",
       "term": null,
       "why": {
         "es": "El ID SC-4401 está definido 2 veces.",
@@ -1967,7 +1967,7 @@
       "rule": "glossary.undefined-acronym",
       "family": "glossary",
       "severity": "warning",
-      "fragment": "IP que el repo no tiene, así que la ruta solo pide el mismo origen. No guarda nada ni llama a ningún modelo, y el",
+      "fragment": "… IP que el repo no tiene, así que la ruta solo pide el mismo origen. No guarda nada ni llama a ningún modelo, y el …",
       "term": "IP",
       "why": {
         "es": "El acrónimo IP se usa 1 veces y no está definido.",
@@ -1981,7 +1981,7 @@
       "rule": "language.loophole",
       "family": "language",
       "severity": "warning",
-      "fragment": "documento trae id, título, área, versión, fecha, público (interno o cliente) y, si aplica, «reemplaza a».",
+      "fragment": "… documento trae id, título, área, versión, fecha, público (interno o cliente) y, si aplica, «reemplaza a».",
       "term": "si aplica",
       "why": {
         "es": "«si aplica» es una escapatoria: deja la obligación a criterio de quien implementa.",
