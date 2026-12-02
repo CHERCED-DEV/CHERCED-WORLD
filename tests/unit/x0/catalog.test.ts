@@ -94,9 +94,9 @@ describe('copy base de la spec, palabra por palabra (FR-370)', () => {
 })
 
 describe('catálogo del laboratorio (FR-302, T704)', () => {
-  it('trae los 24 experimentos, una vez cada uno, con los de Gemini primero (020), Cotejo en Arquitectura (047), y la arena (043), del pedido a la spec (046), la base de conocimiento (048), el agente de la pyme (050) y los oficios con agente (049) en Agentes', () => {
+  it('trae los 25 experimentos, una vez cada uno, con los de Gemini primero (020), Cotejo en Arquitectura (047), y la arena (043), del pedido a la spec (046), la base de conocimiento (048), el agente de la pyme (050), los oficios con agente (049) y la pizarra multiagente (053) en Agentes', () => {
     expect([...labCatalog.map((item) => item.id)].sort()).toEqual([...LAB_EXPERIMENT_IDS].sort())
-    expect(labCatalog.map((item) => item.id)).toEqual(['V5', 'V6', 'A6', 'A9', 'A7', 'A8', 'P1', 'V1', 'V2', 'V3', 'V4', 'A2', 'A3', 'A5', 'R1', 'A4', 'A10', 'J1', 'J2', 'A11', 'A12', 'K1', 'B1', 'O1'])
+    expect(labCatalog.map((item) => item.id)).toEqual(['V5', 'V6', 'A6', 'A9', 'A7', 'A8', 'P1', 'V1', 'V2', 'V3', 'V4', 'A2', 'A3', 'A5', 'R1', 'A4', 'A10', 'J1', 'J2', 'A11', 'A12', 'K1', 'B1', 'O1', 'A14'])
     expect(isLabExperimentId('V1')).toBe(true)
     expect(isLabExperimentId('A1')).toBe(false)
     expect(labExperiment('R1').title.es).toBe('Simulador de sagas')
@@ -109,7 +109,7 @@ describe('catálogo del laboratorio (FR-302, T704)', () => {
       ['gemini', ['V5', 'V6', 'A6', 'A9', 'A7', 'A8', 'P1']],
       ['voice', ['V1', 'V2', 'V3', 'V4']],
       ['architecture', ['R1', 'A11']],
-      ['agents', ['A2', 'A3', 'A5', 'A4', 'A10', 'A12', 'K1', 'B1', 'O1']],
+      ['agents', ['A2', 'A3', 'A5', 'A4', 'A10', 'A12', 'K1', 'B1', 'O1', 'A14']],
       ['games', ['J1', 'J2']],
     ])
     for (const item of labThemes()[0]!.experiments) expect(item.runsIn).toBe('google')

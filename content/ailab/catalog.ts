@@ -1445,7 +1445,75 @@ const O1: LabExperiment = {
   code: null,
 }
 
-export const labCatalog: readonly LabExperiment[] = [V5, V6, A6, A9, A7, A8, P1, V1, V2, V3, V4, A2, A3, A5, R1, A4, A10, J1, J2, A11, A12, K1, B1, O1]
+const A14: LabExperiment = {
+  id: 'A14',
+  theme: 'agents',
+  title: copy('ailab.a14.title'),
+  summary: copy('ailab.a14.summary'),
+  status: 'experiment',
+  runsIn: 'browser',
+  inputs: ['mouse', 'keyboard', 'touch'],
+  session: { activity: 'simulation', minutes: 1 },
+  poweredBy: {
+    es: 'Un simulador determinista: tres agentes de reglas y una API en la memoria de la página',
+    en: "A deterministic simulator: three rule-based agents and an API in the page's memory",
+  },
+  limit: null,
+  downloads: [],
+  privacy: copy('ailab.a14.privacy'),
+  flow: [
+    {
+      es: 'Tres agentes simulados, un planificador, un redactor y un crítico, escriben las notas de una versión inventada en cuatro tarjetas. Cada uno lee, piensa un rato y escribe la tarjeta entera',
+      en: 'Three simulated agents, a planner, a writer and a critic, write the notes of a made-up release on four cards. Each one reads, thinks for a while and writes the whole card',
+    },
+    {
+      es: 'Sin versiones, la API acepta todo y la última escritura borra lo que otro escribió en el medio. Nadie recibe un error, y la demo cuenta y tacha cada escritura perdida',
+      en: 'Without versions, the API accepts everything and the last write erases what someone else wrote in between. Nobody gets an error, and the demo counts and strikes out every lost write',
+    },
+    {
+      es: 'Con versiones, cada escritura manda en If-Match la versión que leyó. Si alguien escribió antes, la API responde 409 con el estado actual y el agente mezcla su aporte o cede. Pausas en un 409 y avanzas paso a paso en la caja de cristal',
+      en: 'With versions, each write sends the version it read in If-Match. If someone wrote first, the API answers 409 with the current state and the agent merges its contribution or yields. You pause on a 409 and step through the glass box',
+    },
+  ],
+  adrCards: [
+    {
+      decision: { es: 'Concurrencia optimista, no locks', en: 'Optimistic concurrency, not locks' },
+      why: {
+        es: 'Los agentes chocan pocas veces y piensan mucho entre leer y escribir. Un lock los haría esperar todo ese rato; una versión en la lectura y una condición en la escritura solo cuestan cuando chocan.',
+        en: 'The agents rarely collide and think a lot between reading and writing. A lock would make them wait all that time; a version on the read and a condition on the write only cost something when they collide.',
+      },
+      tradeoff: {
+        es: 'Con muchos escritores sobre la misma tarjeta, los reintentos se disparan. Ahí hace falta un lock con vencimiento o una cola.',
+        en: 'With many writers on the same card, retries pile up. That is when a lock with an expiry or a queue is needed.',
+      },
+    },
+    {
+      decision: { es: 'Un 409 que trae el estado actual', en: 'A 409 that carries the current state' },
+      why: {
+        es: 'Para mezclar su aporte, el agente necesita el estado nuevo: viene en el cuerpo del 409 y se ahorra una lectura. El 412 queda para crear una tarjeta que ya existe.',
+        en: 'To merge its contribution, the agent needs the new state: it comes in the body of the 409, which saves a read. The 412 is kept for creating a card that already exists.',
+      },
+      tradeoff: {
+        es: 'HTTP también admite 412 para un If-Match que no coincide, y un cliente genérico puede esperarlo. El contrato de la API lo dice.',
+        en: 'HTTP also allows a 412 for an If-Match that does not match, and a generic client may expect it. The API contract says so.',
+      },
+    },
+    {
+      decision: { es: 'Tiempo simulado con una semilla', en: 'Simulated time with a seed' },
+      why: {
+        es: 'La misma semilla da la misma secuencia de conflictos: una prueba fija el resultado, y 200 semillas prueban que con versiones no se pierde ninguna escritura.',
+        en: 'The same seed gives the same sequence of conflicts: a test pins the result, and 200 seeds prove that with versions no write is lost.',
+      },
+      tradeoff: {
+        es: 'No es concurrencia real: es un modelo del sistema con la API en memoria. En un servidor, comparar la versión y escribir sería una sola operación de la base.',
+        en: 'It is not real concurrency: it is a model of the system with the API in memory. On a server, comparing the version and writing would be a single database operation.',
+      },
+    },
+  ],
+  code: null,
+}
+
+export const labCatalog: readonly LabExperiment[] = [V5, V6, A6, A9, A7, A8, P1, V1, V2, V3, V4, A2, A3, A5, R1, A4, A10, J1, J2, A11, A12, K1, B1, O1, A14]
 
 export function labExperiment(id: LabExperimentId): LabExperiment {
   const experiment = labCatalog.find((item) => item.id === id)
