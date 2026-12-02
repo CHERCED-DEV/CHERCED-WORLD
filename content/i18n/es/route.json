@@ -94,5 +94,7 @@
   "route.evidence.pyme-approval": "La cotización que calculó el servidor, la acción pendiente y su aprobación como dueño, la trampa que el agente negó y el costo de la conversación (050).",
   "route.evidence.oficio-respuesta": "La pregunta y la respuesta de Despacho con sus piezas citadas, o la entrada de Obra extraída con su validación (049).",
   "route.evidence.oficio-costo": "El costo del caso de la ficha de producto, con las horas marcadas como supuesto (049).",
-  "route.evidence.oficio-mcp": "La línea claude mcp add para sumar el MCP del oficio a tu Claude Code (049)."
+  "route.evidence.oficio-mcp": "La línea claude mcp add para sumar el MCP del oficio a tu Claude Code (049).",
+  "route.evidence.fabrica-olas": "La línea de tiempo de las olas: cada base congelada y cada integración con su fecha y su commit, sacadas de git (052).",
+  "route.evidence.fabrica-cotejo": "Lo que Cotejo encuentra en las specs del propio sitio, con un hallazgo abierto en su línea de GitHub (052)."
 }
