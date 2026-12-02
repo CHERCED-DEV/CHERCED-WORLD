@@ -291,3 +291,82 @@ saneador quita de cada uno.
 | P-5406 | ¿Qué se ve sin JavaScript? | El borrador de la captura de ejemplo, saneado en el servidor, y la lista de ataques con lo que se quita de cada uno |
 | P-5407 | ¿Estación en la ruta? | Sí: prueba 3 que también suma a la 1, de 3 minutos. El integrador la registra |
 | P-5408 | ¿Qué pasa con los formularios? | Se quitan `form` y sus atributos de envío; los campos y botones quedan como maqueta inerte |
+
+## Cómo quedó (2 de diciembre de 2026)
+
+Construida por la línea L14 en la rama `lane/054-visor`, desde la etiqueta `041-base-ola4c`, con las preguntas abiertas
+en su valor por defecto. Son seis commits, sin push:
+1. `docs(054)`: la spec, el plan y las tareas;
+2. `base(054)`: la ficha de la A8 en el catálogo (T5401);
+3. `feat(054)`: las funciones puras con sus pruebas;
+4. `feat(054)`: los componentes en la A8;
+5. `base(054)`: el bloque sin JavaScript (T5402);
+6. `test(054)`: el e2e, la estación y el foco con teclado.
+
+No hay dependencias nuevas, llamadas a Gemini, rutas de API ni variables.
+
+**El saneador** (`lib/ailab/visor/`) es propio, porque la versión sin JavaScript lo corre en el servidor y ahí no hay
+`DOMParser`.
+- **Reescritura:** un tokenizador lee el HTML, y el saneador escribe de nuevo cada etiqueta permitida, con sus
+  atributos entre comillas dobles y todo escapado. El navegador nunca lee el original. Si el tokenizador lee distinto
+  que un navegador, solo cambia cómo se ve, nunca qué corre. Una prueba verifica que cada etiqueta de la salida está en
+  la lista y que ningún atributo empieza con `on`.
+- **Lo quitado:** 18 tipos, cada uno con su motivo en ES y EN y un extracto del original.
+- **Las URL:** se deciden después de decodificar las entidades y de quitar espacios y controles.
+- **El CSS:** se parte en reglas, reglas `@` y declaraciones, se decide sobre los escapes decodificados y la hoja
+  entera se revisa otra vez al final.
+- **Rendimiento:** 50 KB se sanean en menos de 100 ms (SC-5407).
+
+**Decisiones propias que la spec no fijaba.**
+- **Enlaces que quedan:** salen con `target="_blank"`, y el `sandbox` sin `allow-popups` los bloquea (P-5403).
+- **Fuentes y entidades:** se permiten las fuentes en `data:font/`, que la CSP también deja. Una entidad con nombre
+  poco común se ve escrita.
+- **Partes del documento:** `noscript` y las etiquetas desconocidas pierden la etiqueta y conservan el texto. `title`
+  se va con su contenido.
+- **Iframes fuera del orden de Tab** (`tabindex="-1"`). Cuando el foco entra a un documento aislado, la página no puede
+  pintarle el anillo (WCAG 2.4.7). Lo que muestra el visor también se lee como «HTML saneado» en la caja de cristal.
+- **El foco después del permiso de Gemini.** Al aceptarlo, el botón desaparece y el foco quedaba en `<body>`. Con la
+  sección nueva, el siguiente Tab saltaba la captura. Ahora la zona de captura toma el foco si estaba perdido. El
+  recorrido con teclado de la A8 (x5) pasa en ES y EN.
+- **El bloque sin JavaScript** trae el borrador de ejemplo y, en un `<details>`, los siete ataques con lo que les
+  quita el saneador.
+- **El resumen de la tarjeta** suma el visor al final. Mini Cherced corta cada resumen en 80 caracteres, así que su
+  mapa no crece: no se pasó del tope.
+
+**Lo que mostró el navegador** (SC-5405), cargando los siete ataques sin saneador, solo con el `sandbox` y la CSP:
+- ningún script corrió, ningún diálogo apareció y el título de la página no cambió;
+- Chromium intentó tres pedidos y la CSP bloqueó los tres: la imagen del `onerror`, el `@import` y el
+  `background-image` en línea. Ninguno tuvo respuesta;
+- la `meta refresh` y el `iframe` anidado ni siquiera lo intentaron;
+- con el saneador, el visor no intenta ningún pedido.
+
+En WebKit, la `meta refresh` cruda dentro del `sandbox` tampoco navegó.
+
+**Pruebas.**
+- **Unitarias:** 73 en `tests/unit/visor`, más `tests/unit/x0`, `tests/unit/p7` y `tests/unit/agent` en verde.
+  Lint y typecheck en verde.
+- **El e2e propio:** 11 pruebas en `desktop-chromium`, `mobile-chromium` y `no-js`.
+- **Los e2e compartidos:** el de profesiones y el del AI Lab, en `desktop-chromium` con un worker y en `no-js`. Con
+  cuatro workers contra `next dev`, el del AI Lab se pasa de sus 30 s de espera: es carga del entorno, no del cambio.
+
+**Revisión a mano.** Se hizo en `next dev --webpack`, en el puerto 3154, sin llaves y con la base en memoria:
+- **Capturas:** del celular a 390×844, en Chromium y WebKit: la galería, el formulario con la caja abierta, el
+  borrador, el pegado y la tarjeta sin JavaScript;
+- **Desborde:** ninguno, y las comprobaciones en vivo en verde;
+- **Red:** ningún pedido a `atacante.example`;
+- **Captura por elemento en Chromium:** deja vacío el iframe aislado, que corre en otro proceso. El contenido sí se
+  pinta, como confirman la captura de la pantalla y el texto leído dentro del frame.
+
+**Pendiente del integrador.**
+- Registrar `visorStation` en `content/ailab/route/index.ts` y sumar `route.evidence.visor-attack` a
+  `content/i18n/{es,en}/route.json` (T5404). El texto está en `VISOR_EVIDENCE_TEXT`.
+- Revisar los dos commits `base(054)`.
+- **README y sitemap:** no cambian, porque no hay rutas públicas ni variables nuevas.
+
+**Pendiente del autor.**
+- Confirmar o cambiar P-5401 a P-5408. Las que más pesan:
+  - P-5403, los enlaces que no navegan;
+  - P-5405, sin modo «sin saneador» en pantalla;
+  - P-5402, el tope de 50 KB.
+- Decidir si los iframes del visor deben poder recibir el foco con Tab. Hoy no lo reciben, por el anillo de foco que
+  la página no puede pintar.

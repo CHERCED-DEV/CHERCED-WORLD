@@ -50,8 +50,8 @@ No hay violaciones que justificar.
 
 | Ruta | Qué va |
 |---|---|
-| `lib/ailab/visor/**` | `escape.ts`, `entities.ts`, `url.ts`, `css.ts`, `sanitize.ts`, `document.ts` (CSP, `sandbox`, documento y peso) y `draft.ts` |
-| `components/ailab/visor/**` | `copy.ts`, `VisorFrame.tsx`, `VisorGlass.tsx`, `VisorChecks.tsx`, `VisorGallery.tsx`, `VisorPaste.tsx`, `VisorLab.tsx`, `DraftPanel.tsx`, `VisorNoscript.tsx` y `Visor.module.scss` |
+| `lib/ailab/visor/**` | `types.ts`, `escape.ts`, `entities.ts`, `url.ts`, `css.ts`, `sanitize.ts`, `document.ts` (CSP, `sandbox`, documento y peso), `view.ts` (sanear, envolver y pesar) y `draft.ts` |
+| `components/ailab/visor/**` | `copy.ts`, `VisorFrame.tsx`, `LiveVisor.tsx` (el visor con sus comprobaciones en vivo), `VisorGlass.tsx`, `VisorGallery.tsx`, `VisorPaste.tsx`, `VisorLab.tsx`, `DraftPanel.tsx`, `VisorNoscript.tsx` y `Visor.module.scss` |
 | `content/ailab/visor/**` | `attacks.ts` (los siete ataques) y `station.ts` (la estación y el texto de su evidencia) |
 | `components/ailab/shot/**` | `ShotStage.tsx`: el borrador debajo del resultado y la sección del visor, sin quitar nada |
 | `content/i18n/{es,en}/visor.json` | Los textos del visor y del borrador. La A8 tiene sus textos dentro del componente, así que el visor estrena archivo |
@@ -168,6 +168,8 @@ que `lib/i18n/config.ts`, `lib/i18n/server.ts` y `tests/contract/signatures.ts` 
 | Galería y pegado fuera del permiso de Gemini | No envían nada; pedir el permiso sería pedir de más | La tarjeta muestra el permiso de Gemini y, debajo, el visor |
 | Sin modo «sin saneador» en la pantalla | Mostrar el original en vivo invita a confundir qué protege a quién | La prueba de que el `sandbox` solo aguanta vive en el e2e y en la caja de cristal |
 | Textos del visor en su propio JSON importado directo | Sin namespace nuevo no hay archivos compartidos de i18n que enmendar | `getDictionary` no los ve; no los necesita |
+| Iframes del visor fuera del orden de Tab (salió al construir) | Cuando el foco entra a un documento aislado, la página no puede pintarle el anillo y el foco parece perderse | Con el teclado no se recorre por dentro la maqueta; se lee como «HTML saneado» en la caja de cristal |
+| La zona de captura toma el foco si quedó en `<body>` (salió al construir) | Al aceptar el permiso de Gemini, el botón desaparece y, con la sección del visor al lado, el siguiente Tab saltaba la captura | Ninguno: solo actúa cuando el foco ya estaba perdido |
 
 ## Riesgos y mitigaciones
 
