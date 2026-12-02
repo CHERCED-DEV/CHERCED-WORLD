@@ -344,3 +344,84 @@ las pruebas del contrato serían las mismas. Cambian dos cosas:
 | P-5306 | ¿Semilla por defecto? | La primera semilla que, sin versiones, pierde al menos dos escrituras y, con versiones, tiene un 409 que se mezcla, uno que cede y un 412 |
 | P-5307 | ¿Estación en la ruta? | Sí: prueba 1, también la 3, 2 minutos |
 | P-5308 | ¿Velocidad de la reproducción? | Unos 4 pasos por segundo, con pausa y paso a paso |
+
+## Cómo quedó (2 de diciembre de 2026)
+
+Construida por la línea L12 en la rama `lane/053-pizarra`, desde la etiqueta `041-base-ola4b`, con las preguntas abiertas
+en su valor por defecto. La Fase 0 va en dos commits `base(053):` aparte: la tarjeta y el namespace antes del código, y
+el registro de la demo, su bloque sin JavaScript y su fragmento de código cuando existió el componente. Faltan la parte
+del integrador (T5306) y la revisión del autor. Las rutas de cada pieza están en el [plan](./plan.md).
+
+**La API.** Es una función pura: recibe el almacén, el pedido y el modo, y devuelve la respuesta y el almacén nuevo, sin
+mutar el que recibe.
+- Responde 200, 201, 400, 404, 405 (con `Allow`), 409, 412 y 428, con siete códigos de error estables y el mismo cuerpo
+  para todos. Una prueba recorre cada uno con su cuerpo exacto y falla si un código de error queda sin probar.
+- Las precondiciones se revisan antes del cuerpo, como en HTTP. Un `ETag` débil no coincide nunca.
+- El cuerpo se valida con una función propia, sin `zod`, y una ruta como `/pizarra/tarjetas/constructor` no encuentra
+  nada del prototipo.
+
+**Los agentes y la corrida.**
+- Cada agente es un generador que lee, piensa, escribe y, tras un 409 o un 412, toma el estado actual del cuerpo de la
+  respuesta: esa es su nueva lectura, sin un `GET` más. Con eso mezcla y reintenta con `If-Match`, o cede.
+- Un planificador de eventos con tiempo simulado intercala a los tres. Cada agente saca sus tiempos de su propia
+  secuencia, así que los dos modos arrancan con el mismo calendario hasta el primer choque.
+- La pérdida se mide sobre la pizarra en cada paso. Sin versiones, la API guarda una versión interna que no expone, solo
+  para que el motor sepa qué borró cada escritura.
+
+**La semilla por defecto es la 2** (P-5306), la primera que cuenta la historia completa:
+- **Sin versiones:** 21 pasos y 13 escrituras confirmadas, de las que se pierden 3 sin un solo error. Las tres las borra
+  el crítico: la prioridad del planificador en «Novedades», el borrador del redactor en «Correcciones» y el plan del
+  planificador en «Resumen», que el crítico vuelve a crear a ciegas.
+- **Con versiones:** 26 pasos, 12 escrituras confirmadas y cero perdidas.
+  - El crítico choca al aprobar «Novedades» (409) y cede, porque el planificador había escrito después de su lectura.
+    Por eso hay 12 escrituras y no 13.
+  - Choca otra vez en «Correcciones» (409) y mezcla su observación.
+  - Su creación de «Resumen» recibe un 412 y se mezcla.
+- **En las semillas 1 a 200:** sin versiones se pierden entre 1 y 3 escrituras (2,55 en promedio), y la creación doble de
+  «Resumen» se pierde siempre. Con versiones, cero pérdidas, entre 0 y 3 respuestas 409 y entre 1 y 4 reintentos. Una
+  corrida tiene entre 21 y 29 pasos: a 4 pasos por segundo, entre 5 y 8 segundos. El supuesto de 40 líneas sobraba.
+
+**La tarjeta.**
+- Arriba, el interruptor de modo, la semilla, los controles y los cuatro contadores.
+- Después, los agentes con lo último que hizo cada uno, la pizarra y la caja de cristal. Lado a lado desde 820 px de
+  ancho; en el celular, en una columna.
+- Al final, la frase del resultado, la tabla de los dos modos y el bloque «Para pegar», cerrado.
+
+**Decisiones propias que la spec no fijaba.**
+- El crítico puede dejar su observación en «Correcciones» antes de leer el borrador, si llega primero. El texto («falta
+  decir desde qué versión pasaba») sirve para el plan y para el borrador.
+- El verde de la marca no se usa como color de texto, porque no da contraste sobre el tema claro: lo hecho, la mezcla y
+  el modo actual de la tabla se marcan con borde o subrayado verde. Lo perdido va en el color de peligro y además
+  tachado y con texto.
+- El bloque sin JavaScript reusa los estilos de la tarjeta, así que la página del AI Lab carga esa hoja aunque no se abra
+  la demo. Son pocos KB; separarla en otra hoja queda para el pulido si el autor lo pide.
+- La tarjeta dice «Unos 1 min de simulación», con la misma plantilla de la ficha que ya usan la A7, la A8, la A9 y la P1.
+
+**Mini Cherced.** `tests/unit/agent` sigue en verde sin subir `KNOWLEDGE_MAX_CHARS`. El resumen de la A14 tiene 78
+caracteres en ES y 79 en EN, y su línea suma 125 caracteres al mapa en ES y 134 en EN.
+- **En ES**, la instrucción completa ya pasaba el tope por 246 caracteres y ahora lo pasa por 371: el recorte deja 7 de
+  los 10 ejemplos, antes 8.
+- **En EN**, cabía con 12 caracteres de sobra y ahora lo pasa por 122: el recorte deja 9 de los 10 ejemplos, antes 10.
+
+**Revisión a mano.** Se hizo en `next dev --webpack` en el puerto 3153, sin llaves y con la base en memoria. Las
+capturas son del celular de 390×844 en Chromium (ES y EN) y WebKit (ES): la tarjeta cerrada, abierta, los contadores y
+la pizarra sin versiones al final, la caja de cristal en el primer 409, la pizarra con versiones, el final y el bloque
+para pegar.
+- La página no se desplaza a lo ancho, y ningún elemento de la tarjeta pasa del borde.
+- La consola no muestra errores.
+- No sale ningún pedido a otro origen.
+- axe no encuentra violaciones serias ni críticas en la página entera ni en la A14 abierta, en tema claro y oscuro.
+- El e2e de la línea pasa en escritorio, en 390×844 y sin JavaScript (11 pruebas). El del AI Lab pasa 15 de 16 contra
+  `next dev`: la de accesibilidad de la página entera se pasa de su límite de 30 segundos en modo desarrollo, y el mismo
+  axe, sin ese límite, da cero violaciones. Conviene repetirla contra el build de producción al integrar.
+
+**Pendiente del integrador (T5306).**
+- La estación en el registro de la ruta, desde `pizarraStation`.
+- El texto de evidencia `route.evidence.pizarra-conflicts` en ES y EN, desde `PIZARRA_EVIDENCE_TEXT`.
+- La etiqueta y la nota en el plan de la 041.
+- La línea de la A14 en el README, si el README lista las tarjetas. No hay página nueva para el sitemap.
+
+**Pendiente del autor.**
+- Confirmar o cambiar P-5301 a P-5308. La que más pesa es P-5302: 409 para la versión vieja, como lo pidió, frente al
+  412 que espera un cliente HTTP genérico.
+- Cronometrar SC-5310 en su revisión: ver una escritura perdida y un 409 en un minuto o menos.
