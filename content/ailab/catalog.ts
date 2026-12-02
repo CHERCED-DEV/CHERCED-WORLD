@@ -208,7 +208,7 @@ const A8: LabExperiment = {
   summary: copy('ailab.a8.summary'),
   status: 'beta',
   runsIn: 'google',
-  inputs: ['file'],
+  inputs: ['file', 'text'],
   session: { activity: 'analysis', minutes: 1 },
   poweredBy: { es: 'Gemini Flash con visión', en: 'Gemini Flash with vision' },
   limit: { uses: 5, per: 'day' },
@@ -217,7 +217,10 @@ const A8: LabExperiment = {
   flow: [
     { es: 'Subes o pegas una captura; tu navegador la reduce a 1.024 px antes de enviarla', en: 'You upload or paste a screenshot; your browser shrinks it to 1,024 px before sending it' },
     { es: 'El servidor se la pasa a Gemini con el catálogo de piezas de este sitio, pide JSON con esquema y lo valida con Zod (piezas que existen, padres válidos, sin ciclos); si no pasa, reintenta una vez', en: 'The server hands it to Gemini with this site’s piece catalog, asks for schema-bound JSON and validates it with Zod (existing pieces, valid parents, no cycles); if it fails, it retries once' },
-    { es: 'El sitio dibuja el árbol con enlaces al código de cada pieza y un bosquejo en pixel art; la imagen no se guarda', en: 'The site draws the tree with links to each piece’s code and a pixel art sketch; the image is not stored' },
+    {
+      es: 'El sitio dibuja el árbol con enlaces al código de cada pieza y un bosquejo en pixel art, y tu navegador lo vuelve un borrador HTML que ves en un visor sin permisos, después de un saneador; la imagen no se guarda',
+      en: 'The site draws the tree with links to each piece’s code and a pixel art sketch, and your browser turns it into an HTML draft you see in a viewer with no permissions, after a sanitizer; the image is not stored',
+    },
   ],
   adrCards: [
     {
@@ -227,6 +230,17 @@ const A8: LabExperiment = {
         en: 'The schema limits the answer to catalog ids or "new". The model can’t invent nicely named components: whatever is missing is written down as a gap, with its reason.',
       },
       tradeoff: { es: 'Usa el sistema de diseño de este sitio, que es público, y no el de Synergos, que no lo es; de Synergos toma las capas atómicas.', en: 'It uses this site’s design system, which is public, not Synergos’s, which isn’t; from Synergos it takes the atomic layers.' },
+    },
+    {
+      decision: { es: 'El saneador y el sandbox se suman', en: 'The sanitizer and the sandbox add up' },
+      why: {
+        es: 'El HTML que escribe un modelo es un dato no confiable. Un saneador con lista permitida lo escribe de nuevo, sin scripts, manejadores ni recursos externos, y el visor es un iframe sin permisos y con su propia CSP: si al saneador se le escapa algo, igual no corre.',
+        en: 'The HTML a model writes is untrusted data. A sanitizer with an allowlist writes it again, with no scripts, handlers or external resources, and the viewer is an iframe with no permissions and its own CSP: if something slips past the sanitizer, it still doesn’t run.',
+      },
+      tradeoff: {
+        es: 'El visor no corre JavaScript ni carga nada de afuera, y sus enlaces no navegan: muestra una maqueta, no una página viva.',
+        en: 'The viewer runs no JavaScript and loads nothing from outside, and its links don’t navigate: it shows a mockup, not a live page.',
+      },
     },
   ],
   code: null,
