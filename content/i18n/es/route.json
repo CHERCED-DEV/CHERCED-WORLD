@@ -97,5 +97,6 @@
   "route.evidence.oficio-mcp": "La línea claude mcp add para sumar el MCP del oficio a tu Claude Code (049).",
   "route.evidence.fabrica-olas": "La línea de tiempo de las olas: cada base congelada y cada integración con su fecha y su commit, sacadas de git (052).",
   "route.evidence.fabrica-cotejo": "Lo que Cotejo encuentra en las specs del propio sitio, con un hallazgo abierto en su línea de GitHub (052).",
-  "route.evidence.pizarra-conflicts": "Los contadores de los dos modos con la misma semilla (escrituras perdidas sin versiones y cero con versiones) y un 409 leído en la caja de cristal: la versión que mandó el agente, la que tenía la API y si mezcló o cedió (053)."
+  "route.evidence.pizarra-conflicts": "Los contadores de los dos modos con la misma semilla (escrituras perdidas sin versiones y cero con versiones) y un 409 leído en la caja de cristal: la versión que mandó el agente, la que tenía la API y si mezcló o cedió (053).",
+  "route.evidence.visor-attack": "El ataque que elegiste en la galería, lo que quitó el saneador y la comprobación de que el visor no tiene permisos y el título de la página no cambió (054)."
 }

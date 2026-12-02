@@ -11,8 +11,8 @@ describe('estación «Rómpelo con HTML» para la ruta de 10 minutos (054, contr
     expect(isExternalHref(VISOR_CODE_HREF)).toBe(true)
   })
 
-  it('su id no choca con las estaciones registradas, y el registro lo hace el integrador', () => {
-    expect(routeStations.map((station) => station.id)).not.toContain(VISOR_STATION_ID)
+  it('el integrador la sumó al registro una sola vez, sin chocar con otro id', () => {
+    expect(routeStations.filter((station) => station.id === VISOR_STATION_ID)).toEqual([visorStation])
   })
 
   it('trae el texto de su evidencia en ES y EN para el registro (del integrador)', () => {

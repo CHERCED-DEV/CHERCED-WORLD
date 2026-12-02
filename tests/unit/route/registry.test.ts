@@ -80,7 +80,9 @@ describe('registro de estaciones de la ruta (FR-4208, FR-4209)', () => {
   it('falla si una prueba se queda sin estación, si la núcleo no está o si es de otra prueba', () => {
     const withoutFour = routeStations.filter((station) => station.proof !== 4)
     expect(problemsWith(withoutFour)).toEqual(['prueba 4: no tiene ninguna estación', 'prueba 4: la estación núcleo tablero-en-numeros no está en el registro'])
-    const moved = routeStations.map((station) => (station.id === 'codigo-real' ? { ...station, proof: 4 as const } : station))
+    const moved = routeStations
+      .filter((station) => station.proof !== 3 || station.id === 'codigo-real')
+      .map((station) => (station.id === 'codigo-real' ? { ...station, proof: 4 as const } : station))
     expect(problemsWith(moved)).toEqual(['prueba 3: no tiene ninguna estación', 'prueba 3: la estación núcleo codigo-real es de la prueba 4'])
   })
 

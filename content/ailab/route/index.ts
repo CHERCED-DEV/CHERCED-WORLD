@@ -5,13 +5,14 @@ import { kbStation } from '@/content/ailab/kb/station'
 import { pizarraStation } from '@/content/ailab/pizarra/station'
 import { professionsStation } from '@/content/ailab/professions/station'
 import { pymeStation } from '@/content/ailab/pyme/station'
+import { visorStation } from '@/content/ailab/visor/station'
 import { engineeringStation } from '@/content/engineering/station'
 import { fabricaStation } from '@/content/fabrica/station'
 import { mcpStation } from '@/content/mcp/station'
 import { coreStations, extraStations } from './core'
 import type { RouteProof, RouteStation } from './stations'
 
-export const routeStations: readonly RouteStation[] = [...coreStations, ...extraStations, mcpStation, engineeringStation, arenaStation, gatesStation, cotejoStation, kbStation, pymeStation, professionsStation, fabricaStation, pizarraStation]
+export const routeStations: readonly RouteStation[] = [...coreStations, ...extraStations, mcpStation, engineeringStation, arenaStation, gatesStation, cotejoStation, kbStation, pymeStation, professionsStation, fabricaStation, pizarraStation, visorStation]
 
 export const coreRoute: Readonly<Record<RouteProof, string>> = {
   1: 'agente-en-vivo',
