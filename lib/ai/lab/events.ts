@@ -1,14 +1,9 @@
 import { z } from 'zod'
 import { LAB_EXPERIMENT_IDS } from '@/content/types'
 import { LAB_EVENT_TYPES, type LabEventRecord } from '@/lib/data/types'
+import { LAB_EVENT_DAYS, LAB_EVENT_DETAIL, LAB_EVENTS_BATCH } from './event-rules'
 
-export const LAB_EVENTS_ENDPOINT = '/api/ailab/events'
-
-export const LAB_EVENT_DAYS = 90
-
-export const LAB_EVENTS_BATCH = 20
-
-export const LAB_EVENT_DETAIL = /^[a-z0-9_.:-]{1,60}$/
+export { downloadDetail, LAB_EVENT_DAYS, LAB_EVENT_DETAIL, LAB_EVENTS_BATCH, LAB_EVENTS_ENDPOINT } from './event-rules'
 
 const DAY = 24 * 60 * 60 * 1000
 
@@ -34,12 +29,4 @@ export function eventRecords(events: readonly LabEventInput[], accountId: string
     const at = event.at && Math.abs(now.getTime() - event.at) < 10 * 60 * 1000 ? new Date(event.at) : now
     return { accountId, experiment: event.experiment, type: event.type, detail: event.detail ?? null, lang: event.lang, at, expiresAt: new Date(at.getTime() + LAB_EVENT_DAYS * DAY) }
   })
-}
-
-export function downloadDetail(element: Element | null): string | null {
-  const control = element?.closest('a[download], button, a') ?? null
-  if (!control) return null
-  if (control.matches('a[download]')) return 'file'
-  const name = [...control.getAttributeNames()].find((attribute) => /^data-cw-[\w-]*(download|export|srt|json|png|svg|bilingual)/.test(attribute))
-  return name ? name.slice('data-cw-'.length).slice(0, 60) : null
 }
