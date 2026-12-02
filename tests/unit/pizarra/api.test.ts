@@ -5,6 +5,7 @@ import {
   PIZARRA_COLLECTION,
   PIZARRA_ERROR_CODES,
   PIZARRA_ERRORS,
+  type PizarraCardBody,
   type PizarraErrorCode,
   type PizarraRequest,
   type PizarraResponse,
@@ -13,7 +14,7 @@ import {
 import type { PizarraCard, PizarraMode } from '@/lib/ailab/pizarra/model'
 
 const PATH = `${PIZARRA_COLLECTION}/novedades`
-const JSON_TYPE = { 'content-type': 'application/json' }
+const JSON_TYPE = { 'content-type': 'application/json' } as const
 
 const plan: PizarraCard = { id: 'novedades', estado: 'por-hacer', aportes: [{ id: 'novedades-plan', autor: 'planificador' }], autor: 'planificador' }
 
@@ -37,7 +38,7 @@ function put(store: PizarraStore, body: unknown, headers?: PizarraRequest['heade
   return call(store, { method: 'PUT', path: PATH, headers, body }, mode)
 }
 
-function failure(code: PizarraErrorCode, extra: Partial<PizarraResponse['headers']> = {}, current?: unknown): PizarraResponse {
+function failure(code: PizarraErrorCode, extra: Partial<PizarraResponse['headers']> = {}, current?: PizarraCardBody): PizarraResponse {
   const { status, message } = PIZARRA_ERRORS[code]
   return { status, headers: { ...JSON_TYPE, ...extra }, body: current ? { error: { code, message }, current } : { error: { code, message } } }
 }
