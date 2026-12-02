@@ -1,8 +1,7 @@
 import type { PublishedEvals } from '@/content/engineering/evals'
-import type { EvalRun } from '@/lib/ai/evals/grade'
 import { budgetRows, type BudgetRow } from './budgets'
 import { commitsBySpec, daysBetween, firstFeat, weeklyCounts, type WeekCount } from './commits'
-import { checkEvalResults, latestRun } from './evals'
+import { readEvals, type BatteryRun } from './eval-readers'
 import type { Commit, Deployment, History } from './history'
 import { readSpecs, SPEC_STATUSES, type SpecInfo, type SpecStatus } from './specs'
 import { countByKind, idIndex, traceRequirements, type RequirementTrace, type TestCounts } from './tests'
@@ -34,7 +33,7 @@ export type SpecRow = SpecInfo & {
 
 export type EnvironmentDeploys = { environment: string; total: number; byState: Array<{ state: string; count: number }>; latest: Deployment | null }
 
-export type EvalsRow = { entry: PublishedEvals; latest: EvalRun | null; runs: number; problem: string | null }
+export type EvalsRow = { entry: PublishedEvals; latest: BatteryRun | null; runs: number; unpublished: number; problem: string | null }
 
 export type Dashboard = {
   builtAt: string
@@ -111,10 +110,10 @@ export function buildDashboard(input: DashboardInput): Dashboard {
     deployments: history ? environments(history) : null,
     budgets: budgetRows(history?.measurements ?? []),
     evals: input.evals.map((entry) => {
-      const check = checkEvalResults(entry.results)
-      return check.ok
-        ? { entry, latest: latestRun(check.results), runs: check.results.runs.length, problem: null }
-        : { entry, latest: null, runs: 0, problem: check.reason }
+      const reading = readEvals(entry.format, entry.results)
+      return reading.ok
+        ? { entry, latest: reading.published[0] ?? null, runs: reading.published.length, unpublished: reading.unpublished.length, problem: null }
+        : { entry, latest: null, runs: 0, unpublished: 0, problem: reading.reason }
     }),
   }
 }

@@ -1,12 +1,14 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { createElement } from 'react'
+import { createElement, Fragment } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { ProductSheet } from '@/components/ailab/professions/ProductSheet'
+import { labNoscriptBlock } from '@/components/ailab/shell/LabPage'
 import { labExperiment } from '@/content/ailab/catalog'
 import { PROFESSION_SHEETS, sheetCostUsd } from '@/content/ailab/professions/sheets'
 import { formatUsd } from '@/lib/ai/models'
+import { PROFESSION_TRADES } from '@/lib/ai/professions/trace'
 
 describe('la ficha de producto de cada oficio (FR-4915)', () => {
   it('es contenido versionado y se renderiza en el servidor, sin JavaScript (escenario H5.1)', () => {
@@ -29,6 +31,21 @@ describe('la ficha de producto de cada oficio (FR-4915)', () => {
       expect(sheet.doesNot.length).toBeGreaterThanOrEqual(2)
       expect(sheet.real[0]!.es).toMatch(/nada se sube a este sitio/)
     }
+  })
+
+  it('sin JavaScript, la tarjeta O1 del AI Lab trae la ficha completa de los dos oficios', () => {
+    const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;')
+    for (const lang of ['es', 'en'] as const) {
+      const html = renderToStaticMarkup(createElement(Fragment, null, labNoscriptBlock('O1', lang)))
+      expect([...html.matchAll(/data-cw-professions-sheet="(\w+)"/g)].map((match) => match[1])).toEqual([...PROFESSION_TRADES])
+      for (const trade of PROFESSION_TRADES) {
+        const sheet = PROFESSION_SHEETS[trade]
+        for (const item of [sheet.problem, ...sheet.does, ...sheet.doesNot, sheet.hours.manual, sheet.hours.plugin, ...sheet.real]) expect(html).toContain(escape(item[lang]))
+      }
+      expect(html.match(/data-cw-professions-assumption=""/g)).toHaveLength(2)
+      expect(html.match(/data-cw-professions-cost=""/g)).toHaveLength(2)
+    }
+    expect(labNoscriptBlock('A4', 'es')).toBeNull()
   })
 
   it('el costo por caso sale del uso típico del puerto y coincide con la spec y con la tarjeta O1', () => {

@@ -313,6 +313,13 @@
   }
 }
 
+.noscriptBlock {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cw-space-3);
+  min-width: 0;
+}
+
 .disclosure {
   border-top: 1px solid var(--cw-glass-border);
 }
