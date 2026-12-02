@@ -25,7 +25,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: CHERCED-DEV/cotejo/action@6feb68f24e5f95d611941d73372f392a8b787723 # v0.1.0
+      - uses: CHERCED-DEV/cotejo/action@f050aee5832ee6efc4a8e73eb08eea3cfcde8dd6 # v0.3.0
         with:
           specs: 'specs/**/spec.md'
           falla-con: nunca

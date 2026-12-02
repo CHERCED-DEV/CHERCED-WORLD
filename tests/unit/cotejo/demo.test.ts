@@ -132,7 +132,7 @@ describe('métricas en vivo contra la verdad (T4717, FR-4713)', () => {
     expect(run.results.length).toBeGreaterThanOrEqual(report.findings.length)
     expect(run.properties.omittedResults).toBe(0)
     expect(out.markdown).toContain('# Cotejo: reporte de muestra.es.md')
-    expect(out.summary.split('\n')[0]).toContain('cotejo 0.2.0')
+    expect(out.summary.split('\n')[0]).toContain('cotejo 0.3.0')
     expect(out.hash).toBe(reportHash(report))
   })
 })
