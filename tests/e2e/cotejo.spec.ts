@@ -158,10 +158,10 @@ test.describe('Cotejo en el AI Lab (047, historia 1)', () => {
       expect(blocking).toEqual([])
     })
 
-    test('en inglés, la muestra en inglés cuenta como falsos positivos los dos «how many»', async ({ page }) => {
+    test('en inglés, desde Cotejo 0.2.0 «how many» ya no cuenta como falso positivo: precisión de 1.00', async ({ page }) => {
       const { stage } = await analyzeSample(page, 'en')
-      await expect(stage.locator('[data-cw-cotejo-precision]')).toContainText('0.94')
-      await expect(stage.locator('[data-cw-cotejo-in-truth="none"]')).toHaveCount(2)
+      await expect(stage.locator('[data-cw-cotejo-precision]')).toContainText('1.00')
+      await expect(stage.locator('[data-cw-cotejo-in-truth="none"]')).toHaveCount(0)
     })
   })
 
