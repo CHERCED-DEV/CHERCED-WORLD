@@ -96,5 +96,6 @@
   "route.evidence.oficio-costo": "The cost per case from the product sheet, with the hours marked as an assumption (049).",
   "route.evidence.oficio-mcp": "The claude mcp add line to add the trade’s MCP server to your Claude Code (049).",
   "route.evidence.fabrica-olas": "The timeline of the waves: each frozen base and each integration with its date and commit, taken from git (052).",
-  "route.evidence.fabrica-cotejo": "What Cotejo finds in the site’s own specs, with one finding opened at its line on GitHub (052)."
+  "route.evidence.fabrica-cotejo": "What Cotejo finds in the site’s own specs, with one finding opened at its line on GitHub (052).",
+  "route.evidence.pizarra-conflicts": "The counters of both modes with the same seed (lost writes without versions and zero with versions) and a 409 read in the glass box: the version the agent sent, the one the API had and whether it merged or yielded (053)."
 }
