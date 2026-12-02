@@ -1,6 +1,8 @@
 import { miniChercedIdentity } from '@/content/mini-cherced/identity'
 import { formatFact, synergosFacts } from '@/content/synergos'
 import type { Locale } from '@/lib/i18n/config'
+import { LAB_ANCHOR_PREFIX, LAB_PATH } from '@/lib/search/pages'
+import { tokenize } from '@/lib/search/text'
 import type { AssistantFacts } from '@/lib/search/types'
 import type { PageContext } from './page-context'
 import type { AgentSearchHit } from './tools'
@@ -11,7 +13,29 @@ const NAVIGATE: Record<Locale, RegExp> = {
   en: /\b(take me|show me|open|go to|i want to see|navigate)\b/i,
 }
 
-export type SimulatorIntent = 'page' | 'whoami' | 'greeting' | 'name' | 'camilo' | 'identity' | 'work' | 'contact' | 'projects' | 'best' | 'search'
+const QUERY_FILLER = new Set(
+  (
+    'que es son era fue el la los las lo un una unos unas de del al a en y o u e por para con sin sobre como cual cuales quien donde cuando ' +
+    'me mi mis te tu tus se le les su sus nos hay esta este esto estas estos eso esa ese ' +
+    'dime cuentame hablame explicame muestrame ensename llevame abre abrir ver quiero saber sabes conoces puedes podrias ' +
+    'hace hacen funciona funcionan sirve trata ' +
+    'what whats is are was were the an of to in on at for with about how which who where when why ' +
+    'it this that there my you your tell show take open see want know do does did can could please explain'
+  ).split(' '),
+)
+
+const LAB_CARD_ROUTE = new RegExp(`${LAB_PATH}#${LAB_ANCHOR_PREFIX}[a-z0-9]+$`)
+
+export function simulatorQuery(question: string): string {
+  const words = tokenize(question).filter((word) => !QUERY_FILLER.has(word))
+  return words.length > 0 ? words.join(' ') : question.trim()
+}
+
+export function isLabCardRoute(path: string): boolean {
+  return LAB_CARD_ROUTE.test(path)
+}
+
+export type SimulatorIntent ='page' | 'whoami' | 'greeting' | 'name' | 'camilo' | 'identity' | 'work' | 'contact' | 'projects' | 'best' | 'search'
 
 const INTENTS: Array<[Exclude<SimulatorIntent, 'search'>, RegExp]> = [
   ['page', /(esta p[aá]gina|d[oó]nde estoy|qu[eé] hay (aqu[ií]|ac[aá])|this page|where am i|what'?s (on )?here)/i],
@@ -57,6 +81,8 @@ const COPY = {
     found: (title: string, more: number) =>
       more > 0 ? `Encontré "${title}" y ${more} ${more === 1 ? 'cosa más' : 'cosas más'}.` : `Encontré "${title}".`,
     going: (title: string) => `Te llevo a "${title}".`,
+    lab: (title: string, summary: string) => `"${title}" es un experimento del AI Lab. ${summary} ¿Te llevo a su tarjeta?`,
+    labGoing: (title: string) => `Te llevo a la tarjeta de "${title}" en el AI Lab.`,
     page: (title: string, labels: string, first: string) => `Estás en "${title}". Aquí hay ${labels}. Te señalo "${first}".`,
     pageEmpty: (title: string) => `Estás en "${title}". Esta página no tiene secciones para señalar, pero pregúntame lo que quieras de ella.`,
     pageUnknown: 'Desde aquí no alcanzo a ver la página. Ábreme desde el chibi del pie de página y te la recorro.',
@@ -85,6 +111,8 @@ const COPY = {
     nothing: "Oops, I can't find that on the site. Try other words or write to Camilo from Contact.",
     found: (title: string, more: number) => (more > 0 ? `I found "${title}" and ${more} more.` : `I found "${title}".`),
     going: (title: string) => `Taking you to "${title}".`,
+    lab: (title: string, summary: string) => `"${title}" is an AI Lab experiment. ${summary} Want me to take you to its card?`,
+    labGoing: (title: string) => `Taking you to the "${title}" card in the AI Lab.`,
     page: (title: string, labels: string, first: string) => `You're on "${title}". Here you have ${labels}. Let me point at "${first}".`,
     pageEmpty: (title: string) => `You're on "${title}". This page has no sections to point at, but ask me anything about it.`,
     pageUnknown: "I can't see the page from here. Open me from the chibi in the footer and I'll walk you through it.",
@@ -187,6 +215,10 @@ export function simulatorReply(
   }
   const top = hits[0]
   if (!top) return { text: copy.nothing, open: null }
+  if (isLabCardRoute(top.ruta)) {
+    if (navigate) return { text: copy.labGoing(top.titulo), open: top.ruta }
+    return { text: copy.lab(top.titulo, firstSentence(top.texto)), open: null }
+  }
   const intro = copy.found(top.titulo, hits.length - 1)
   const detail = firstSentence(top.texto)
   if (navigate && top.ruta.startsWith('/')) return { text: `${intro} ${copy.going(top.titulo)}`, open: top.ruta }
