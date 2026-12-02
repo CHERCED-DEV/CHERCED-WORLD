@@ -670,5 +670,8 @@
   "ailab.b1.privacy": "The recorded script sends nothing. If you chat live with your account, your messages go to Google (Gemini), Anthropic (Claude) or OpenAI, and I ask you first. Use made-up names: this site stores neither the conversation, nor the orders, nor your decisions, and the trace masks phone numbers and emails.",
   "ailab.o1.title": "Trades with an agent: Despacho and Obra",
   "ailab.o1.summary": "The two A4 showcases, with an agent on top. You ask the lawyer’s fictional case and it answers citing its pieces, without answering law from memory; you dictate the site log to the engineer the way people talk and Python works out the quantities and the cost. Each trade brings its plugin, its MCP server and its evals.",
-  "ailab.o1.privacy": "Suggested questions and entries send nothing. If you write your own with your account, the text goes to Google (Gemini), Anthropic (Claude) or OpenAI, and I ask you first; this site does not store it. The Obra estimate runs in your browser with Pyodide and numpy, downloaded from cdn.jsdelivr.net only if you give permission. All the material is made up."
+  "ailab.o1.privacy": "Suggested questions and entries send nothing. If you write your own with your account, the text goes to Google (Gemini), Anthropic (Claude) or OpenAI, and I ask you first; this site does not store it. The Obra estimate runs in your browser with Pyodide and numpy, downloaded from cdn.jsdelivr.net only if you give permission. All the material is made up.",
+  "ailab.a14.title": "Multi-agent whiteboard: the 409 in plain sight",
+  "ailab.a14.summary": "Three agents, one whiteboard: without versions work is lost; with ETags, a 409.",
+  "ailab.a14.privacy": "It's a simulation in your browser: the agents are rules, the API lives in the page's memory and nothing leaves your device or gets stored. The app and its notes are made up."
 }

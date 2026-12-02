@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { PizarraNoscript } from '@/components/ailab/pizarra/PizarraNoscript'
 import { ProductSheet } from '@/components/ailab/professions/ProductSheet'
 import { labCatalog, labThemes } from '@/content/ailab/catalog'
 import type { LabExperiment, LabExperimentId } from '@/content/types'
@@ -44,7 +45,9 @@ export function themeSectionId(theme: string): string {
 }
 
 export function labNoscriptBlock(id: LabExperimentId, lang: Locale): ReactNode {
-  return id === 'O1' ? PROFESSION_TRADES.map((trade) => <ProductSheet key={trade} lang={lang} trade={trade} />) : null
+  if (id === 'O1') return PROFESSION_TRADES.map((trade) => <ProductSheet key={trade} lang={lang} trade={trade} />)
+  if (id === 'A14') return <PizarraNoscript lang={lang} />
+  return null
 }
 
 export function LabPageView({ lang, labels, cardLabels, consentLabels, clearLabels, cards }: LabPageViewProps) {
