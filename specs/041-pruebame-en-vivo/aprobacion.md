@@ -270,10 +270,10 @@ diseño y palabras propias, y nada específico de ese proyecto en un repo públi
 
 | Spec | Qué hace | Línea | Estado |
 |---|---|---|---|
-| 052 | «Así se construye»: tu método spec-driven explicado en una página pública, con datos reales del repo y Cotejo corriendo sobre tus propias specs | L11 | ☑ Provisional |
-| 053 | Pizarra multiagente: tres agentes escriben en un tablero compartido con concurrencia optimista; el 409 y la pérdida de escrituras se ven, en el navegador y sin gasto | L12 | ☑ Provisional |
-| 054 | Visor seguro del HTML que genera la IA, dentro de la A8: iframe aislado, sin scripts y con su caja de cristal | L14 | En cola |
-| 055 | Cotejo 0.3.0: reglas de oficio para specs (detalle de implementación que va en el plan, «No incluye» obligatorio y criterios atómicos) | L13 | ☑ Provisional |
+| 052 | «Así se construye»: tu método spec-driven explicado en una página pública, con datos reales del repo y Cotejo corriendo sobre tus propias specs | L11 | ☑ Provisional · en `dev` |
+| 053 | Pizarra multiagente: tres agentes escriben en un tablero compartido con concurrencia optimista; el 409 y la pérdida de escrituras se ven, en el navegador y sin gasto | L12 | ☑ Provisional · en `dev` |
+| 054 | Visor seguro del HTML que genera la IA, dentro de la A8: iframe aislado, sin scripts y con su caja de cristal | L14 | ☑ Provisional · en `dev` |
+| 055 | Cotejo 0.3.0: reglas de oficio para specs (detalle de implementación que va en el plan, «No incluye» obligatorio y criterios atómicos) | L13 | ☑ Provisional · publicado y en `dev` |
 
 ### Enmienda de la constitución 3.0.0 → 3.1.0
 
@@ -345,6 +345,28 @@ El detalle está en [plan.md](./plan.md). Los cinco que más pesan:
     avisos de `next` desaparecen. `npm audit` sigue marcando siete moderados de otra cadena que ya estaba antes:
     `minimatch` dentro de `typescript-eslint`, que solo corre en el lint y no llega al sitio.
 - [ ] Conseguir dos personas que cronometren la ruta.
+- [ ] Ola 4, en provisional y ya en `dev` desde el 2 de diciembre: confirmar, cambiar o tumbar cada spec.
+  - **052, «Así se construye»:** P-5201 a P-5208. La que más pesa es P-5203: la página publica tus palabras del
+    registro de decisiones, salvo las filas que mencionan el proyecto de referencia. También medir SC-5206: una
+    persona que no conoce el sitio explica el flujo en cinco minutos o menos.
+  - **053, pizarra multiagente (A14):** P-5301 a P-5308. La que más pesa es P-5302: 409 para la versión vieja,
+    frente al 412 que espera un cliente HTTP genérico. Y cronometrar SC-5310.
+  - **054, visor seguro (dentro de la A8):** P-5401 a P-5408. Las que más pesan son:
+    - P-5403: los enlaces se ven pero no navegan;
+    - P-5405: no hay modo «sin saneador» en pantalla;
+    - P-5402: el tope de 50 KB para pegar.
+
+    Además, decidir si los iframes reciben el foco con Tab.
+  - **055, Cotejo 0.3.0:** P-5501 a P-5507. Las que más pesan son P-5502 (saltar «Cómo quedó») y P-5503 (un escenario
+    con dos resultados cuenta como compuesto). Además:
+    - decidir si las 24 specs viejas sin «No incluye» lo suman o entran en una línea base;
+    - repetir el bench en una máquina quieta.
+  - **La O1 sin JavaScript:** queda a dos columnas en escritorio. Es una línea de CSS; se quita si no te gusta.
+  - **Mini Cherced:** con 25 tarjetas, su instrucción pasa el tope.
+    - En español se queda con 7 de sus 10 ejemplos de identidad, y en inglés con 9. Los que exigen las pruebas
+      siguen.
+    - Cada tarjeta nueva le quita más. Hay que decidir entre subir `KNOWLEDGE_MAX_CHARS`, que cuesta un poco más por
+      mensaje, y acortar más su mapa del sitio.
 - [ ] Autorizar, cuando quieras, las corridas que gastan:
   - la traza de respaldo, unos 0,10 USD;
   - `arena:run`, unos 0,16 USD más OpenAI;
