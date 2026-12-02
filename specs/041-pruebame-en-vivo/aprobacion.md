@@ -274,8 +274,8 @@ diseño y palabras propias, y nada específico de ese proyecto en un repo públi
 | 053 | Pizarra multiagente: tres agentes escriben en un tablero compartido con concurrencia optimista; el 409 y la pérdida de escrituras se ven, en el navegador y sin gasto | L12 | ☑ Provisional · en `dev` |
 | 054 | Visor seguro del HTML que genera la IA, dentro de la A8: iframe aislado, sin scripts y con su caja de cristal | L14 | ☑ Provisional · en `dev` |
 | 055 | Cotejo 0.3.0: reglas de oficio para specs (detalle de implementación que va en el plan, «No incluye» obligatorio y criterios atómicos) | L13 | ☑ Provisional · publicado y en `dev` |
-| 056 | Guardarraíles de costo de LLM: una GitHub Action propia, con CLI y núcleo puro, que dice si un PR sube el costo de las llamadas a LLM por encima del presupuesto del repo; repo nuevo, local hasta tu sí para hacerlo público (P-5601) | L15 | ☑ Provisional · ola 5 |
-| 057 | Escalera de costo para Despacho, dentro de la O1: reglas, búsqueda, modelo barato con citas verificadas, modelo fuerte solo si hace falta y falla cerrada con evidencia negativa | L16 | ☑ Provisional · ola 5 |
+| 056 | Guardarraíles de costo de LLM: una GitHub Action propia, con CLI y núcleo puro, que dice si un PR sube el costo de las llamadas a LLM por encima del presupuesto del repo; repo nuevo, local hasta tu sí para hacerlo público (P-5601) | L15 | ☑ Provisional · ola 5, integrada |
+| 057 | Escalera de costo para Despacho, dentro de la O1: reglas, búsqueda, modelo barato con citas verificadas, modelo fuerte solo si hace falta y falla cerrada con evidencia negativa | L16 | ☑ Provisional · ola 5, integrada |
 
 ### Enmienda de la constitución 3.0.0 → 3.1.0
 
@@ -369,6 +369,22 @@ El detalle está en [plan.md](./plan.md). Los cinco que más pesan:
       siguen.
     - Cada tarjeta nueva le quita más. Hay que decidir entre subir `KNOWLEDGE_MAX_CHARS`, que cuesta un poco más por
       mensaje, y acortar más su mapa del sitio.
+- [ ] Ola 5, en provisional, confirmar, cambiar o tumbar cada spec.
+  - **056, guardarraíles de costo de LLM:** el repo `costo-llm` está en local, sin remoto.
+    - P-5601: el sí para crear el repo público y su release.
+    - P-5602: el workflow en el sitio, después del release.
+    - P-5605: con qué volumen se calcula el presupuesto del sitio. Con todos los topes diarios llenos, el sitio daría
+      unos 585 USD al mes, unas 23 veces el techo de 25 USD; hoy lo frena el libro mensual de la 043.
+    - P-5613: si se queda el techo diario de 25 USD.
+    - Repetir el tiempo de la CLI (SC-5607) en una máquina quieta.
+  - **057, escalera de costo para Despacho:** cuesta un 60 % menos que ir directo al modelo fuerte (simulado).
+    - P-5703: el tope por pregunta queda en 0,06 USD, no en 0,05, para que quepa el modelo fuerte de Claude. El peor
+      mes sube de 15 a 18 USD.
+    - P-5706: las piezas que se contradicen van al modelo fuerte. Por eso un caso de 4 preguntas sube de 0,03 a
+      0,05 USD.
+    - P-5701: una pregunta de derecho que las reglas no detectan recibe «no está en el material».
+    - Con solo la llave de Gemini, el peldaño fuerte llama a `gemini-4-argon`, que sigue esperando tu aprobación
+      (P-4301).
 - [ ] Autorizar, cuando quieras, las corridas que gastan:
   - la traza de respaldo, unos 0,10 USD;
   - `arena:run`, unos 0,16 USD más OpenAI;
