@@ -1,0 +1,91 @@
+# Presupuesto de costo de LLM del sitio, para costo-llm (spec 056).
+# Precios: los de lib/ai/pricing.ts, con su fuente y su fecha.
+# Volumen: el peor caso, el tope diario global de cada línea de gasto en lib/security/rate-limit.ts (P-5605).
+#   El comentario de cada funcionalidad nombra ese tope. Las pruebas sin cuenta cuentan como sesiones completas.
+# Topes: el techo de 25 USD y la meta de 10 USD al mes de la 043 (lib/ai/budget/config.ts), y un techo diario de 25 USD (P-5613).
+# tests/unit/costo/budget-file.test.ts falla si este archivo se separa de esas fuentes.
+version: 1
+
+prices:
+  maxAgeDays: 60
+  providers:
+    gemini: { source: https://ai.google.dev/gemini-api/docs/pricing, checkedAt: 2026-11-27 }
+    claude: { source: https://platform.claude.com/docs/en/about-claude/pricing, checkedAt: 2026-11-27 }
+    openai: { source: https://developers.openai.com/api/docs/pricing, checkedAt: 2026-11-27 }
+  models:
+    gemini-3.8-live: { provider: gemini, input: 0.75, output: 4.5, modalities: { audio: { input: 3, output: 12 }, image: { input: 1 } } }
+    gemini-3.8-flash: { provider: gemini, input: 0.75, output: 3.75, validUntil: 2026-12-31 }
+    gemini-3.8-flash-tts: { provider: gemini, input: 0.75, output: 9, modalities: { audio: { output: 9 } }, validUntil: 2026-12-31 }
+    gemini-3.1-flash-image: { provider: gemini, input: 0.5, output: 3, modalities: { image: { input: 0.5, output: 52 } } }
+    gemini-4-argon: { provider: gemini, input: 4, output: 20 }
+    claude-haiku-5-5: { provider: claude, input: 0.1, output: 0.5, longContext: { above: 100000, input: 0.5, output: 2.5 } }
+    claude-sonnet-5-5: { provider: claude, input: 2, output: 10 }
+    claude-opus-5-5: { provider: claude, input: 4, output: 20 }
+    claude-sonnet-5: { provider: claude, input: 2, output: 10 }
+    claude-opus-5: { provider: claude, input: 5, output: 25 }
+    claude-opus-4-8: { provider: claude, input: 5, output: 25 }
+    gpt-6-luna: { provider: openai, input: 0.1, output: 0.5, longContext: { above: 272000, input: 0.2, output: 0.75 } }
+    gpt-6.2-sol: { provider: openai, input: 2, output: 10, longContext: { above: 272000, input: 4, output: 15 } }
+    gpt-6.2-astra: { provider: openai, input: 8, output: 40, longContext: { above: 272000, input: 16, output: 60 } }
+
+usage:
+  - path: lib/ai/models.ts
+    export: TYPICAL_USE
+
+evals:
+  - path: content/ailab/evals/results.json
+    feature: evals-mini-cherced
+  - path: content/ailab/gates/results.json
+    feature: evals-gates
+  - path: content/ailab/kb/evals/results.json
+    feature: evals-kb
+  - path: content/ailab/professions/despacho/results.json
+    feature: evals-despacho
+  - path: content/ailab/professions/obra/results.json
+    feature: evals-obra
+  - path: content/ailab/pyme/evals/results.json
+    feature: evals-pyme
+
+features:
+  V5: { line: mini-cherced, perDay: 20 } # agentDaily
+  V5-trial: { use: V5, line: mini-cherced, perDay: 15 } # agentTrialDaily
+  A6: { line: ai-lab, perDay: 50 } # matchDaily
+  code: { line: ai-lab, perDay: 80 } # codeDaily
+  A9: { line: ai-lab, perDay: 100 } # diagramDaily
+  A7: { line: ai-lab, perDay: 100 } # writeDaily
+  A8: { use: shot, line: ai-lab, perDay: 60 } # shotDaily
+  V6: { line: ai-lab, perDay: 30 } # subtitlesDaily
+  P1: { line: ai-lab, perDay: 20 } # pixelDaily
+  panel: { line: panel, perDay: 200 } # panelAiDaily
+  cover: { line: panel, perDay: 12 } # panelCoverDaily
+  listen: { use: listenChunk, line: blog, perDay: 600 } # listenDaily
+  arena: { line: ai-lab, perDay: 10 } # arenaDaily
+  gates: { line: ai-lab, perDay: 6 } # gatesDaily
+  K1: { use: kb, line: ai-lab, perDay: 20 } # kbDaily
+  B1: { use: pymeTurn, line: ai-lab, perDay: 30 } # pymeTurnDaily
+  O1: { use: despacho, line: ai-lab, perDay: 10 } # professionsDaily
+  evals-mini-cherced: { line: evals }
+  evals-gates: { line: evals }
+  evals-kb: { line: evals }
+  evals-despacho: { line: evals }
+  evals-obra: { line: evals }
+  evals-pyme: { line: evals }
+
+prompts:
+  # Hasta KB_MAX_TOOL_STEPS (3) pasos más la respuesta: el prompt de sistema viaja hasta 4 veces por pregunta.
+  - path: lib/ai/kb/prompt.ts
+    export: KB_SYSTEM
+    features: [K1]
+    callsPerRun: 4
+
+limits:
+  - id: techo-mensual
+    period: month
+    usd: 25
+  - id: meta-mensual
+    period: month
+    usd: 10
+    kind: goal
+  - id: techo-diario
+    period: day
+    usd: 25
