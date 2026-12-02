@@ -29,7 +29,7 @@ function Group({ lang, dict, group, gitRef, open }: { lang: Locale; dict: Dictio
   return (
     <details className={styles.group} open={open} data-cw-fab-group={group.wave ?? 'sin-ola'}>
       <summary>{label}</summary>
-      <div className={styles.tableWrap}>
+      <div className={styles.tableWrap} role="region" aria-label={label} tabIndex={0}>
         <table className={styles.table}>
           <caption className="cw-visually-hidden">{label}</caption>
           <thead>

@@ -107,8 +107,8 @@ specs que no pudo leer.
    familias con su número.
 2. **Dado** un ejemplo, **cuando** se abre su enlace, **entonces** lleva al archivo y a la línea en GitHub, y el texto
    explica por qué Cotejo lo señala.
-3. **Dado** una spec en la que Cotejo falla, **cuando** aparece, **entonces** dice que no se pudo revisar y por qué, y no
-   cuenta cero hallazgos.
+3. **Dado** una spec en la que Cotejo falla, **cuando** aparece, **entonces** dice que no se pudo revisar y por
+   qué, y no cuenta cero hallazgos.
 
 ### H5 — Seguir explorando (P3)
 
@@ -132,12 +132,12 @@ Protocol) público. La ruta suma una estación que lleva a esta página.
 - Cotejo falla con una spec: la fila dice «no se pudo revisar» con el motivo, y los totales no la cuentan.
 - Una carpeta numerada no tiene `spec.md`: entra al inventario como «notas», sin línea de estado ni hallazgos.
 - Una spec no dice a qué ola pertenece: la columna de ola queda vacía con su texto para lector de pantalla.
-- Una etiqueta de contrato es anterior a la primera base de ola: queda fuera de la línea de tiempo, y el recolector lo
-  dice en su salida.
+- Una etiqueta de contrato es anterior a la primera base de ola: queda fuera de la línea de tiempo, y la página dice
+  cuántas quedaron fuera.
 - Un título, un asunto o un fragmento trae un correo, un enlace o una ruta privada: el recolector lo limpia antes de
   guardarlo.
-- En la página en inglés, los títulos de las specs, los fragmentos y las palabras del autor van en español, como están en
-  el repo, marcados con su idioma.
+- En la página en inglés, los títulos de las specs, los fragmentos y las palabras del autor van en español, como están
+  en el repo, marcados con su idioma.
 
 ## Requisitos
 
@@ -155,8 +155,8 @@ Protocol) público. La ruta suma una estación que lleva a esta página.
   sesión que integra y el push por ola.
 - **FR-5207** La sección de pruebas muestra los tres niveles de la suite e2e, el comando de verificación antes de cada
   push y el número de archivos de prueba unitarios, de contrato y e2e, todo leído del repo.
-- **FR-5208** El inventario trae una fila por cada carpeta numerada de `specs/`, con número, título, estado, ola, línea y
-  enlace al archivo principal en GitHub.
+- **FR-5208** El inventario trae una fila por cada carpeta numerada de `specs/`, con número, título, estado, ola,
+  línea y enlace al archivo principal en GitHub.
 - **FR-5209** El estado de cada spec sale de reglas fijas y explicadas en la página:
   - sin `spec.md`, «notas»;
   - con «provisional» en su línea de estado, «provisional»;
@@ -199,10 +199,11 @@ Protocol) público. La ruta suma una estación que lleva a esta página.
 ## Criterios de éxito
 
 - **SC-5201** El 100 % de las carpetas numeradas de `specs/` al commit de los datos aparece en el inventario.
-- **SC-5202** El 100 % de las etiquetas `041-base-olaN`, `*-congelad*` y `*-base` y de los merges `merge(041): integra la
-  L*` alcanzables desde ese commit, y posteriores a la primera base, aparece en la línea de tiempo con su fecha.
-- **SC-5203** En un repo de prueba, los conteos por severidad y por familia que guarda el recolector son iguales a los de
-  correr `cotejo-core` sobre el mismo archivo.
+- **SC-5202** El 100 % de las etiquetas `041-base-olaN`, `*-congelad*` y `*-base` y de los merges
+  `merge(041): integra la L*` alcanzables desde ese commit, y posteriores a la primera base, aparece en la línea de
+  tiempo con su fecha.
+- **SC-5203** En un repo de prueba, los conteos por severidad y por familia que guarda el recolector son iguales a los
+  de correr `cotejo-core` sobre el mismo archivo.
 - **SC-5204** Sin JavaScript, la página muestra el diagrama, la lista de pasos, el inventario, las olas y Cotejo.
 - **SC-5205** Cero violaciones críticas o serias de axe, y a 390×844 la página no se desplaza a lo ancho.
 - **SC-5206** El autor, o una persona que no conoce el sitio, explica el flujo después de leer la página durante 5
@@ -245,3 +246,65 @@ Protocol) público. La ruta suma una estación que lleva a esta página.
 | P-5206 | ¿Cada cuánto se regeneran los datos? | Al integrar cada ola, con `npm run fabrica:datos`, en la sesión que integra |
 | P-5207 | ¿Se muestra el estado escrito de las primeras specs aunque diga «Draft»? | Sí, tal como está, con una nota que explica por qué |
 | P-5208 | ¿A qué prueba de la ruta suma la estación? | Prueba 4 (entrega con IA) y también la 3 (código real), con 2 minutos |
+
+## Cómo quedó (2 de diciembre de 2026)
+
+Construida por la línea L11 en la rama `lane/052-fabrica`, desde la etiqueta `041-base-ola4`, con las preguntas abiertas
+en su valor por defecto. La Fase 0 va en un commit `base(052):` aparte (T5201 a T5204). Faltan la estación en el
+registro de la ruta con sus textos de evidencia, regenerar los datos al integrar la ola y la etiqueta `052-base`
+(T5205), que son del integrador, y lo del autor (abajo).
+
+**Los datos.** `npm run fabrica:datos` lee lo que está en el commit actual con `git show` y `git ls-tree`, nunca el
+árbol de trabajo ni las carpetas `privado/`, y avisa si hay cambios sin commit en `specs/`. Al cierre trae:
+- 52 carpetas numeradas;
+- 21 eventos de olas: cinco bases (la `041-base-ola2b` cuenta en la ola 2), siete contratos congelados y nueve
+  integraciones;
+- las 13 decisiones del registro, con las palabras del autor;
+- los ocho principios de la constitución 3.0.0, cuatro de ellos bloqueantes;
+- los archivos de prueba por nivel y los comandos de `verify` y `prebuild`;
+- Cotejo sobre 49 archivos `spec.md`.
+
+La etiqueta `041-base-pulido` no entra: no cumple los patrones del pedido. La página no lee git: en Vercel solo importa
+`content/fabrica/datos.json`, y si no cumple su esquema lo dice en cada sección.
+
+**El estado de las specs.** Con las reglas de FR-5209 quedan 32 construidas, cuatro en construcción (013, 017, 041 y
+051), nueve en borrador (001 a 007, 009 y 010), tres notas (012, 014 y 015), tres sin estado escrito (011, 016 y 018)
+y esta, provisional. La línea de estado se clasifica con `classifyStatus` del tablero de la 045.
+
+**Cotejo sobre las specs del sitio.** `cotejo-core` 0.2.0 revisa 48 specs y encuentra 554 hallazgos: 41 errores, 220
+avisos y 293 notas.
+- Por familia: IDs 245 (35 errores, todos de un ID definido dos veces), glosario 189 (acrónimos sin definir),
+  estructura 61, lenguaje 50, referencias 6 (errores), números 2 y duplicados 1.
+- Se cae con la 051, y la página lo dice con el error tal como sale. Una línea de continuación que es solo «28.» se lee
+  como un ítem de lista ordenada sin contenido, y `flushItem` lee `.line` de `undefined`. Lo reproduce el texto
+  `- uno` seguido de la línea `  28.`, y también `1. a` seguido de `2.`.
+- Su mensaje de acrónimos dice «se usa 1 veces».
+
+Las dos cosas quedan para la 055 (Cotejo 0.3.0). Esta spec sale sin hallazgos: Cotejo corrió sobre ella antes de cada
+commit, y se ajustaron «entrega rápida», «varios», «pocos» y «MCP» sin definir.
+
+**Decisiones propias que el plan no fijaba.**
+- Los ejemplos citan la línea fuente y no el texto de la unidad, con «…» cuando la línea sigue o continúa, y marcan el
+  término señalado. Salen de cuatro familias, porque las specs de la 041 en adelante solo tienen esas.
+- El registro de decisiones va como lista, con cinco a la vista y el resto plegado: en el celular, una tabla de cuatro
+  columnas medía casi seis pantallas.
+- Las olas son plegables, con las dos más nuevas abiertas. El inventario usa el título como enlace, sin columna de
+  archivo. A 390 px, la tabla de Cotejo spec por spec muestra solo el número, y el título queda para el lector de
+  pantalla.
+- Las tablas que se pueden desplazar son regiones con nombre y foco, por la regla `scrollable-region-focusable` de axe.
+- La URL del MCP se arma con `SITE_ORIGIN` y `PORTFOLIO_MCP_PATH`. Los enlaces a GitHub usan `repoFileUrl` con el commit
+  de `deployInfo`, o `main` fuera de Vercel.
+- La página no agrega tarjetas al AI Lab, así que la instrucción de Mini Cherced no crece.
+
+**Revisión a mano.** En `next dev --webpack` en el puerto 3152, sin llaves y con la base en memoria. Capturas de
+390×844 en Chromium y WebKit, en español y en inglés, en tema claro y oscuro, y de 1280 en escritorio:
+- la página no se desplaza a lo ancho;
+- no sale ningún pedido fuera del sitio;
+- el enlace del tablero de ingeniería queda debajo de la zona horaria, sin cambiar el resto del encabezado.
+
+El e2e `tests/e2e/fabrica.spec.ts` pasa en `desktop-chromium`, `mobile-chromium` y `no-js`.
+
+**Pendiente del autor.**
+- Revisar la spec provisional y sus valores por defecto (P-5201 a P-5208), en especial publicar sus palabras del
+  registro (P-5203).
+- Medir SC-5206 con una persona que no conoce el sitio.

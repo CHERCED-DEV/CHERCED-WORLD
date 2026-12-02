@@ -62,7 +62,7 @@ function Examples({ dict, data, gitRef, lang }: Props) {
 
 function SpecTable({ lang, dict, rows, label, gitRef }: { lang: Locale; dict: Dictionary; rows: CotejoRow[]; label: string; gitRef: string | null }) {
   return (
-    <div className={styles.tableWrap}>
+    <div className={styles.tableWrap} role="region" aria-label={label} tabIndex={0}>
       <table className={`${styles.table} ${styles.compact}`}>
         <caption className="cw-visually-hidden">{label}</caption>
         <thead>
@@ -137,7 +137,7 @@ export function CotejoSection(props: Props) {
           <p>{t(dict, 'fabrica.cotejo.totals', { reviewed: integer(summary.reviewed, lang), clean: integer(summary.clean, lang) })}</p>
           <p>{t(dict, 'fabrica.cotejo.honest')}</p>
           <h3 className={styles.h3}>{t(dict, 'fabrica.cotejo.families.title')}</h3>
-          <div className={styles.tableWrap}>
+          <div className={styles.tableWrap} role="region" aria-label={t(dict, 'fabrica.cotejo.families.title')} tabIndex={0}>
             <table className={styles.table} data-cw-fab-families={summary.families.length}>
               <caption className="cw-visually-hidden">{t(dict, 'fabrica.cotejo.families.title')}</caption>
               <thead>

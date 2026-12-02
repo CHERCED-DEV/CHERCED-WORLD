@@ -115,10 +115,9 @@ Van en commits `base(052):`, para que el integrador las revise aparte.
       number, slug, main, heading, statusText, outcome, wave, lane,
       cotejo: { profile, units, counts: { error, warning, note }, families, hash } | { failed } | null
     }],
-    events: [{ kind: 'base' | 'frozen' | 'merge', name, date, sha, wave, lane?, spec?, title? }],
+    events: [{ kind: 'base' | 'frozen' | 'merge', name, date, sha, lane?, spec?, title? }],
     approvals: [{ date, specs, decision, words }],
-    examples: [{ spec, file, line, rule, family, severity, fragment, why: { es, en } }],
-    skipped: [{ name, reason }]
+    examples: [{ spec, file, line, rule, family, severity, fragment, term, why: { es, en } }]
   }
   ```
 - `fabricaStation` y `FABRICA_EVIDENCE_TEXT`, en `content/fabrica/station.ts`: prueba 4, `alsoProves: [3]`,
