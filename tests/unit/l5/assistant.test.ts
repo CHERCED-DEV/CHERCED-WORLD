@@ -108,7 +108,7 @@ describe('respuestas honestas', () => {
     for (const question of questions) {
       for (const link of ask(assistants, question).links) {
         if (link.external) expect(link.href).toMatch(/^(https:\/\/|mailto:)/)
-        else expect(link.href).toMatch(/^\/(es|en)(\/(aboutMe|services|portfolio(\/\d+)?|blog(\/[\w-]+)?|contactMe|privacy))?$/)
+        else expect(link.href).toMatch(/^\/(es|en)(\/(aboutMe|services|portfolio(\/\d+)?|blog(\/[\w-]+)?|contactMe|privacy|ingenieria|asi-se-construye|mcp|ai-lab(\/(ruta|codigo|evals)|#lab-[a-z0-9]+)?))?$/)
       }
     }
   })
