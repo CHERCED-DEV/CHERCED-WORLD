@@ -1,8 +1,11 @@
 import 'server-only'
 import { labCatalog } from '@/content/ailab/catalog'
 import { miniChercedIdentity, type IdentityItem, type MiniChercedIdentity } from '@/content/mini-cherced/identity'
+import type { LabExperiment } from '@/content/types'
 import type { Locale } from '@/lib/i18n/config'
+import { localizedPath } from '@/lib/i18n/paths'
 import { buildSearchIndex } from '@/lib/search/build-index'
+import { LAB_ANCHOR_PREFIX, LAB_PATH } from '@/lib/search/pages'
 import type { AssistantFacts } from '@/lib/search/types'
 import type { InterviewTrack } from '@/content/ailab/interview'
 import { AGENT_NAME } from './config'
@@ -12,7 +15,7 @@ import { ANONYMOUS_VIEWER, type AgentViewer } from './viewer'
 
 export const KNOWLEDGE_MAX_CHARS = 36_000
 
-export const LAB_SUMMARY_MAX_CHARS = 80
+export const LAB_GROWTH_CARDS = 10
 
 const LANGUAGE: Record<Locale, string> = { es: 'español', en: 'inglés' }
 
@@ -41,11 +44,21 @@ export function persona(lang: Locale, author: string): string {
   ].join('\n')
 }
 
+export function labLine(experiment: Pick<LabExperiment, 'id' | 'title'>, lang: Locale): string {
+  return `- ${experiment.id} ${experiment.title[lang]}`
+}
+
+export function labIntro(lang: Locale): string {
+  const lab = localizedPath(lang, LAB_PATH)
+  return `Página: ${lab}. Cada tarjeta se abre con ${lab}#${LAB_ANCHOR_PREFIX}<id en minúsculas>. Aquí van solo su id y su título: antes de contar qué hace una, cómo corre o qué se decidió en ella, búscala con ${SEARCH_TOOL}.`
+}
+
 export function siteMap(lang: Locale, facts: AssistantFacts): string {
   const lines: string[] = []
   lines.push('# Páginas')
   for (const page of Object.values(facts.pages)) lines.push(`- ${page.title}: ${page.url}`)
   lines.push(`- AI Lab: /${lang}/ai-lab`, `- Synergos: /${lang}/synergos`, `- Catálogo del blog: /${lang}/blog/catalog`)
+  for (const page of facts.sitePages) lines.push(`- ${page.title}: ${page.url}`)
   lines.push('', `# Sobre ${facts.author}`, clip(facts.about, 900))
   if (facts.career.length) {
     lines.push('', '# Carrera')
@@ -58,8 +71,8 @@ export function siteMap(lang: Locale, facts: AssistantFacts): string {
     lines.push(`- ${project.title} (${project.era}) ${project.url}: ${clip(project.summary, 260)} Stack: ${project.technologies.slice(0, 8).join(', ')}.`)
   lines.push('', '# Posts del blog')
   for (const post of facts.posts) lines.push(`- ${post.title} (${post.date}) ${post.url}: ${clip(post.description, 200)}`)
-  lines.push('', '# Experimentos del AI Lab', `Página: /${lang}/ai-lab`)
-  for (const experiment of labCatalog) lines.push(`- ${experiment.id} ${experiment.title[lang]}: ${clip(experiment.summary[lang], LAB_SUMMARY_MAX_CHARS)}`)
+  lines.push('', '# Experimentos del AI Lab', labIntro(lang))
+  for (const experiment of labCatalog) lines.push(labLine(experiment, lang))
   if (facts.architecture) lines.push('', '# Synergos por dentro', `${facts.architecture.title}: ${facts.architecture.url}`)
   lines.push('', '# Habilidades principales', facts.skills.tech.slice(0, 14).map((skill) => skill.label).join(', '))
   if (facts.languages.length) lines.push('', '# Idiomas', facts.languages.map((item) => `${item.name}${item.level ? ` (${item.level})` : ''}`).join(', '))
