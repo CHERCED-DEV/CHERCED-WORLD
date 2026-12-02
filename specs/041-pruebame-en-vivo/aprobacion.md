@@ -276,6 +276,8 @@ diseño y palabras propias, y nada específico de ese proyecto en un repo públi
 | 055 | Cotejo 0.3.0: reglas de oficio para specs (detalle de implementación que va en el plan, «No incluye» obligatorio y criterios atómicos) | L13 | ☑ Provisional · publicado y en `dev` |
 | 056 | Guardarraíles de costo de LLM: una GitHub Action propia, con CLI y núcleo puro, que dice si un PR sube el costo de las llamadas a LLM por encima del presupuesto del repo; repo nuevo, local hasta tu sí para hacerlo público (P-5601) | L15 | ☑ Provisional · ola 5, integrada |
 | 057 | Escalera de costo para Despacho, dentro de la O1: reglas, búsqueda, modelo barato con citas verificadas, modelo fuerte solo si hace falta y falla cerrada con evidencia negativa | L16 | ☑ Provisional · ola 5, integrada |
+| 058 | El buscador y Mini Cherced al día: el índice del sitio aprende las 25 tarjetas y las páginas nuevas, y el mapa de Mini Cherced se aligera para caber en su tope con sus 10 ejemplos | L17 | ☑ Provisional · ola 6 |
+| 059 | El AI Lab rápido con 25 tarjetas: medir contra producción, mejorar sin cambio visual y volver a medir | L18 | ☑ Provisional · ola 6 |
 
 ### Enmienda de la constitución 3.0.0 → 3.1.0
 
@@ -408,3 +410,4 @@ El detalle está en [plan.md](./plan.md). Los cinco que más pesan:
 | 27 de noviembre de 2026 | 047 | P-4714: crear el repo público `CHERCED-DEV/cotejo` cuando el núcleo esté listo | «Sí, créalo» |
 | 28 de noviembre de 2026 | 048, 049 y 050 | Aprobadas, con sus preguntas abiertas en su valor por defecto. Siguen esperando al autor la revisión de los datos ficticios antes de publicar (P-4802, P-4904 y P-5002), las horas medidas de la 049 (P-4902) y no enlazar el repo del espacio legal hasta cerrar P-420 (P-4903) | «Sí, apruébalas» |
 | 29 de noviembre de 2026 | 052, 053, 054 y 055 | Ola 4 de crecimiento en provisional, con sus valores por defecto; las decisiones esperan la revisión del autor. Nada específico del proyecto de referencia entra al repo público antes de P-4105 | «quiero que sigamos incrementando producto», «procede autónomamente» |
+| 2 de diciembre de 2026 | 058 y 059 | Ola 6 en provisional: el buscador y Mini Cherced al día, y el AI Lab rápido con 25 tarjetas | «Arranca la ola 6» |
