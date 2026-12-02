@@ -1,0 +1,1489 @@
+{
+  "asOf": "2026-12-02",
+  "budget": {
+    "baseSha256": null,
+    "changed": false,
+    "path": ".costo-llm.yml",
+    "sha256": "e4b068007b9154ce23d634ca12d4e771b563cba85bbca985e6c1c162c52475c8"
+  },
+  "counter": "aprox-1",
+  "exitCode": 0,
+  "features": [
+    {
+      "after": {
+        "byProvider": {
+          "gemini": 0.012
+        },
+        "models": [
+          "gemini-3.8-flash"
+        ],
+        "perDayUsd": 0.6,
+        "perMonthUsd": 18,
+        "perRunUsd": 0.012,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 7000,
+          "output": 1800
+        }
+      },
+      "before": {
+        "byProvider": {
+          "gemini": 0.012
+        },
+        "models": [
+          "gemini-3.8-flash"
+        ],
+        "perDayUsd": 0.6,
+        "perMonthUsd": 18,
+        "perRunUsd": 0.012,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 7000,
+          "output": 1800
+        }
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": 0,
+        "perMonthUsd": 0,
+        "perRunUsd": 0
+      },
+      "id": "A6",
+      "line": "ai-lab",
+      "origin": "usage",
+      "source": {
+        "line": 50,
+        "path": "lib/ai/models.ts"
+      },
+      "use": "A6",
+      "volume": {
+        "perDay": "50"
+      }
+    },
+    {
+      "after": {
+        "byProvider": {
+          "gemini": 0.0105
+        },
+        "models": [
+          "gemini-3.8-flash"
+        ],
+        "perDayUsd": 1.05,
+        "perMonthUsd": 31.5,
+        "perRunUsd": 0.0105,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 1500,
+          "output": 2500
+        }
+      },
+      "before": {
+        "byProvider": {
+          "gemini": 0.0105
+        },
+        "models": [
+          "gemini-3.8-flash"
+        ],
+        "perDayUsd": 1.05,
+        "perMonthUsd": 31.5,
+        "perRunUsd": 0.0105,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 1500,
+          "output": 2500
+        }
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": 0,
+        "perMonthUsd": 0,
+        "perRunUsd": 0
+      },
+      "id": "A7",
+      "line": "ai-lab",
+      "origin": "usage",
+      "source": {
+        "line": 55,
+        "path": "lib/ai/models.ts"
+      },
+      "use": "A7",
+      "volume": {
+        "perDay": "100"
+      }
+    },
+    {
+      "after": {
+        "byProvider": {
+          "gemini": 0.012825
+        },
+        "models": [
+          "gemini-3.8-flash"
+        ],
+        "perDayUsd": 0.7695,
+        "perMonthUsd": 23.085,
+        "perRunUsd": 0.012825,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 2100,
+          "output": 3000
+        }
+      },
+      "before": {
+        "byProvider": {
+          "gemini": 0.012825
+        },
+        "models": [
+          "gemini-3.8-flash"
+        ],
+        "perDayUsd": 0.7695,
+        "perMonthUsd": 23.085,
+        "perRunUsd": 0.012825,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 2100,
+          "output": 3000
+        }
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": 0,
+        "perMonthUsd": 0,
+        "perRunUsd": 0
+      },
+      "id": "A8",
+      "line": "ai-lab",
+      "origin": "usage",
+      "source": {
+        "line": 57,
+        "path": "lib/ai/models.ts"
+      },
+      "use": "shot",
+      "volume": {
+        "perDay": "60"
+      }
+    },
+    {
+      "after": {
+        "byProvider": {
+          "gemini": 0.005625
+        },
+        "models": [
+          "gemini-3.8-flash"
+        ],
+        "perDayUsd": 0.5625,
+        "perMonthUsd": 16.875,
+        "perRunUsd": 0.005625,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 1500,
+          "output": 1200
+        }
+      },
+      "before": {
+        "byProvider": {
+          "gemini": 0.005625
+        },
+        "models": [
+          "gemini-3.8-flash"
+        ],
+        "perDayUsd": 0.5625,
+        "perMonthUsd": 16.875,
+        "perRunUsd": 0.005625,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 1500,
+          "output": 1200
+        }
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": 0,
+        "perMonthUsd": 0,
+        "perRunUsd": 0
+      },
+      "id": "A9",
+      "line": "ai-lab",
+      "origin": "usage",
+      "source": {
+        "line": 54,
+        "path": "lib/ai/models.ts"
+      },
+      "use": "A9",
+      "volume": {
+        "perDay": "100"
+      }
+    },
+    {
+      "after": {
+        "byProvider": {
+          "gemini": 0.004219
+        },
+        "models": [
+          "gemini-3.8-flash"
+        ],
+        "perDayUsd": 0.126563,
+        "perMonthUsd": 3.796875,
+        "perRunUsd": 0.004219,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 3750,
+          "output": 375
+        }
+      },
+      "before": {
+        "byProvider": {
+          "gemini": 0.004219
+        },
+        "models": [
+          "gemini-3.8-flash"
+        ],
+        "perDayUsd": 0.126563,
+        "perMonthUsd": 3.796875,
+        "perRunUsd": 0.004219,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 3750,
+          "output": 375
+        }
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": 0,
+        "perMonthUsd": 0,
+        "perRunUsd": 0
+      },
+      "id": "B1",
+      "line": "ai-lab",
+      "origin": "usage",
+      "source": {
+        "line": 72,
+        "path": "lib/ai/models.ts"
+      },
+      "use": "pymeTurn",
+      "volume": {
+        "perDay": "30"
+      }
+    },
+    {
+      "after": {
+        "byProvider": {
+          "gemini": 0.00375
+        },
+        "models": [
+          "gemini-3.8-flash"
+        ],
+        "perDayUsd": 0.075,
+        "perMonthUsd": 2.25,
+        "perRunUsd": 0.00375,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 3000,
+          "output": 400
+        }
+      },
+      "before": {
+        "byProvider": {
+          "gemini": 0.00375
+        },
+        "models": [
+          "gemini-3.8-flash"
+        ],
+        "perDayUsd": 0.075,
+        "perMonthUsd": 2.25,
+        "perRunUsd": 0.00375,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 3000,
+          "output": 400
+        }
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": 0,
+        "perMonthUsd": 0,
+        "perRunUsd": 0
+      },
+      "id": "K1",
+      "line": "ai-lab",
+      "origin": "usage",
+      "source": {
+        "line": 70,
+        "path": "lib/ai/models.ts"
+      },
+      "use": "kb",
+      "volume": {
+        "perDay": "20"
+      }
+    },
+    {
+      "after": {
+        "byProvider": {
+          "gemini": 0.00825
+        },
+        "models": [
+          "gemini-3.8-flash"
+        ],
+        "perDayUsd": 0.0825,
+        "perMonthUsd": 2.475,
+        "perRunUsd": 0.00825,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 7000,
+          "output": 800
+        }
+      },
+      "before": {
+        "byProvider": {
+          "gemini": 0.00825
+        },
+        "models": [
+          "gemini-3.8-flash"
+        ],
+        "perDayUsd": 0.0825,
+        "perMonthUsd": 2.475,
+        "perRunUsd": 0.00825,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 7000,
+          "output": 800
+        }
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": 0,
+        "perMonthUsd": 0,
+        "perRunUsd": 0
+      },
+      "id": "O1",
+      "line": "ai-lab",
+      "origin": "usage",
+      "source": {
+        "line": 74,
+        "path": "lib/ai/models.ts"
+      },
+      "use": "despacho",
+      "volume": {
+        "perDay": "10"
+      }
+    },
+    {
+      "after": {
+        "byProvider": {
+          "gemini": 0.06793
+        },
+        "models": [
+          "gemini-3.1-flash-image"
+        ],
+        "perDayUsd": 1.3586,
+        "perMonthUsd": 40.758,
+        "perRunUsd": 0.06793,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 1700,
+          "output": 1290
+        }
+      },
+      "before": {
+        "byProvider": {
+          "gemini": 0.06793
+        },
+        "models": [
+          "gemini-3.1-flash-image"
+        ],
+        "perDayUsd": 1.3586,
+        "perMonthUsd": 40.758,
+        "perRunUsd": 0.06793,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 1700,
+          "output": 1290
+        }
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": 0,
+        "perMonthUsd": 0,
+        "perRunUsd": 0
+      },
+      "id": "P1",
+      "line": "ai-lab",
+      "origin": "usage",
+      "source": {
+        "line": 63,
+        "path": "lib/ai/models.ts"
+      },
+      "use": "P1",
+      "volume": {
+        "perDay": "20"
+      }
+    },
+    {
+      "after": {
+        "byProvider": {
+          "gemini": 0.10215
+        },
+        "models": [
+          "gemini-3.8-live"
+        ],
+        "perDayUsd": 2.043,
+        "perMonthUsd": 61.29,
+        "perRunUsd": 0.10215,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 15000,
+          "output": 7200
+        }
+      },
+      "before": {
+        "byProvider": {
+          "gemini": 0.10215
+        },
+        "models": [
+          "gemini-3.8-live"
+        ],
+        "perDayUsd": 2.043,
+        "perMonthUsd": 61.29,
+        "perRunUsd": 0.10215,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 15000,
+          "output": 7200
+        }
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": 0,
+        "perMonthUsd": 0,
+        "perRunUsd": 0
+      },
+      "id": "V5",
+      "line": "mini-cherced",
+      "origin": "usage",
+      "source": {
+        "line": 49,
+        "path": "lib/ai/models.ts"
+      },
+      "use": "V5",
+      "volume": {
+        "perDay": "20"
+      }
+    },
+    {
+      "after": {
+        "byProvider": {
+          "gemini": 0.10215
+        },
+        "models": [
+          "gemini-3.8-live"
+        ],
+        "perDayUsd": 1.53225,
+        "perMonthUsd": 45.9675,
+        "perRunUsd": 0.10215,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 15000,
+          "output": 7200
+        }
+      },
+      "before": {
+        "byProvider": {
+          "gemini": 0.10215
+        },
+        "models": [
+          "gemini-3.8-live"
+        ],
+        "perDayUsd": 1.53225,
+        "perMonthUsd": 45.9675,
+        "perRunUsd": 0.10215,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 15000,
+          "output": 7200
+        }
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": 0,
+        "perMonthUsd": 0,
+        "perRunUsd": 0
+      },
+      "id": "V5-trial",
+      "line": "mini-cherced",
+      "origin": "usage",
+      "source": {
+        "line": 49,
+        "path": "lib/ai/models.ts"
+      },
+      "use": "V5",
+      "volume": {
+        "perDay": "15"
+      }
+    },
+    {
+      "after": {
+        "byProvider": {
+          "gemini": 0.0705
+        },
+        "models": [
+          "gemini-3.8-live"
+        ],
+        "perDayUsd": 2.115,
+        "perMonthUsd": 63.45,
+        "perRunUsd": 0.0705,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 4900,
+          "output": 5100
+        }
+      },
+      "before": {
+        "byProvider": {
+          "gemini": 0.0705
+        },
+        "models": [
+          "gemini-3.8-live"
+        ],
+        "perDayUsd": 2.115,
+        "perMonthUsd": 63.45,
+        "perRunUsd": 0.0705,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 4900,
+          "output": 5100
+        }
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": 0,
+        "perMonthUsd": 0,
+        "perRunUsd": 0
+      },
+      "id": "V6",
+      "line": "ai-lab",
+      "origin": "usage",
+      "source": {
+        "line": 62,
+        "path": "lib/ai/models.ts"
+      },
+      "use": "V6",
+      "volume": {
+        "perDay": "30"
+      }
+    },
+    {
+      "after": {
+        "byProvider": {
+          "claude": 0.01527,
+          "gemini": 0.0054,
+          "openai": 0.01527
+        },
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5",
+          "gemini-3.8-flash",
+          "gpt-6-luna",
+          "gpt-6.2-sol"
+        ],
+        "perDayUsd": 0.3594,
+        "perMonthUsd": 10.782,
+        "perRunUsd": 0.03594,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 8100,
+          "output": 3900
+        }
+      },
+      "before": {
+        "byProvider": {
+          "claude": 0.01527,
+          "gemini": 0.0054,
+          "openai": 0.01527
+        },
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5",
+          "gemini-3.8-flash",
+          "gpt-6-luna",
+          "gpt-6.2-sol"
+        ],
+        "perDayUsd": 0.3594,
+        "perMonthUsd": 10.782,
+        "perRunUsd": 0.03594,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 8100,
+          "output": 3900
+        }
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": 0,
+        "perMonthUsd": 0,
+        "perRunUsd": 0
+      },
+      "id": "arena",
+      "line": "ai-lab",
+      "origin": "usage",
+      "source": {
+        "line": 66,
+        "path": "lib/ai/models.ts"
+      },
+      "use": "arena",
+      "volume": {
+        "perDay": "10"
+      }
+    },
+    {
+      "after": {
+        "byProvider": {
+          "gemini": 0.011625
+        },
+        "models": [
+          "gemini-3.8-flash"
+        ],
+        "perDayUsd": 0.93,
+        "perMonthUsd": 27.9,
+        "perRunUsd": 0.011625,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 8000,
+          "output": 1500
+        }
+      },
+      "before": {
+        "byProvider": {
+          "gemini": 0.011625
+        },
+        "models": [
+          "gemini-3.8-flash"
+        ],
+        "perDayUsd": 0.93,
+        "perMonthUsd": 27.9,
+        "perRunUsd": 0.011625,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 8000,
+          "output": 1500
+        }
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": 0,
+        "perMonthUsd": 0,
+        "perRunUsd": 0
+      },
+      "id": "code",
+      "line": "ai-lab",
+      "origin": "usage",
+      "source": {
+        "line": 51,
+        "path": "lib/ai/models.ts"
+      },
+      "use": "code",
+      "volume": {
+        "perDay": "80"
+      }
+    },
+    {
+      "after": {
+        "byProvider": {
+          "gemini": 0.06718
+        },
+        "models": [
+          "gemini-3.1-flash-image"
+        ],
+        "perDayUsd": 0.80616,
+        "perMonthUsd": 24.1848,
+        "perRunUsd": 0.06718,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 200,
+          "output": 1290
+        }
+      },
+      "before": {
+        "byProvider": {
+          "gemini": 0.06718
+        },
+        "models": [
+          "gemini-3.1-flash-image"
+        ],
+        "perDayUsd": 0.80616,
+        "perMonthUsd": 24.1848,
+        "perRunUsd": 0.06718,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 200,
+          "output": 1290
+        }
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": 0,
+        "perMonthUsd": 0,
+        "perRunUsd": 0
+      },
+      "id": "cover",
+      "line": "panel",
+      "origin": "usage",
+      "source": {
+        "line": 61,
+        "path": "lib/ai/models.ts"
+      },
+      "use": "cover",
+      "volume": {
+        "perDay": "12"
+      }
+    },
+    {
+      "after": {
+        "byProvider": {},
+        "models": [],
+        "perDayUsd": null,
+        "perMonthUsd": null,
+        "perRunUsd": null,
+        "promptDeltaTokens": 0,
+        "state": "no-real-run",
+        "tokens": null
+      },
+      "before": {
+        "byProvider": {},
+        "models": [],
+        "perDayUsd": null,
+        "perMonthUsd": null,
+        "perRunUsd": null,
+        "promptDeltaTokens": 0,
+        "state": "no-real-run",
+        "tokens": null
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": null,
+        "perMonthUsd": null,
+        "perRunUsd": null
+      },
+      "id": "evals-despacho",
+      "line": "evals",
+      "origin": "evals",
+      "source": {
+        "line": null,
+        "path": "content/ailab/professions/despacho/results.json"
+      },
+      "use": null,
+      "volume": null
+    },
+    {
+      "after": {
+        "byProvider": {},
+        "models": [],
+        "perDayUsd": null,
+        "perMonthUsd": null,
+        "perRunUsd": null,
+        "promptDeltaTokens": 0,
+        "state": "no-real-run",
+        "tokens": null
+      },
+      "before": {
+        "byProvider": {},
+        "models": [],
+        "perDayUsd": null,
+        "perMonthUsd": null,
+        "perRunUsd": null,
+        "promptDeltaTokens": 0,
+        "state": "no-real-run",
+        "tokens": null
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": null,
+        "perMonthUsd": null,
+        "perRunUsd": null
+      },
+      "id": "evals-gates",
+      "line": "evals",
+      "origin": "evals",
+      "source": {
+        "line": null,
+        "path": "content/ailab/gates/results.json"
+      },
+      "use": null,
+      "volume": null
+    },
+    {
+      "after": {
+        "byProvider": {},
+        "models": [],
+        "perDayUsd": null,
+        "perMonthUsd": null,
+        "perRunUsd": null,
+        "promptDeltaTokens": 0,
+        "state": "no-real-run",
+        "tokens": null
+      },
+      "before": {
+        "byProvider": {},
+        "models": [],
+        "perDayUsd": null,
+        "perMonthUsd": null,
+        "perRunUsd": null,
+        "promptDeltaTokens": 0,
+        "state": "no-real-run",
+        "tokens": null
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": null,
+        "perMonthUsd": null,
+        "perRunUsd": null
+      },
+      "id": "evals-kb",
+      "line": "evals",
+      "origin": "evals",
+      "source": {
+        "line": null,
+        "path": "content/ailab/kb/evals/results.json"
+      },
+      "use": null,
+      "volume": null
+    },
+    {
+      "after": {
+        "byProvider": {},
+        "models": [],
+        "perDayUsd": null,
+        "perMonthUsd": null,
+        "perRunUsd": null,
+        "promptDeltaTokens": 0,
+        "state": "no-real-run",
+        "tokens": null
+      },
+      "before": {
+        "byProvider": {},
+        "models": [],
+        "perDayUsd": null,
+        "perMonthUsd": null,
+        "perRunUsd": null,
+        "promptDeltaTokens": 0,
+        "state": "no-real-run",
+        "tokens": null
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": null,
+        "perMonthUsd": null,
+        "perRunUsd": null
+      },
+      "id": "evals-mini-cherced",
+      "line": "evals",
+      "origin": "evals",
+      "source": {
+        "line": null,
+        "path": "content/ailab/evals/results.json"
+      },
+      "use": null,
+      "volume": null
+    },
+    {
+      "after": {
+        "byProvider": {},
+        "models": [],
+        "perDayUsd": null,
+        "perMonthUsd": null,
+        "perRunUsd": null,
+        "promptDeltaTokens": 0,
+        "state": "no-real-run",
+        "tokens": null
+      },
+      "before": {
+        "byProvider": {},
+        "models": [],
+        "perDayUsd": null,
+        "perMonthUsd": null,
+        "perRunUsd": null,
+        "promptDeltaTokens": 0,
+        "state": "no-real-run",
+        "tokens": null
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": null,
+        "perMonthUsd": null,
+        "perRunUsd": null
+      },
+      "id": "evals-obra",
+      "line": "evals",
+      "origin": "evals",
+      "source": {
+        "line": null,
+        "path": "content/ailab/professions/obra/results.json"
+      },
+      "use": null,
+      "volume": null
+    },
+    {
+      "after": {
+        "byProvider": {},
+        "models": [],
+        "perDayUsd": null,
+        "perMonthUsd": null,
+        "perRunUsd": null,
+        "promptDeltaTokens": 0,
+        "state": "no-real-run",
+        "tokens": null
+      },
+      "before": {
+        "byProvider": {},
+        "models": [],
+        "perDayUsd": null,
+        "perMonthUsd": null,
+        "perRunUsd": null,
+        "promptDeltaTokens": 0,
+        "state": "no-real-run",
+        "tokens": null
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": null,
+        "perMonthUsd": null,
+        "perRunUsd": null
+      },
+      "id": "evals-pyme",
+      "line": "evals",
+      "origin": "evals",
+      "source": {
+        "line": null,
+        "path": "content/ailab/pyme/evals/results.json"
+      },
+      "use": null,
+      "volume": null
+    },
+    {
+      "after": {
+        "byProvider": {
+          "claude": 0.0129,
+          "gemini": 0.014475,
+          "openai": 0.0129
+        },
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5",
+          "gemini-3.8-flash",
+          "gpt-6-luna",
+          "gpt-6.2-sol"
+        ],
+        "perDayUsd": 0.24165,
+        "perMonthUsd": 7.2495,
+        "perRunUsd": 0.040275,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 12900,
+          "output": 5000
+        }
+      },
+      "before": {
+        "byProvider": {
+          "claude": 0.0129,
+          "gemini": 0.014475,
+          "openai": 0.0129
+        },
+        "models": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5",
+          "gemini-3.8-flash",
+          "gpt-6-luna",
+          "gpt-6.2-sol"
+        ],
+        "perDayUsd": 0.24165,
+        "perMonthUsd": 7.2495,
+        "perRunUsd": 0.040275,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 12900,
+          "output": 5000
+        }
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": 0,
+        "perMonthUsd": 0,
+        "perRunUsd": 0
+      },
+      "id": "gates",
+      "line": "ai-lab",
+      "origin": "usage",
+      "source": {
+        "line": 68,
+        "path": "lib/ai/models.ts"
+      },
+      "use": "gates",
+      "volume": {
+        "perDay": "6"
+      }
+    },
+    {
+      "after": {
+        "byProvider": {
+          "gemini": 0.003645
+        },
+        "models": [
+          "gemini-3.8-flash-tts"
+        ],
+        "perDayUsd": 2.187,
+        "perMonthUsd": 65.61,
+        "perRunUsd": 0.003645,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 60,
+          "output": 400
+        }
+      },
+      "before": {
+        "byProvider": {
+          "gemini": 0.003645
+        },
+        "models": [
+          "gemini-3.8-flash-tts"
+        ],
+        "perDayUsd": 2.187,
+        "perMonthUsd": 65.61,
+        "perRunUsd": 0.003645,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 60,
+          "output": 400
+        }
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": 0,
+        "perMonthUsd": 0,
+        "perRunUsd": 0
+      },
+      "id": "listen",
+      "line": "blog",
+      "origin": "usage",
+      "source": {
+        "line": 65,
+        "path": "lib/ai/models.ts"
+      },
+      "use": "listenChunk",
+      "volume": {
+        "perDay": "600"
+      }
+    },
+    {
+      "after": {
+        "byProvider": {
+          "gemini": 0.02325
+        },
+        "models": [
+          "gemini-3.8-flash"
+        ],
+        "perDayUsd": 4.65,
+        "perMonthUsd": 139.5,
+        "perRunUsd": 0.02325,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 6000,
+          "output": 5000
+        }
+      },
+      "before": {
+        "byProvider": {
+          "gemini": 0.02325
+        },
+        "models": [
+          "gemini-3.8-flash"
+        ],
+        "perDayUsd": 4.65,
+        "perMonthUsd": 139.5,
+        "perRunUsd": 0.02325,
+        "promptDeltaTokens": 0,
+        "state": "ok",
+        "tokens": {
+          "input": 6000,
+          "output": 5000
+        }
+      },
+      "change": "same",
+      "delta": {
+        "perDayUsd": 0,
+        "perMonthUsd": 0,
+        "perRunUsd": 0
+      },
+      "id": "panel",
+      "line": "panel",
+      "origin": "usage",
+      "source": {
+        "line": 60,
+        "path": "lib/ai/models.ts"
+      },
+      "use": "panel",
+      "volume": {
+        "perDay": "200"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "code": "limit-over",
+      "data": {
+        "after": 584.673675,
+        "before": 584.673675,
+        "limit": "techo-mensual",
+        "offenders": [],
+        "period": "month",
+        "usd": 25
+      },
+      "file": ".costo-llm.yml",
+      "line": 82,
+      "severity": "warning"
+    },
+    {
+      "code": "evals-no-real-run",
+      "data": {
+        "feature": "evals-mini-cherced",
+        "simulated": 0
+      },
+      "file": "content/ailab/evals/results.json",
+      "line": null,
+      "severity": "notice"
+    },
+    {
+      "code": "evals-no-real-run",
+      "data": {
+        "feature": "evals-gates",
+        "simulated": 0
+      },
+      "file": "content/ailab/gates/results.json",
+      "line": null,
+      "severity": "notice"
+    },
+    {
+      "code": "evals-no-real-run",
+      "data": {
+        "feature": "evals-kb",
+        "simulated": 0
+      },
+      "file": "content/ailab/kb/evals/results.json",
+      "line": null,
+      "severity": "notice"
+    },
+    {
+      "code": "evals-no-real-run",
+      "data": {
+        "feature": "evals-despacho",
+        "simulated": 0
+      },
+      "file": "content/ailab/professions/despacho/results.json",
+      "line": null,
+      "severity": "notice"
+    },
+    {
+      "code": "evals-no-real-run",
+      "data": {
+        "feature": "evals-obra",
+        "simulated": 0
+      },
+      "file": "content/ailab/professions/obra/results.json",
+      "line": null,
+      "severity": "notice"
+    },
+    {
+      "code": "evals-no-real-run",
+      "data": {
+        "feature": "evals-pyme",
+        "simulated": 0
+      },
+      "file": "content/ailab/pyme/evals/results.json",
+      "line": null,
+      "severity": "notice"
+    },
+    {
+      "code": "goal-over",
+      "data": {
+        "after": 584.673675,
+        "before": 584.673675,
+        "limit": "meta-mensual",
+        "offenders": [],
+        "period": "month",
+        "usd": 10
+      },
+      "file": ".costo-llm.yml",
+      "line": 85,
+      "severity": "notice"
+    },
+    {
+      "code": "modality-fallback",
+      "data": {
+        "modality": "image",
+        "model": "gemini-3.8-flash",
+        "side": "input"
+      },
+      "file": ".costo-llm.yml",
+      "line": 17,
+      "severity": "notice"
+    },
+    {
+      "code": "unused-usage",
+      "data": {
+        "keys": [
+          "A10",
+          "A12",
+          "A8",
+          "B1",
+          "K1",
+          "O1",
+          "diagram",
+          "listen",
+          "obra",
+          "pixel",
+          "spec",
+          "summary"
+        ]
+      },
+      "file": "lib/ai/models.ts",
+      "line": null,
+      "severity": "notice"
+    }
+  ],
+  "hasBase": true,
+  "hash": "sha256:b883c0a3ec1b5f44b5e2124b05da47d922c442f811e5b8c1e3cea605b6e06371",
+  "inputs": [
+    {
+      "path": "content/ailab/evals/results.json",
+      "sha256": "10d40b7492f0daf634a069640f2b9898517d3556bd19e76f87df580a5da97060",
+      "side": "base"
+    },
+    {
+      "path": "content/ailab/gates/results.json",
+      "sha256": "10d40b7492f0daf634a069640f2b9898517d3556bd19e76f87df580a5da97060",
+      "side": "base"
+    },
+    {
+      "path": "content/ailab/kb/evals/results.json",
+      "sha256": "10d40b7492f0daf634a069640f2b9898517d3556bd19e76f87df580a5da97060",
+      "side": "base"
+    },
+    {
+      "path": "content/ailab/professions/despacho/results.json",
+      "sha256": "10d40b7492f0daf634a069640f2b9898517d3556bd19e76f87df580a5da97060",
+      "side": "base"
+    },
+    {
+      "path": "content/ailab/professions/obra/results.json",
+      "sha256": "10d40b7492f0daf634a069640f2b9898517d3556bd19e76f87df580a5da97060",
+      "side": "base"
+    },
+    {
+      "path": "content/ailab/pyme/evals/results.json",
+      "sha256": "10d40b7492f0daf634a069640f2b9898517d3556bd19e76f87df580a5da97060",
+      "side": "base"
+    },
+    {
+      "path": "lib/ai/kb/prompt.ts",
+      "sha256": "7d3694480ebc2a6ba8895f9771f9c88facaeee76908e31d5c8f0c5ca5701754d",
+      "side": "base"
+    },
+    {
+      "path": "lib/ai/models.ts",
+      "sha256": "b7f94e8aa4addb495a5f8c35a130c0dfe29656213f5342a90f918fc5a1a4f9ba",
+      "side": "base"
+    },
+    {
+      "path": "content/ailab/evals/results.json",
+      "sha256": "10d40b7492f0daf634a069640f2b9898517d3556bd19e76f87df580a5da97060",
+      "side": "head"
+    },
+    {
+      "path": "content/ailab/gates/results.json",
+      "sha256": "10d40b7492f0daf634a069640f2b9898517d3556bd19e76f87df580a5da97060",
+      "side": "head"
+    },
+    {
+      "path": "content/ailab/kb/evals/results.json",
+      "sha256": "10d40b7492f0daf634a069640f2b9898517d3556bd19e76f87df580a5da97060",
+      "side": "head"
+    },
+    {
+      "path": "content/ailab/professions/despacho/results.json",
+      "sha256": "10d40b7492f0daf634a069640f2b9898517d3556bd19e76f87df580a5da97060",
+      "side": "head"
+    },
+    {
+      "path": "content/ailab/professions/obra/results.json",
+      "sha256": "10d40b7492f0daf634a069640f2b9898517d3556bd19e76f87df580a5da97060",
+      "side": "head"
+    },
+    {
+      "path": "content/ailab/pyme/evals/results.json",
+      "sha256": "10d40b7492f0daf634a069640f2b9898517d3556bd19e76f87df580a5da97060",
+      "side": "head"
+    },
+    {
+      "path": "lib/ai/kb/prompt.ts",
+      "sha256": "7d3694480ebc2a6ba8895f9771f9c88facaeee76908e31d5c8f0c5ca5701754d",
+      "side": "head"
+    },
+    {
+      "path": "lib/ai/models.ts",
+      "sha256": "b7f94e8aa4addb495a5f8c35a130c0dfe29656213f5342a90f918fc5a1a4f9ba",
+      "side": "head"
+    }
+  ],
+  "limits": [
+    {
+      "after": 584.673675,
+      "before": 584.673675,
+      "delta": 0,
+      "filter": {
+        "features": null,
+        "line": null,
+        "provider": null
+      },
+      "id": "techo-mensual",
+      "kind": "ceiling",
+      "line": 82,
+      "offenders": [],
+      "period": "month",
+      "state": "over",
+      "unquantified": [
+        "evals-despacho",
+        "evals-gates",
+        "evals-kb",
+        "evals-mini-cherced",
+        "evals-obra",
+        "evals-pyme"
+      ],
+      "usd": 25
+    },
+    {
+      "after": 584.673675,
+      "before": 584.673675,
+      "delta": 0,
+      "filter": {
+        "features": null,
+        "line": null,
+        "provider": null
+      },
+      "id": "meta-mensual",
+      "kind": "goal",
+      "line": 85,
+      "offenders": [],
+      "period": "month",
+      "state": "over",
+      "unquantified": [
+        "evals-despacho",
+        "evals-gates",
+        "evals-kb",
+        "evals-mini-cherced",
+        "evals-obra",
+        "evals-pyme"
+      ],
+      "usd": 10
+    },
+    {
+      "after": 19.489123,
+      "before": 19.489123,
+      "delta": 0,
+      "filter": {
+        "features": null,
+        "line": null,
+        "provider": null
+      },
+      "id": "techo-diario",
+      "kind": "ceiling",
+      "line": 89,
+      "offenders": [],
+      "period": "day",
+      "state": "ok",
+      "unquantified": [
+        "evals-despacho",
+        "evals-gates",
+        "evals-kb",
+        "evals-mini-cherced",
+        "evals-obra",
+        "evals-pyme"
+      ],
+      "usd": 25
+    }
+  ],
+  "mode": "report",
+  "prompts": [
+    {
+      "applied": [],
+      "callsPerRun": 4,
+      "covered": [],
+      "deltaTokens": 0,
+      "export": "KB_SYSTEM",
+      "features": [
+        "K1"
+      ],
+      "path": "lib/ai/kb/prompt.ts",
+      "problem": null,
+      "tokensAfter": 533,
+      "tokensBefore": 533
+    }
+  ],
+  "schema": "costo-llm/report@1",
+  "tool": {
+    "name": "costo-llm",
+    "version": "0.1.0"
+  },
+  "totals": {
+    "after": {
+      "perDayUsd": 19.489123,
+      "perMonthUsd": 584.673675
+    },
+    "before": {
+      "perDayUsd": 19.489123,
+      "perMonthUsd": 584.673675
+    },
+    "delta": {
+      "perDayUsd": 0,
+      "perMonthUsd": 0
+    },
+    "unquantified": [
+      "evals-despacho",
+      "evals-gates",
+      "evals-kb",
+      "evals-mini-cherced",
+      "evals-obra",
+      "evals-pyme"
+    ]
+  },
+  "verdict": "warn"
+}

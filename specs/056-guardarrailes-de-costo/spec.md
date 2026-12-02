@@ -374,3 +374,146 @@ tablero de ingeniería, cuando exista el release.
 | P-5611 | ¿Se publica en el Marketplace de GitHub? | No, hasta P-5601 |
 | P-5612 | ¿Tiene estación en la ruta o tarjeta en el AI Lab? | No en esta ola |
 | P-5613 | ¿El sitio suma un techo diario? | Sí, de 25 USD: con los topes diarios llenos, un día no debe gastar más que el techo del mes |
+
+## Cómo quedó (2 de diciembre de 2026)
+
+Construida por la línea L15 en la rama `lane/056-costo`, desde la etiqueta `041-base-ola5`, con las preguntas abiertas
+en su valor por defecto. La línea no modifica archivos compartidos del sitio, así que no hay commits `base(056):`.
+
+**El repo nuevo `costo-llm`** queda local, sin remoto, sin push y sin etiqueta, con la identidad del autor y siete
+commits:
+1. `chore`: proyecto, licencia MIT y herramientas con versiones exactas;
+2. `feat(core)`: dinero en enteros, SHA-256 propio, YAML acotado, lector de literales y contador `aprox-1`;
+3. `feat(core)`: presupuesto, foto, comparación y reporte, con el resumen y las anotaciones en dos idiomas;
+4. `feat`: CLI y GitHub Action sin `@actions/core`;
+5. `build`: `dist/` versionado, reproducibilidad y guardas de seguridad;
+6. `docs`: README en español y en inglés, con «Cómo se usa», un presupuesto y un workflow de ejemplo;
+7. `perf(io)`: la base de git en una sola llamada a `git cat-file --batch` (ver abajo).
+
+**Ajustes que salieron al construir.**
+- **La base en una sola llamada a git.** La primera versión hacía un `git show` por archivo, y en esta máquina cada
+  proceso de git cuesta cientos de milisegundos. Ahora la CLI y la Action leen del presupuesto qué archivos va a pedir
+  el análisis y los traen juntos.
+- **`vite` como dependencia de desarrollo explícita.** npm 11.4.1 se cae al resolver las dependencias pares opcionales
+  de Vitest 5, así que el repo instala con `legacy-peer-deps` y declara `vite` 8.3.5, el mismo del sitio.
+- **Auditoría.** `npm audit` da 7 vulnerabilidades moderadas en `typescript-eslint` 8.72.1 (por `minimatch`), solo de
+  desarrollo. Se dejó la versión del sitio; ninguna es alta ni crítica.
+- **Los motivos del lector estático** («llamada a una función», «plantilla con expresiones») salen en español también
+  en el resumen en inglés.
+
+**El reporte de la CLI sobre el sitio** (`costo-llm check --base 041-base-ola5 --as-of 2026-12-02`), en modo informar.
+El JSON está en [reporte-sitio.json](./reporte-sitio.json). En modo fallar también sale con 0: el único tope pasado
+ya lo estaba en la base.
+
+#### Costo de LLM: pasa con avisos
+
+modo informar · código de salida 0
+
+**Mes estimado:** 584,67 → 584,67 USD (±0,00) · **Día estimado:** 19,49 → 19,49 USD (±0,00) · 6 sin volumen
+
+##### Topes
+
+| Tope | Clase | Periodo | Límite (USD) | Antes | Después | Delta | Estado |
+|---|---|---|---|---|---|---|---|
+| techo-mensual | techo | por mes | 25,00 | 584,67 | 584,67 | ±0,00 | ya pasado, el PR no lo empeora |
+| meta-mensual | meta | por mes | 10,00 | 584,67 | 584,67 | ±0,00 | ya pasado, el PR no lo empeora |
+| techo-diario | techo | por día | 25,00 | 19,49 | 19,49 | ±0,00 | dentro |
+
+##### Funcionalidades que cambian
+
+Ninguna funcionalidad cambia de costo.
+
+##### Hallazgos
+
+- **Advertencia** `limit-over` `.costo-llm.yml:82`: El techo «techo-mensual» por mes ya estaba pasado; el PR no lo empeora: 584,67 → 584,67 USD, tope 25,00 USD.
+- **Nota** `evals-no-real-run` `content/ailab/evals/results.json`: «evals-mini-cherced» no tiene corridas reales de evals (0 simuladas): no hay costo medido.
+- **Nota** `evals-no-real-run` `content/ailab/gates/results.json`: «evals-gates» no tiene corridas reales de evals (0 simuladas): no hay costo medido.
+- **Nota** `evals-no-real-run` `content/ailab/kb/evals/results.json`: «evals-kb» no tiene corridas reales de evals (0 simuladas): no hay costo medido.
+- **Nota** `evals-no-real-run` `content/ailab/professions/despacho/results.json`: «evals-despacho» no tiene corridas reales de evals (0 simuladas): no hay costo medido.
+- **Nota** `evals-no-real-run` `content/ailab/professions/obra/results.json`: «evals-obra» no tiene corridas reales de evals (0 simuladas): no hay costo medido.
+- **Nota** `evals-no-real-run` `content/ailab/pyme/evals/results.json`: «evals-pyme» no tiene corridas reales de evals (0 simuladas): no hay costo medido.
+- **Nota** `goal-over` `.costo-llm.yml:85`: La meta «meta-mensual» por mes ya estaba pasada; el PR no la empeora: 584,67 → 584,67 USD, tope 10,00 USD.
+- **Nota** `modality-fallback` `.costo-llm.yml:17`: «gemini-3.8-flash» no tiene precio de entrada para image: se cobra al precio de texto.
+- **Nota** `unused-usage` `lib/ai/models.ts`: Consumos declarados que ninguna funcionalidad del presupuesto usa: A10, A12, A8, B1, K1, O1, diagram, listen, obra, pixel, spec, summary.
+
+<details><summary>Todas las funcionalidades (23)</summary>
+
+| Funcionalidad | Línea | Origen | Por corrida | Volumen | Por día | Por mes | Proveedores |
+|---|---|---|---|---|---|---|---|
+| A6 | ai-lab | consumo | 0,0120 | 50 al día | 0,6000 | 18,00 | gemini |
+| A7 | ai-lab | consumo | 0,0105 | 100 al día | 1,05 | 31,50 | gemini |
+| A8 (shot) | ai-lab | consumo | 0,0128 | 60 al día | 0,7695 | 23,09 | gemini |
+| A9 | ai-lab | consumo | 0,0056 | 100 al día | 0,5625 | 16,88 | gemini |
+| B1 (pymeTurn) | ai-lab | consumo | 0,0042 | 30 al día | 0,1266 | 3,80 | gemini |
+| K1 (kb) | ai-lab | consumo | 0,0038 | 20 al día | 0,0750 | 2,25 | gemini |
+| O1 (despacho) | ai-lab | consumo | 0,0083 | 10 al día | 0,0825 | 2,48 | gemini |
+| P1 | ai-lab | consumo | 0,0679 | 20 al día | 1,36 | 40,76 | gemini |
+| V5 | mini-cherced | consumo | 0,1022 | 20 al día | 2,04 | 61,29 | gemini |
+| V5-trial (V5) | mini-cherced | consumo | 0,1022 | 15 al día | 1,53 | 45,97 | gemini |
+| V6 | ai-lab | consumo | 0,0705 | 30 al día | 2,12 | 63,45 | gemini |
+| arena | ai-lab | consumo | 0,0359 | 10 al día | 0,3594 | 10,78 | claude, gemini, openai |
+| code | ai-lab | consumo | 0,0116 | 80 al día | 0,9300 | 27,90 | gemini |
+| cover | panel | consumo | 0,0672 | 12 al día | 0,8062 | 24,18 | gemini |
+| evals-despacho | evals | evals | — (sin corrida real) | — | — | — | — |
+| evals-gates | evals | evals | — (sin corrida real) | — | — | — | — |
+| evals-kb | evals | evals | — (sin corrida real) | — | — | — | — |
+| evals-mini-cherced | evals | evals | — (sin corrida real) | — | — | — | — |
+| evals-obra | evals | evals | — (sin corrida real) | — | — | — | — |
+| evals-pyme | evals | evals | — (sin corrida real) | — | — | — | — |
+| gates | ai-lab | consumo | 0,0403 | 6 al día | 0,2417 | 7,25 | claude, gemini, openai |
+| listen (listenChunk) | blog | consumo | 0,0036 | 600 al día | 2,19 | 65,61 | gemini |
+| panel | panel | consumo | 0,0233 | 200 al día | 4,65 | 139,50 | gemini |
+
+</details>
+
+Reporte `costo-llm/report@1` · contador `aprox-1` · fecha de referencia 2026-12-02 · `sha256:b883c0a3ec1b5f44b5e2124b05da47d922c442f811e5b8c1e3cea605b6e06371`
+
+**Lo que el reporte dice del sitio.** Es el peor caso, no un pronóstico (P-5605): si todos los topes diarios globales
+se llenan, el sitio gastaría 19,49 USD en un día y 584,67 USD en un mes de 30 días, unas 23 veces el techo de 25 USD.
+Lo que lo impide es el libro de la 043, que corta en 25 USD: un solo día lleno se come el 78 % del techo del mes. El
+techo diario de 25 USD (P-5613) queda dentro. Las líneas más pesadas en el peor caso son el panel (139,50 USD al mes),
+la voz de los posts (65,61), los subtítulos (63,45) y Mini Cherced (61,29 con cuenta y 45,97 de prueba). Las seis
+baterías de evals no tienen corridas reales publicadas, así que no tienen costo medido ni entran en los totales
+(P-5610). La línea no cambia ningún tope del sitio: el reporte lo describe.
+
+**Un ensayo en una copia temporal** (no es un cambio del sitio): sumar una regla de una frase a `KB_SYSTEM` da 54
+tokens más según `aprox-1`. Por las 4 llamadas de cada pregunta son 216 tokens, que suben K1 de 0,003750 a 0,003912
+USD por pregunta y el mes en 0,0972 USD. Como el techo mensual ya está pasado en el peor caso, el tope queda «ya
+pasado y peor» y, en modo fallar, el PR saldría en rojo. Con el volumen de peor caso, la guarda bloquearía cualquier
+aumento: por eso el ejemplo del sitio va en modo informar y sin workflow hasta que el autor decida P-5605 y P-5602.
+
+**Los criterios de éxito.**
+- **SC-5601 a SC-5604:** una prueba corre la CLI construida en procesos distintos, desde otra carpeta, con finales de
+  línea CRLF y en inglés, y pide el mismo hash. Las tres corridas sobre el sitio dieron el mismo hash.
+- **SC-5605:** las 17 funcionalidades de consumo del sitio dan, al micro-USD, el mismo costo por corrida que
+  `typicalCostUsd` del sitio, corrido con Node 22 sobre una copia de `pricing.ts` y `models.ts` en el scratchpad.
+- **SC-5606:** el lector estático lee las 28 claves de `TYPICAL_USE` sin ningún valor «no leído».
+- **SC-5607 (sin cerrar):** el análisis en proceso tarda de 22 a 27 ms, y de 0,4 a 1,2 s con la lectura de git. La
+  CLI completa tardó de 4,3 a 6,0 s porque la máquina estaba cargada por otras sesiones: un `node -e 0` vacío tardaba
+  de 2,8 a 4,4 s en la misma tanda. Falta medir en una máquina quieta.
+- **SC-5608 y SC-5609:** los cuatro estados de techo y de meta tienen pruebas en los dos modos.
+- **SC-5610:** una prueba revisa que el código no importe módulos de red, no llame a `fetch` ni evalúe código, y que
+  la única llamada a procesos sea git sin shell.
+- **SC-5611:** tipos, lint, pruebas y build en verde en el repo nuevo, con Node 22.16.
+- **SC-5612:** un script del scratchpad recorre los siete commits (autor, mensajes, rutas y líneas agregadas): sin
+  rutas locales, sin correos distintos del del autor (salvo la línea `Co-Authored-By` que pide la casa) y sin nombres
+  prohibidos.
+
+**Pruebas del sitio.** `tests/unit/costo` (7 pruebas) amarra el presupuesto a `MODEL_PRICES` y `PRICE_SOURCES`, al
+techo y la meta de la 043, a las líneas de gasto de `spendToday` con su costo y al tope diario global que nombra el
+comentario de cada funcionalidad, a las seis baterías de la 045 y al prompt de la base de conocimiento. Se probó que
+falla al cambiar un precio o un volumen. También pasan las pruebas que leen `specs/`, el lint y los tipos.
+
+**Lo que hace el integrador.**
+- Nada en el registro de estaciones, en la instrucción de Mini Cherced, en i18n ni en el sitemap: la línea no los toca.
+- El workflow del sitio, cuando existan el repo público y su release (P-5601 y P-5602). El ejemplo está en el README
+  del repo nuevo.
+- Opcional, si el autor lo pide: una línea en el tablero de ingeniería que enlace el reporte (P-5612).
+
+**Lo que necesita el autor.**
+- **P-5601:** el sí para crear el repo público `costo-llm` y su release.
+- **P-5602:** el workflow en el sitio, después del release.
+- **P-5605:** qué volumen usa el presupuesto del sitio. Con el peor caso, el techo mensual queda pasado de entrada.
+- **P-5613:** si se queda el techo diario de 25 USD.
+- Confirmar o cambiar las demás (P-5603, P-5604, P-5606 a P-5612) en su valor por defecto.
+- Repetir la medición de SC-5607 en una máquina quieta.
