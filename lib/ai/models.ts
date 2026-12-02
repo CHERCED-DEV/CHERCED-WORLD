@@ -43,7 +43,12 @@ const GATES_RUN: Budget = {
 
 const KB_QUESTION: Budget = { model: GEMINI_MODELS.text, input: { text: 3000 }, output: { text: 400 } }
 const PYME_TURN: Budget = { model: GEMINI_MODELS.text, input: { text: 3750 }, output: { text: 375 } }
-const DESPACHO_QUESTION: Budget = { model: GEMINI_MODELS.text, input: { text: 7000 }, output: { text: 800 } }
+const DESPACHO_QUESTION: Budget = {
+  model: GEMINI_MODELS.text,
+  input: { text: 1100 },
+  output: { text: 300 },
+  also: [{ model: 'gemini-4-argon', input: { text: 1000 }, output: { text: 300 } }],
+}
 
 export const TYPICAL_USE: Record<string, Budget> = {
   V5: { model: GEMINI_MODELS.live, input: { text: 9000, audio: 6000 }, output: { text: 1200, audio: 6000 } },
