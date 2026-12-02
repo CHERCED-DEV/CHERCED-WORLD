@@ -20,6 +20,8 @@ export type SearchDoc = {
 
 export type PageFact = { title: string; url: string }
 
+export type SitePageFact = PageFact & { id: string }
+
 export type AdrFact = { decision: string; why: string; tradeoff: string }
 
 export type RepoFact = { label: string; href: string }
@@ -61,6 +63,7 @@ export type AssistantFacts = {
   architecture?: ArchitectureFact
   author: string
   pages: Record<PageId, PageFact>
+  sitePages: SitePageFact[]
   about: string
   skills: { tech: SkillFact[]; lobes: LobeFact[] }
   technologies: string[]
