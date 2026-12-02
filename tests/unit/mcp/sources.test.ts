@@ -26,7 +26,7 @@ function knownPaths(): Set<string> {
     for (const page of Object.values(index.facts.pages)) paths.add(page.url)
     for (const pdf of index.facts.cv?.pdfs ?? []) paths.add(pdf.href)
     paths.add(`/${index.lang}/ai-lab`)
-    for (const page of ['/ai-lab/ruta', '/ai-lab/codigo', '/ai-lab/evals', '/mcp', '/ingenieria']) paths.add(`/${index.lang}${page}`)
+    for (const page of ['/ai-lab/ruta', '/ai-lab/codigo', '/ai-lab/evals', '/mcp', '/ingenieria', '/asi-se-construye']) paths.add(`/${index.lang}${page}`)
     for (const spec of SPEC_IDS) paths.add(`/${index.lang}/ingenieria/${spec}`)
   }
   return paths
