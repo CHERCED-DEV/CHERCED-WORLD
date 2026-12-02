@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { analyze } from 'cotejo-core'
+import { analyze, CORE_VERSION } from 'cotejo-core'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { parseFabricaData, type FabricaData } from '@/lib/fabrica/data'
 
@@ -37,7 +37,19 @@ const SPEC_042 = [
   '',
 ].join('\n')
 
-const SPEC_043 = ['# 043 — Rota', '', 'Estado: borrador para aprobación del autor.', '', '- Node 22 y jsdom', '  28.', ''].join('\n')
+const SPEC_043 = ['# 043 — Rota', '', 'Estado: borrador para aprobación del autor.', '', '- Node 22 y jsdom', '  28.', '', 'ROMPE-COTEJO', ''].join('\n')
+
+const FAKE_CORE = [
+  "export const CORE_VERSION = '9.9.9-prueba'",
+  'export function analyze({ text }) {',
+  "  if (text.includes('ROMPE-COTEJO')) throw new Error('falla de prueba')",
+  '  return { profile: null, units: 1, counts: { error: 0, warning: 0, note: 0 }, findings: [] }',
+  '}',
+  'export function reportHash() {',
+  "  return 'f'.repeat(64)",
+  '}',
+  '',
+].join('\n')
 
 const SPEC_001 = ['# Feature Specification: Uno', '', '**Status**: Draft', '', '## Requirements', '', '- **FR-001** El sitio carga rápido.', ''].join('\n')
 
@@ -100,9 +112,9 @@ describe.skipIf(!hasGit())('recolector de «Así se construye» sobre un repo de
     git(['commit', '-q', '-m', message], date)
   }
 
-  function collect(): string {
-    execFileSync(process.execPath, [SCRIPT, '--repo', repo, '--salida', out, '--nombres', names], { cwd: dir, env, stdio: 'pipe' })
-    return readFileSync(out, 'utf8')
+  function collect(extra: string[] = [], target = out): string {
+    execFileSync(process.execPath, [SCRIPT, '--repo', repo, '--salida', target, '--nombres', names, ...extra], { cwd: dir, env, stdio: 'pipe' })
+    return readFileSync(target, 'utf8')
   }
 
   beforeAll(() => {
@@ -159,8 +171,9 @@ describe.skipIf(!hasGit())('recolector de «Así se construye» sobre un repo de
     if (dir) rmSync(dir, { recursive: true, force: true })
   })
 
-  it('cumple el esquema y dice su commit', () => {
+  it('cumple el esquema, dice su commit y la versión de Cotejo que corrió', () => {
     expect(data).not.toBeNull()
+    expect(data!.cotejo.version).toBe(CORE_VERSION)
     expect(data!.head).toBe(git(['rev-parse', '--short=7', 'HEAD']).trim())
     expect(data!.version).toBe(1)
   })
@@ -186,9 +199,13 @@ describe.skipIf(!hasGit())('recolector de «Así se construye» sobre un repo de
     expect(tres.units).toBe(report.units)
   })
 
-  it('una spec que rompe a Cotejo queda con su motivo y no como cero hallazgos (FR-5214)', () => {
-    const rota = data!.specs.find((spec) => spec.number === '043')!.cotejo
-    expect(rota).toEqual({ failed: expect.stringMatching(/\S/) })
+  it('una spec que rompe a Cotejo queda con su motivo y no como cero hallazgos; las demás se revisan igual (FR-5214)', { timeout: 60_000 }, () => {
+    const core = join(dir, 'nucleo-falso.mjs')
+    writeFileSync(core, FAKE_CORE)
+    const fake = parseFabricaData(JSON.parse(collect(['--cotejo', core], join(dir, 'datos-falsos.json'))))
+    expect(fake!.cotejo.version).toBe('9.9.9-prueba')
+    expect(fake!.specs.find((spec) => spec.number === '043')!.cotejo).toEqual({ failed: 'falla de prueba' })
+    expect(fake!.specs.find((spec) => spec.number === '042')!.cotejo).toMatchObject({ counts: { error: 0, warning: 0, note: 0 }, hash: 'f'.repeat(64) })
   })
 
   it('lee la versión de la constitución, sus principios y cuáles bloquean (FR-5204)', () => {

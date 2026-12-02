@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
-import { analyze, CORE_VERSION, reportHash } from 'cotejo-core'
+import { pathToFileURL } from 'node:url'
 
 const DEFAULT_OUT = 'content/fabrica/datos.json'
 const NAMES_LIST = 'specs/041-pruebame-en-vivo/privado/nombres-prohibidos.txt'
@@ -39,6 +39,8 @@ function option(name, fallback) {
 const repo = resolve(option('--repo', process.cwd()))
 const out = resolve(process.cwd(), option('--salida', resolve(repo, DEFAULT_OUT)))
 const namesFile = option('--nombres', resolve(repo, NAMES_LIST))
+const corePath = option('--cotejo', null)
+const { analyze, CORE_VERSION, reportHash } = corePath ? await import(pathToFileURL(resolve(process.cwd(), corePath)).href) : await import('cotejo-core')
 
 function git(args) {
   return execFileSync('git', args, { cwd: repo, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true })

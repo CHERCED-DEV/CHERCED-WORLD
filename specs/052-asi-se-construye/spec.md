@@ -169,8 +169,8 @@ Protocol) público. La ruta suma una estación que lleva a esta página.
   línea y su spec.
 - **FR-5211** Cada ola muestra el tiempo entre su base y su última integración. Si no tiene integraciones, dice «en
   curso».
-- **FR-5212** La sección de Cotejo muestra, por spec, los hallazgos de `cotejo-core` 0.2.0 por severidad (error, aviso y
-  nota) y por familia, más los totales de todas las specs revisadas.
+- **FR-5212** La sección de Cotejo muestra, por spec, los hallazgos de `cotejo-core`, con su versión, por severidad
+  (error, aviso y nota) y por familia, más los totales de todas las specs revisadas.
 - **FR-5213** La sección de Cotejo muestra hasta 6 ejemplos de familias distintas, con su spec, su severidad, el
   fragmento, el porqué en el idioma de la página y el enlace a su línea en GitHub.
 - **FR-5214** La sección de Cotejo dice cuántas specs no pudo revisar y por qué, y declara su encuadre: «lo que mi
@@ -231,7 +231,7 @@ Protocol) público. La ruta suma una estación que lleva a esta página.
 ## Supuestos
 
 - El repo del sitio sigue siendo público, así que enlazar a sus archivos no expone nada nuevo.
-- `cotejo-core` 0.2.0 está instalado y corre en Node 22 sin red.
+- `cotejo-core` está instalado (0.2.0 al escribir esta spec) y corre en Node 22 sin red.
 - El integrador regenera los datos al integrar cada ola, como el historial de la 045.
 
 ## Preguntas abiertas
@@ -243,7 +243,7 @@ Protocol) público. La ruta suma una estación que lleva a esta página.
 | P-5203 | ¿Se muestran las palabras del autor del registro de decisiones? | Sí, tal como están, con su fecha y en español también en la página en inglés |
 | P-5204 | ¿Qué pasa con una spec en la que Cotejo falla? | La página lo dice con el motivo y no cuenta la spec en los totales. El arreglo queda para la versión siguiente de Cotejo |
 | P-5205 | ¿Cuántos ejemplos de Cotejo y de qué specs? | Hasta 6, uno por familia, de las specs de la línea 041 en adelante, primero los más severos |
-| P-5206 | ¿Cada cuánto se regeneran los datos? | Al integrar cada ola, con `npm run fabrica:datos`, en la sesión que integra |
+| P-5206 | ¿Cada cuánto se regeneran los datos? | Al integrar cada ola, con el recolector de datos, en la sesión que integra |
 | P-5207 | ¿Se muestra el estado escrito de las primeras specs aunque diga «Draft»? | Sí, tal como está, con una nota que explica por qué |
 | P-5208 | ¿A qué prueba de la ruta suma la estación? | Prueba 4 (entrega con IA) y también la 3 (código real), con 2 minutos |
 
@@ -254,7 +254,7 @@ en su valor por defecto. La Fase 0 va en un commit `base(052):` aparte (T5201 a 
 registro de la ruta con sus textos de evidencia, regenerar los datos al integrar la ola y la etiqueta `052-base`
 (T5205), que son del integrador, y lo del autor (abajo).
 
-**Los datos.** `npm run fabrica:datos` lee lo que está en el commit actual con `git show` y `git ls-tree`, nunca el
+**Los datos.** El recolector lee lo que está en el commit actual con `git show` y `git ls-tree`, nunca el
 árbol de trabajo ni las carpetas `privado/`, y avisa si hay cambios sin commit en `specs/`. Al cierre trae:
 - 52 carpetas numeradas;
 - 21 eventos de olas: cinco bases (la `041-base-ola2b` cuenta en la ola 2), siete contratos congelados y nueve
@@ -271,17 +271,22 @@ La etiqueta `041-base-pulido` no entra: no cumple los patrones del pedido. La p�
 051), nueve en borrador (001 a 007, 009 y 010), tres notas (012, 014 y 015), tres sin estado escrito (011, 016 y 018)
 y esta, provisional. La línea de estado se clasifica con `classifyStatus` del tablero de la 045.
 
-**Cotejo sobre las specs del sitio.** `cotejo-core` 0.2.0 revisa 48 specs y encuentra 554 hallazgos: 41 errores, 220
-avisos y 293 notas.
-- Por familia: IDs 245 (35 errores, todos de un ID definido dos veces), glosario 189 (acrónimos sin definir),
-  estructura 61, lenguaje 50, referencias 6 (errores), números 2 y duplicados 1.
-- Se cae con la 051, y la página lo dice con el error tal como sale. Una línea de continuación que es solo «28.» se lee
-  como un ítem de lista ordenada sin contenido, y `flushItem` lee `.line` de `undefined`. Lo reproduce el texto
-  `- uno` seguido de la línea `  28.`, y también `1. a` seguido de `2.`.
-- Su mensaje de acrónimos dice «se usa 1 veces».
+**Cotejo sobre las specs del sitio.** La línea arrancó con `cotejo-core` 0.2.0 y cerró con la 0.3.0, que llegó al
+`node_modules` compartido durante la ola. La página dice la versión que corrió, y las pruebas la leen de `CORE_VERSION`.
+- **Con la 0.2.0:** revisaba 48 specs, con 554 hallazgos, y se caía con la 051. Una línea de continuación que es solo
+  «28.» se leía como un ítem de lista ordenada sin contenido, y `flushItem` leía `.line` de `undefined`. La página
+  mostraba la 051 aparte, con el error tal como salía, y fuera de los totales.
+- **Con la 0.3.0:** revisa las 49 y encuentra 622 hallazgos: 44 errores, 254 avisos y 324 notas.
+  - Por familia: IDs 248 (38 errores, todos de un ID definido dos veces), glosario 198 (acrónimos sin definir),
+    estructura 115, lenguaje 52, referencias 6 (errores), números 2 y duplicados 1.
+  - Las tres reglas nuevas de estructura suman 78: 34 criterios compuestos, 24 specs sin la sección «No incluye» y 20
+    detalles de implementación escritos en la spec.
+- **Queda para Cotejo:** su mensaje de acrónimos sigue diciendo «se usa 1 veces».
 
-Las dos cosas quedan para la 055 (Cotejo 0.3.0). Esta spec sale sin hallazgos: Cotejo corrió sobre ella antes de cada
-commit, y se ajustaron «entrega rápida», «varios», «pocos» y «MCP» sin definir.
+Como la 0.3.0 ya no se cae, la prueba del recolector simula la falla con un núcleo falso (`--cotejo`), para que el
+camino de «no se pudo revisar» siga probado. Esta spec sale sin hallazgos con las dos versiones: Cotejo corrió sobre
+ella antes de cada commit, y se ajustaron «entrega rápida», «varios», «pocos», «MCP» sin definir y un comando de
+terminal que iba en la spec y no en el plan.
 
 **Decisiones propias que el plan no fijaba.**
 - Los ejemplos citan la línea fuente y no el texto de la unidad, con «…» cuando la línea sigue o continúa, y marcan el

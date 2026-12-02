@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { CORE_VERSION } from 'cotejo-core'
 import { describe, expect, it } from 'vitest'
 import { FABRICA_DATA_FILE, loadFabricaData, parseFabricaData } from '@/lib/fabrica/data'
 import { familiesMatchCounts } from '@/lib/fabrica/cotejo'
@@ -15,7 +16,7 @@ describe('archivo de datos versionado de «Así se construye» (FR-5215, FR-5216
     expect(data).not.toBeNull()
     expect(data!.head).toMatch(/^[0-9a-f]{7}$/)
     expect(Number.isNaN(Date.parse(data!.takenAt))).toBe(false)
-    expect(data!.cotejo.version).toBe('0.2.0')
+    expect(data!.cotejo.version).toBe(CORE_VERSION)
   })
 
   it('un archivo que no cumple el esquema da null, para que la página lo diga y no invente', () => {

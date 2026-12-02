@@ -8,7 +8,7 @@ La 052 es una página del servidor que lee un solo archivo versionado, `content/
 
 - **Recolector:** `scripts/fabrica-datos.mjs` corre en local, como el historial de la 045. Lee los `.md` versionados de
   `specs/`, la constitución, el registro de aprobaciones, `package.json`, las etiquetas y los merges de git, y corre
-  `cotejo-core` 0.2.0 sobre cada `spec.md`. Guarda datos crudos y limpios, sin estados calculados.
+  `cotejo-core` sobre cada `spec.md`, con la versión instalada. Guarda datos crudos y limpios, sin estados calculados.
 - **Lógica:** `lib/fabrica/` valida el archivo con Zod y calcula lo que se muestra: el estado de cada spec con el
   clasificador de la 045, las olas con sus duraciones y los totales de Cotejo. Todo es puro y se prueba sin git.
 - **Página:** `app/[lang]/asi-se-construye/page.tsx` arma las secciones con componentes de servidor de
@@ -19,7 +19,7 @@ La 052 es una página del servidor que lee un solo archivo versionado, `content/
 
 - **Lenguaje**: TypeScript estricto, Next.js 16 con App Router y React 19. El recolector es un módulo de Node 22
   (`.mjs`), como `scripts/engineering-metrics.mjs`.
-- **Dependencias**: ninguna nueva. `cotejo-core` 0.2.0 ya está en `package.json` (lo importa solo el recolector) y `zod`
+- **Dependencias**: ninguna nueva. `cotejo-core` ya está en `package.json` (lo importa solo el recolector) y `zod`
   valida el archivo.
 - **Almacenamiento**: el archivo de datos versionado. No hay colecciones, variables de entorno ni llaves.
 - **Pruebas**:
@@ -95,7 +95,7 @@ Van en commits `base(052):`, para que el integrador las revise aparte.
 | `repoFileUrl`, `commitUrl` y `ENGINEERING_PATH` | 045, `components/engineering/links.ts` | Enlaces a GitHub con la constante del repo (`LAB_REPO_URL`) y el enlace al tablero |
 | `deployInfo` | 045, `lib/engineering/dashboard.ts` | El commit del despliegue para los enlaces a GitHub, o `main` fuera de Vercel |
 | `COTEJO_REPO_URL` | 047, `components/ailab/cotejo/copy.ts` | El enlace al repo de Cotejo |
-| `analyze`, `reportHash` y `CORE_VERSION` | `cotejo-core` 0.2.0 | Solo en el recolector |
+| `analyze`, `reportHash` y `CORE_VERSION` | `cotejo-core` (0.2.0 al empezar, 0.3.0 al cerrar) | Solo en el recolector; `--cotejo` carga otro núcleo para comparar versiones o para probar una falla |
 | `PORTFOLIO_MCP_PATH` | 044, `lib/mcp/servers/portafolio` | La URL del MCP (Model Context Protocol) público, armada con `SITE_ORIGIN` |
 | `RouteStation` | 042, `content/ailab/route/stations.ts` | La estación |
 | `GlassSurface`, `SectionNav`, `BackgroundIntensity`, `pageMetadata` y la plantilla de imagen | Existentes | La página |
