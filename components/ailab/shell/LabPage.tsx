@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { ProductSheet } from '@/components/ailab/professions/ProductSheet'
+import { VisorNoscript } from '@/components/ailab/visor/VisorNoscript'
 import { labCatalog, labThemes } from '@/content/ailab/catalog'
 import type { LabExperiment, LabExperimentId } from '@/content/types'
 import { SectionTitle } from '@/components/site/SectionTitle'
@@ -44,7 +45,9 @@ export function themeSectionId(theme: string): string {
 }
 
 export function labNoscriptBlock(id: LabExperimentId, lang: Locale): ReactNode {
-  return id === 'O1' ? PROFESSION_TRADES.map((trade) => <ProductSheet key={trade} lang={lang} trade={trade} />) : null
+  if (id === 'O1') return PROFESSION_TRADES.map((trade) => <ProductSheet key={trade} lang={lang} trade={trade} />)
+  if (id === 'A8') return <VisorNoscript lang={lang} />
+  return null
 }
 
 export function LabPageView({ lang, labels, cardLabels, consentLabels, clearLabels, cards }: LabPageViewProps) {

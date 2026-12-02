@@ -182,7 +182,7 @@ describe('página del laboratorio (FR-301)', () => {
     expect(html.indexOf(ailab['ailab.plugins']!.slice(0, 40))).toBeGreaterThan(html.indexOf('data-cw-ailab-theme="agents"'))
   })
 
-  it.each(['es', 'en'] as const)('%s: solo la O1 trae un bloque sin JavaScript, con la ficha de cada oficio', async (lang) => {
+  it.each(['es', 'en'] as const)('%s: solo la O1 y la A8 traen un bloque sin JavaScript: la ficha de cada oficio y el visor de la 054', async (lang) => {
     const { ailab, site, blog } = await dictionaries(lang)
     const html = render(
       createElement(LabPageView, {
@@ -199,13 +199,21 @@ describe('página del laboratorio (FR-301)', () => {
         })),
       }),
     )
-    expect(labCatalog.filter((experiment) => labNoscriptBlock(experiment.id, lang) !== null).map((experiment) => experiment.id)).toEqual(['O1'])
-    expect(count(html, /data-cw-lab-noscript-block=""/)).toBe(1)
-    const start = html.indexOf('data-cw-lab-card="O1"')
-    const o1 = html.slice(start, html.indexOf('data-cw-lab-card=', start + 1))
+    expect(labCatalog.filter((experiment) => labNoscriptBlock(experiment.id, lang) !== null).map((experiment) => experiment.id)).toEqual(['A8', 'O1'])
+    expect(count(html, /data-cw-lab-noscript-block=""/)).toBe(2)
+    const card = (id: string) => {
+      const start = html.indexOf(`data-cw-lab-card="${id}"`)
+      const end = html.indexOf('data-cw-lab-card=', start + 1)
+      return html.slice(start, end === -1 ? undefined : end)
+    }
+    const o1 = card('O1')
     expect(o1).toMatch(/<noscript><div class="[^"]*" data-cw-lab-noscript-block="">/)
     expect([...o1.matchAll(/data-cw-professions-sheet="(\w+)"/g)].map((match) => match[1])).toEqual(['despacho', 'obra'])
     expect(count(html, /data-cw-professions-sheet=/)).toBe(2)
+    const a8 = card('A8')
+    expect(a8).toMatch(/<noscript><div class="[^"]*" data-cw-lab-noscript-block=""><section[^>]*data-cw-visor-noscript="">/)
+    expect(a8).toMatch(/<iframe [^>]*sandbox=""[^>]*data-cw-visor-frame="noscript"/)
+    expect(count(html, /data-cw-visor-noscript=""/)).toBe(1)
   })
 })
 

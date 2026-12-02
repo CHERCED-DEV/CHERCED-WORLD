@@ -144,9 +144,10 @@ test.describe('Oficios con agente en el AI Lab (049)', () => {
       await expect(page.locator('[data-cw-lab-card="A4"]')).toBeVisible()
     })
 
-    test('la tarjeta O1 trae la ficha completa de los dos oficios, y ninguna otra tarjeta trae bloque', async ({ page }) => {
+    test('la tarjeta O1 trae la ficha completa de los dos oficios, y solo la A8 trae otro bloque (054)', async ({ page }) => {
       await page.goto('/es/ai-lab')
-      await expect(page.locator('[data-cw-lab-noscript-block]')).toHaveCount(1)
+      await expect(page.locator('[data-cw-lab-noscript-block]')).toHaveCount(2)
+      await expect(page.locator('[data-cw-lab-card="A8"] [data-cw-lab-noscript-block]')).toHaveCount(1)
       const block = page.locator('[data-cw-lab-card="O1"] [data-cw-lab-noscript-block]')
       await expect(block).toBeVisible()
       const terms = (['problem', 'does', 'doesNot', 'hours', 'cost', 'real'] as const).map((key) => professionsEs[`professions.sheet.${key}`])
