@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "takenAt": "2026-12-02T14:04:44.710Z",
-  "head": "1519705",
+  "takenAt": "2026-12-02T14:28:32.485Z",
+  "head": "6ed4c82",
   "cotejo": {
     "version": "0.3.0"
   },
@@ -2026,12 +2026,6 @@
       "specs": "048, 049 y 050",
       "decision": "Aprobadas, con sus preguntas abiertas en su valor por defecto. Siguen esperando al autor la revisión de los datos ficticios antes de publicar (P-4802, P-4904 y P-5002), las horas medidas de la 049 (P-4902) y no enlazar el repo del espacio legal hasta cerrar P-420 (P-4903)",
       "words": "«Sí, apruébalas»"
-    },
-    {
-      "date": "29 de noviembre de 2026",
-      "specs": "052, 053, 054 y 055",
-      "decision": "Ola 4 de crecimiento en provisional, con sus valores por defecto; las decisiones esperan la revisión del autor. Nada específico del proyecto de referencia entra al repo público antes de P-4105",
-      "words": "«quiero que sigamos incrementando producto», «procede autónomamente»"
     }
   ],
   "examples": [

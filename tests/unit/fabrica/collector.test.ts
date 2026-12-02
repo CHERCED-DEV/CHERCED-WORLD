@@ -77,6 +77,7 @@ const APPROVALS = [
   '|---|---|---|---|',
   '| 26 de noviembre de 2026 | 042 | Aprobada con `valores` por defecto | «Apruebo la 042» |',
   '| 27 de noviembre de 2026 | 043 | Escribir a tercera@example.com | «Sí, dale» |',
+  '| 28 de noviembre de 2026 | 044 | Nada del proyecto de referencia sale en la página | «Ok» |',
   '',
   '## Otra sección',
   '',
@@ -218,7 +219,7 @@ describe.skipIf(!hasGit())('recolector de «Así se construye» sobre un repo de
     })
   })
 
-  it('lee solo la tabla del registro de decisiones, limpia el Markdown y los correos (FR-5205)', () => {
+  it('lee solo la tabla del registro de decisiones, limpia el Markdown y los correos, y deja fuera las filas del proyecto de referencia (FR-5205)', () => {
     expect(data!.approvals).toEqual([
       { date: '26 de noviembre de 2026', specs: '042', decision: 'Aprobada con valores por defecto', words: '«Apruebo la 042»' },
       { date: '27 de noviembre de 2026', specs: '043', decision: 'Escribir a [correo]', words: '«Sí, dale»' },

@@ -271,6 +271,7 @@ function approvals() {
     if (!line.trim().startsWith('|')) continue
     const [date, specsCell, decision, words] = cells(line)
     if (!date || /^-+$/.test(date.replace(/:/g, '')) || /^fecha$/i.test(date) || words === undefined) continue
+    if (/proyecto de referencia/i.test(line)) continue
     rows.push({ date: clean(plain(date), 60), specs: clean(plain(specsCell ?? ''), 80), decision: clean(plain(decision ?? ''), 400), words: clean(plain(words), 240) })
   }
   return rows
