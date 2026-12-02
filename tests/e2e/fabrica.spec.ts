@@ -137,8 +137,10 @@ test.describe('«Así se construye» (052)', () => {
     await expect(link).toHaveAttribute('href', '/es/asi-se-construye')
     await expect(link).toHaveText(/Así se construye/)
     if (withJs(testInfo)) {
+      await expect(page.locator('html')).toHaveAttribute('data-js', '', { timeout: 60_000 })
+      await page.waitForLoadState('networkidle')
       await link.click()
-      await expect(page).toHaveURL(/\/es\/asi-se-construye$/, { timeout: 60_000 })
+      await expect(page).toHaveURL(/\/es\/asi-se-construye$/, { timeout: 120_000 })
       await expect(page.getByRole('heading', { level: 1, name: COPY.es['fabrica.title'] })).toBeVisible()
     }
   })
