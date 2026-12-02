@@ -1,16 +1,18 @@
+import type { ReactNode } from 'react'
 import type { ProfessionTrace as Trace } from '@/lib/ai/professions/trace'
 import type { Locale } from '@/lib/i18n/config'
 import { professionsCop, professionsList, professionsNumber, professionsText, professionsUsd, type ProfessionsCopyKey } from './copy'
 import styles from './Professions.module.scss'
 
-export type ProfessionTraceProps = { lang: Locale; trace: Trace }
+export type ProfessionTraceProps = { lang: Locale; trace: Trace; children?: ReactNode }
 
-export function ProfessionTrace({ lang, trace }: ProfessionTraceProps) {
+export function ProfessionTrace({ lang, trace, children }: ProfessionTraceProps) {
   const text = professionsText(lang)
   const ids = (values: readonly string[]) => (values.length > 0 ? professionsList(values, lang) : text('professions.despacho.empty'))
   return (
     <details className={styles.trace} data-cw-professions-trace={trace.trade}>
       <summary>{text('professions.trace.title')}</summary>
+      {children}
       <dl className={styles.facts}>
         {trace.pieces ? (
           <>
@@ -29,7 +31,7 @@ export function ProfessionTrace({ lang, trace }: ProfessionTraceProps) {
             <dt>{text('professions.trace.dropped')}</dt>
             <dd data-cw-trace-dropped={trace.dropped.length}>
               {trace.dropped.length === 0 ? (
-                text('professions.trace.dropped.none')
+                text(trace.calls.length === 0 ? 'professions.trace.dropped.noModel' : 'professions.trace.dropped.none')
               ) : (
                 <ul className={styles.list}>
                   {trace.dropped.map((item, index) => (

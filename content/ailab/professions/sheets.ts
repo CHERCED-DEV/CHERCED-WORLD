@@ -43,7 +43,7 @@ export const PROFESSION_SHEETS: Readonly<Record<ProfessionTrade, ProfessionSheet
       measuredOn: null,
       source: null,
     },
-    cost: { usage: 'despacho', usesPerCase: 4, model: GEMINI_MODELS.text },
+    cost: { usage: 'despacho', usesPerCase: 4, model: `${GEMINI_MODELS.text} + gemini-4-argon` },
     ladder: { capUsd: DESPACHO_LADDER_CAP_USD, direct: { model: 'gemini-4-argon', input: 3500, output: 800 } },
     real: [
       {

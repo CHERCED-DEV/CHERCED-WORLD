@@ -26,6 +26,7 @@ export type ProfessionLiveProps<T> = {
   read: (body: unknown) => T | null
   onStart: () => void
   onDone: (value: T) => void
+  intro?: string
 }
 
 function asError(value: unknown): ProfessionError {
@@ -49,7 +50,7 @@ export async function postProfession<T>(trade: ProfessionTrade, payload: unknown
   }
 }
 
-export function ProfessionLive<T>({ lang, trade, status, read, onStart, onDone }: ProfessionLiveProps<T>) {
+export function ProfessionLive<T>({ lang, trade, status, read, onStart, onDone, intro }: ProfessionLiveProps<T>) {
   const text = professionsText(lang)
   const id = useId()
   const consented = useProvidersConsent()
@@ -89,7 +90,9 @@ export function ProfessionLive<T>({ lang, trade, status, read, onStart, onDone }
       <h6 id={`${id}-title`} className={styles.blockTitle}>
         {text(trade === 'obra' ? 'professions.live.title.obra' : 'professions.live.title')}
       </h6>
-      <p className={styles.muted}>{text('professions.live.intro', { usd: professionsUsd(usd, lang), uses: PROFESSION_USES_PER_DAY })}</p>
+      <p className={styles.muted} data-cw-professions-intro="">
+        {intro ?? text('professions.live.intro', { usd: professionsUsd(usd, lang), uses: PROFESSION_USES_PER_DAY })}
+      </p>
       {status?.mode === 'off' ? <p className={styles.note}>{text('professions.live.error.off')}</p> : null}
       {status?.mode === 'local' ? <p className={styles.note}>{text('professions.live.local')}</p> : null}
       {status && status.mode !== 'off' && !status.signedIn ? (
