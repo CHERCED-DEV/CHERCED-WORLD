@@ -297,3 +297,48 @@ corrida, están en [medicion.json](./medicion.json).
 - **Frente a la línea base.** Esta sesión corrió con la laptop más tranquila que la del 2 de diciembre: el mismo build de
   antes dio 31 cuadros por segundo en reposo, contra 14. Por eso las cifras de antes de esta tabla son menores que las
   de la línea base. La comparación vale dentro de esta tabla, que alterna los dos builds.
+
+### Las capturas
+
+Página completa y tramos de scroll de tres cuartos de pantalla, en ES, con tema claro, oscuro y sin JavaScript, del
+build de antes y del de después, con el fondo animado oculto y las animaciones congeladas igual en los dos. Celular a
+390×844 con DPR 2 y escritorio a 1280×800, en Chromium; el celular también en WebKit. Son 177 imágenes por build, más
+69 de WebKit con el anclaje del scroll apagado, comparadas píxel a píxel con scripts de Playwright en una carpeta
+temporal.
+- **Sin JavaScript** (celular y escritorio en Chromium, celular en WebKit): idénticas píxel a píxel.
+- **Escritorio** (Chromium): las dos páginas completas, idénticas. De los 36 tramos, 11 son idénticos y el resto
+  difiere en 13 píxeles o menos, casi todos con un cambio de color menor a 24 sobre 765: el suavizado de un borde. En
+  escritorio la regla no aplica.
+- **Celular en Chromium:** ninguna caja se mueve, pero el texto de algunas líneas cae medio píxel de CSS más arriba o
+  más abajo. La contención de pintura de `content-visibility` hace que cada tarjeta ajuste su contenido a su propio
+  píxel; sin ella, cada línea se ajusta por su cuenta desde la página. Como la textura del glass es ruido fino, ese
+  medio píxel también cambia los píxeles del fondo vecino: hasta un 3,4 % de cada tramo y un 22 % de la página
+  completa, con un cambio de color mayor a 24. Lado a lado, los recortes se ven iguales. Es lo único que la regla
+  cambia en la imagen, y no se puede quitar sin quitar la contención.
+- **Celular en WebKit:** los tramos que caen en el mismo scroll son iguales salvo el suavizado; los demás quedan
+  corridos de 1 a 4 px por el anclaje del scroll (abajo). Con el anclaje apagado en los dos builds, los 66 tramos caen
+  en el mismo scroll y ninguno tiene un píxel con un cambio de color mayor a 24. En la página completa, las tarjetas
+  lejanas salen vacías: WebKit no pinta el contenido saltado fuera de la pantalla, aunque la captura sea de la página
+  entera. Al hacer scroll se pintan, como muestran los tramos. Por eso la regla quedó solo de pantalla (`f7cb6c9`):
+  imprimir no depende de cómo cada navegador trata ese contenido.
+- **La geometría.** En Chromium y WebKit, en celular y escritorio, las 5.483 cajas de la página tienen el mismo lugar y
+  el mismo tamaño en los dos builds, con 0,000 px de diferencia, y la página el mismo alto: 20.409 px en el celular y
+  10.408 en escritorio.
+
+### El anclaje del scroll en WebKit
+
+WebKit de Playwright tiene activado el anclaje del scroll (`overflow-anchor`): cuando el elemento que usa de ancla se
+mueve en un layout, corrige el scroll. Y cuenta como movimiento la flotación de la tarjeta, que es un `translate` atado
+al scroll. Con `content-visibility`, cada tarjeta que entra o sale de la zona pintada provoca un layout, así que esa
+corrección pasa más seguido. Medido en el celular con el build de `23aa79b` (`f7cb6c9` solo cambia la impresión):
+- **Saltos de tres cuartos de pantalla** (`scrollTo`): antes, 4 de 30 saltos quedan 4 px más arriba; después, 27 de
+  30, de 3 a 4 px. Con el anclaje apagado o sin la flotación, 0 de 30 en los dos builds. El layout no se mueve en
+  ningún caso.
+- **Scroll seguido, de 96 en 96 px a lo largo de 9.000 px:** antes, 2 correcciones; después, 21; de 1 px como mucho en
+  los dos builds.
+- **Enlaces directos a una tarjeta** (`#lab-…`, probados con cuatro): caen exactamente en el mismo lugar en los dos
+  builds.
+- **Chromium** no hace esas correcciones en ningún build: sus tramos caen todos en el scroll pedido.
+
+Quitar el anclaje de las tarjetas lo evitaría, pero el anclaje es el que sostiene lo que se ve si una tarjeta lejana
+cambia de alto, por ejemplo con «Borrar». Queda como está (P-5907).
