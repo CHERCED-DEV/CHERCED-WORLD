@@ -24,14 +24,15 @@ test.describe('la paleta encuentra el AI Lab y las páginas nuevas (058, FR-5818
   onlyIn('desktop-chromium', 'mobile-chromium')
 
   for (const [lang, query, id] of SEARCHES) {
-    test(`/${lang}: «${query}» deja ${id} como primera opción, en el grupo de páginas`, async ({ page }) => {
+    test(`/${lang}: «${query}» deja ${id} como primera opción, en su grupo`, async ({ page }) => {
       await gotoReady(page, `/${lang}/services`)
       await page.keyboard.press('Control+k')
       await expect(palette(page, lang)).toBeVisible()
       await expect(palette(page, lang).getByText(LOADING[lang])).toBeHidden({ timeout: 30_000 })
       await page.keyboard.type(query)
       await expect.poll(async () => (await optionIds(page, 1))[0]).toBe(id)
-      const group = palette(page, lang).getByRole('group', { name: lang === 'es' ? 'Páginas' : 'Pages' })
+      const name = id.startsWith('lab:') ? (lang === 'es' ? 'Proyectos' : 'Projects') : lang === 'es' ? 'Páginas' : 'Pages'
+      const group = palette(page, lang).getByRole('group', { name })
       await expect(group.locator(`[data-cw-palette-option="${id}"]`)).toBeVisible()
     })
   }

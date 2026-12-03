@@ -40,11 +40,23 @@ const QUERIES: Record<Lang, Array<[string, string, string]>> = {
 }
 
 describe.each(['es', 'en'] as const)('la paleta encuentra las tarjetas y las páginas nuevas (%s, FR-5818, SC-5805)', (lang) => {
-  it('cada búsqueda da la tarjeta o la página como primera opción, en «Páginas» y con su enlace', async () => {
+  it('cada búsqueda da la tarjeta (en «Proyectos») o la página (en «Páginas») como primera opción, con su enlace', async () => {
     const ctx = await setup(lang)
     for (const [query, id, href] of QUERIES[lang]) {
       const [first] = model.paletteResults(query, ctx.docs, ctx.searcher, 's')
-      expect(first, query).toMatchObject({ id, group: 'pages', command: { type: 'navigate', href } })
+      expect(first, query).toMatchObject({ id, group: id.startsWith('lab:') ? 'projects' : 'pages', command: { type: 'navigate', href } })
+    }
+  })
+
+  it('SC-404 de la 004 se sostiene: «saga», «Angular» y «Synergos» dejan una habilidad o un proyecto entre las 3 primeras opciones que se ven', async () => {
+    const ctx = await setup(lang)
+    for (const query of ['saga', 'Angular', 'Synergos']) {
+      const visible = model
+        .groupItems(model.paletteResults(query, ctx.docs, ctx.searcher, 's'))
+        .flatMap((entry) => entry.items)
+        .slice(0, 3)
+        .map((item) => item.id)
+      expect(visible.some((id) => id.startsWith('skill:') || id.startsWith('project:')), `${query}: ${visible.join(', ')}`).toBe(true)
     }
   })
 
