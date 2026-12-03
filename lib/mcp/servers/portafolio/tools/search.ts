@@ -70,7 +70,7 @@ export const searchPortfolioTool = defineTool({
   name: 'search_portfolio',
   title: 'Search the portfolio',
   description:
-    "Full-text search over the public index of Camilo Hernández's portfolio site: case studies, blog posts, skills, services and site pages. Returns ranked results with a short fragment and an absolute link. Use it first when you do not know where something is.",
+    "Full-text search over the public index of Camilo Hernández's portfolio site: case studies, AI Lab experiments, blog posts, skills, services and site pages. Returns ranked results with a short fragment and an absolute link. Use it first when you do not know where something is.",
   readOnly: true,
   inputSchema: searchInput,
   outputSchema: searchOutput,

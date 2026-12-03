@@ -33,6 +33,8 @@
   "ailab.how.decisions": "Lo que decidí",
   "ailab.code.file": "Archivo: {path}",
   "ailab.code.repo": "Ver el archivo en GitHub",
+  "ailab.codeTour.meta.title": "Recorrido por el código",
+  "ailab.codeTour.meta.description": "Gemini explica piezas reales del portafolio de Camilo: qué hacen, por qué están escritas así y qué decisión reflejan, con enlaces a las líneas en GitHub.",
   "ailab.downloads.title": "Qué descarga",
   "ailab.downloads.none": "No descarga nada.",
   "ailab.downloads.item": "{resource} · {size} · desde {host}",

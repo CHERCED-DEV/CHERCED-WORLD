@@ -1,6 +1,7 @@
 import { createGlassBox, isIndexedDoc, type GlassBox, type GlassResult } from '@/lib/ailab/search/glassbox'
 import type { Locale } from '@/lib/i18n/config'
 import type { SearchIndex } from '@/lib/search/types'
+import { evidenceDocs } from './catalog'
 import {
   coverageOf,
   MATCH_MAX_EVIDENCE,
@@ -166,7 +167,7 @@ function fill(template: string, vars: Record<string, string>): string {
 
 export function simulateMatch(vacancy: string, index: SearchIndex): MatchResult {
   const lang = vacancyLanguage(vacancy)
-  const box = createGlassBox(index)
+  const box = createGlassBox({ docs: evidenceDocs(index) })
   const requirements: MatchRequirement[] = splitRequirements(vacancy).map((draft) => {
     const judged = judgeRequirement(box, draft.text)
     const title = judged.evidence[0]?.title ?? ''

@@ -7,7 +7,9 @@ import { localizedPath } from '@/lib/i18n/paths'
 import { getDictionary } from '@/lib/i18n/server'
 import { t, type Dictionary } from '@/lib/i18n/translate'
 import { lobeUrl, projectDetails } from './facts'
+import { labDocs } from './lab'
 import { PAGE_KEYWORDS, PAGE_ORDER, PAGE_PATHS, PAGE_TITLE_KEYS } from './pages'
+import { SITE_PAGE_NAMESPACES, sitePageDocs, sitePageFacts, type SitePageDictionaries } from './site-pages'
 import { fold } from './text'
 import {
   SEARCH_INDEX_VERSION,
@@ -19,6 +21,7 @@ import {
   type ProjectFact,
   type SearchDoc,
   type SearchIndex,
+  type SitePageFact,
   type SkillFact,
 } from './types'
 
@@ -64,7 +67,7 @@ function buildSkills(lang: Locale, site: SiteContent): { tech: SkillFact[]; lobe
   return { tech, lobes }
 }
 
-function buildFacts(lang: Locale, common: Dictionary, site: SiteContent, posts: PostFact[]): AssistantFacts {
+function buildFacts(lang: Locale, common: Dictionary, site: SiteContent, posts: PostFact[], sitePages: SitePageFact[]): AssistantFacts {
   const pages = Object.fromEntries(
     PAGE_ORDER.map((id) => [id, { title: t(common, PAGE_TITLE_KEYS[id]), url: localizedPath(lang, PAGE_PATHS[id]) }]),
   ) as Record<PageId, PageFact>
@@ -100,6 +103,7 @@ function buildFacts(lang: Locale, common: Dictionary, site: SiteContent, posts: 
       patterns: architecture.patterns.map(pattern => ({ id: pattern.id, name: pattern.name, description: pattern.body[lang], limitation: pattern.limitation?.[lang] ?? null, url: `${localizedPath(lang, SYNERGOS_ARCHITECTURE_PATH)}#patron-${pattern.id}`, sources: pattern.sources.map(source => ({ label: source.label, href: sourceHref(source) })) })),
     },
     pages,
+    sitePages,
     about: pick(site.about.description, lang),
     skills,
     technologies: mergeTechnologies(
@@ -311,13 +315,21 @@ async function buildPosts(lang: Locale): Promise<PostFact[]> {
   }))
 }
 
+async function sitePageDictionaries(lang: Locale): Promise<SitePageDictionaries> {
+  const loaded = await Promise.all(SITE_PAGE_NAMESPACES.map((ns) => getDictionary(lang, ns)))
+  return Object.fromEntries(SITE_PAGE_NAMESPACES.map((ns, at) => [ns, loaded[at]!])) as SitePageDictionaries
+}
+
 export async function buildSearchIndex(lang: Locale): Promise<SearchIndex> {
-  const [common, experience, posts] = await Promise.all([
+  const [common, experience, posts, dicts] = await Promise.all([
     getDictionary(lang, 'common'),
     getDictionary(lang, 'experience'),
     buildPosts(lang),
+    sitePageDictionaries(lang),
   ])
   const site = getSite()
-  const facts = buildFacts(lang, common, site, posts)
-  return { version: SEARCH_INDEX_VERSION, lang, docs: buildDocs(lang, facts, site, experience), facts }
+  const sitePages = sitePageDocs(lang, dicts)
+  const facts = buildFacts(lang, common, site, posts, sitePageFacts(sitePages))
+  const docs = [...buildDocs(lang, facts, site, experience), ...sitePages, ...labDocs(lang, dicts.ailab)]
+  return { version: SEARCH_INDEX_VERSION, lang, docs, facts }
 }

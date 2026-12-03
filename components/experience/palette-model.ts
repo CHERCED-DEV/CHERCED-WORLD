@@ -1,6 +1,7 @@
 import type { CapabilityName } from '@/lib/capabilities/types'
 import type { Locale } from '@/lib/i18n/config'
 import { t, type Dictionary } from '@/lib/i18n/translate'
+import { isLabDoc, isSitePageDoc } from '@/lib/search/pages'
 import { createSearcher, type Searcher } from '@/lib/search/searcher'
 import { fold } from '@/lib/search/text'
 import type { PageId, SearchDoc } from '@/lib/search/types'
@@ -236,7 +237,7 @@ export function buildCommands(labels: Dictionary, context: CommandContext): Pale
 function groupOf(doc: SearchDoc): PaletteGroup | null {
   if (doc.id === 'architecture:synergos') return 'pages'
   if (doc.kind === 'page') return 'pages'
-  if (doc.kind === 'project') return 'projects'
+  if (doc.kind === 'project' || isLabDoc(doc)) return 'projects'
   if (doc.kind === 'post') return 'posts'
   if (doc.kind === 'skill') return 'skills'
   return null
@@ -296,7 +297,7 @@ export function paletteResults(
   }
   if (query.trim() === '') {
     return docs
-      .filter((doc) => (doc.item.group === 'pages' || doc.item.group === 'actions') && !doc.item.commandOnly)
+      .filter((doc) => (doc.item.group === 'pages' || doc.item.group === 'actions') && !doc.item.commandOnly && !isSitePageDoc(doc))
       .map((doc) => doc.item)
   }
   return searcher.search(query, { limit: MAX_RESULTS, filter: (doc) => !doc.item.commandOnly })

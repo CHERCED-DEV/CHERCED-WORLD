@@ -158,8 +158,10 @@ export function safeSitePath(requested: unknown, index: SearchIndex, origin?: st
 }
 
 export function sourceTitle(index: SearchIndex, path: string): string {
+  const exact = index.docs.filter((item) => item.url === path)
+  if (exact.length === 1) return exact[0]!.title
   const bare = pathOf(path) ?? path
-  const doc = index.docs.find((item) => pathOf(item.url) === bare)
+  const doc = index.docs.find((item) => !item.url.includes('#') && pathOf(item.url) === bare)
   if (doc) return doc.title
   const fact = [...Object.values(index.facts.pages), ...index.facts.projects, ...index.facts.posts].find((item) => pathOf(item.url) === bare)
   return fact?.title ?? bare
