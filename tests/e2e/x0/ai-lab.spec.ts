@@ -344,7 +344,7 @@ test.describe('el AI Lab rápido: lo lejano no se pinta y nada se mueve (059, FR
     })
   }
 
-  test('en una columna las tarjetas cerradas usan content-visibility, con el mismo alto y lugar que sin él', async ({ page }, testInfo) => {
+  test('en una columna las tarjetas cerradas usan content-visibility en pantalla, con el mismo alto y lugar que sin él', async ({ page }, testInfo) => {
     const visibility = () => page.locator('[data-cw-lab-card]').evaluateAll((nodes) => [...new Set(nodes.map((node) => getComputedStyle(node).contentVisibility))])
     if (testInfo.project.name === 'no-js') {
       await page.goto('/es/ai-lab')
@@ -356,6 +356,9 @@ test.describe('el AI Lab rápido: lo lejano no se pinta y nada se mueve (059, FR
     const root = page.locator('[data-cw-ailab]')
     await expect(root).toHaveAttribute('data-cw-ailab-lazy', '')
     expect(await visibility()).toEqual([testInfo.project.name === 'mobile-chromium' ? 'auto' : 'visible'])
+    await page.emulateMedia({ media: 'print' })
+    expect(await visibility()).toEqual(['visible'])
+    await page.emulateMedia({ media: 'screen' })
     const lazy = await layout(page)
     await root.evaluate((node) => node.removeAttribute('data-cw-ailab-lazy'))
     expect(await layout(page)).toEqual(lazy)
