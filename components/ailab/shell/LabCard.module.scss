@@ -16,8 +16,10 @@
   @include bp.down(lg) {
     contain-intrinsic-size: auto 900px;
 
-    :global([data-cw-ailab-lazy]) &:not(:has([data-cw-lab-try][data-phase='open'])) {
-      content-visibility: auto;
+    @media screen {
+      :global([data-cw-ailab-lazy]) &:not(:has([data-cw-lab-try][data-phase='open'])) {
+        content-visibility: auto;
+      }
     }
   }
 }

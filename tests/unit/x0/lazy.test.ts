@@ -153,12 +153,12 @@ describe('la regla de CSS de las tarjetas (FR-5903, FR-5906 a FR-5908)', () => {
   const scss = readFileSync(join(process.cwd(), 'components/ailab/shell/LabCard.module.scss'), 'utf8').replace(/\r\n/g, '\n')
   const card = scss.slice(scss.indexOf('.card {'), scss.indexOf('\n}\n', scss.indexOf('.card {')) + 2)
 
-  it('content-visibility solo vive en .card, por debajo de lg, con el atributo y sin la demo abierta', () => {
+  it('content-visibility solo vive en .card, en pantalla y por debajo de lg, con el atributo y sin la demo abierta', () => {
     expect(scss.match(/content-visibility/g)).toHaveLength(1)
     const block = card.slice(card.indexOf('@include bp.down(lg)'))
     expect(block).toMatch(/contain-intrinsic-size: auto \d+px;/)
     expect(block).toMatch(
-      new RegExp(`:global\\(\\[${LAB_LAZY_ATTRIBUTE}\\]\\) &:not\\(:has\\(\\[data-cw-lab-try\\]\\[data-phase='open'\\]\\)\\) \\{\\s*content-visibility: auto;`),
+      new RegExp(`@media screen \\{\\s*:global\\(\\[${LAB_LAZY_ATTRIBUTE}\\]\\) &:not\\(:has\\(\\[data-cw-lab-try\\]\\[data-phase='open'\\]\\)\\) \\{\\s*content-visibility: auto;`),
     )
   })
 
