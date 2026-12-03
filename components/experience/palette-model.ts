@@ -236,8 +236,8 @@ export function buildCommands(labels: Dictionary, context: CommandContext): Pale
 
 function groupOf(doc: SearchDoc): PaletteGroup | null {
   if (doc.id === 'architecture:synergos') return 'pages'
-  if (doc.kind === 'page' || isLabDoc(doc)) return 'pages'
-  if (doc.kind === 'project') return 'projects'
+  if (doc.kind === 'page') return 'pages'
+  if (doc.kind === 'project' || isLabDoc(doc)) return 'projects'
   if (doc.kind === 'post') return 'posts'
   if (doc.kind === 'skill') return 'skills'
   return null
@@ -297,7 +297,7 @@ export function paletteResults(
   }
   if (query.trim() === '') {
     return docs
-      .filter((doc) => (doc.item.group === 'pages' || doc.item.group === 'actions') && !doc.item.commandOnly && !isLabDoc(doc) && !isSitePageDoc(doc))
+      .filter((doc) => (doc.item.group === 'pages' || doc.item.group === 'actions') && !doc.item.commandOnly && !isSitePageDoc(doc))
       .map((doc) => doc.item)
   }
   return searcher.search(query, { limit: MAX_RESULTS, filter: (doc) => !doc.item.commandOnly })
