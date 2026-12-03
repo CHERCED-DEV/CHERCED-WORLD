@@ -53,7 +53,7 @@ No hay violaciones que justificar.
 | `components/ailab/shell/lazy.ts` | El activador: espera las fuentes y dos cuadros, pone el atributo, lo quita y lo vuelve a poner si cambia el ancho |
 | `components/ailab/shell/LabLazy.tsx` | El componente del cliente que arranca el activador sobre la página |
 | `components/ailab/shell/LabPage.tsx` | Monta `LabLazy` dentro de la página |
-| `components/ailab/shell/LabCard.module.scss` | `contain-intrinsic-size: auto` y `content-visibility: auto` en `.card`, por debajo de `lg` y solo con el atributo |
+| `components/ailab/shell/LabCard.module.scss` | `contain-intrinsic-size: auto` y `content-visibility: auto` en `.card`, en pantalla, por debajo de `lg` y solo con el atributo |
 | `components/ailab/shell/LabTry.tsx` | Importa `downloadDetail` del módulo sin `zod` |
 | `tests/unit/x0/lazy.test.ts` | El activador con un entorno de prueba y la regla de CSS |
 | `tests/unit/x0/bundle.test.ts` | El grafo de imports estáticos del shell: sin `zod` y sin el código de ninguna demo |
@@ -129,6 +129,8 @@ No se toca el registro de estaciones (`content/ailab/route/index.ts`), ni `lib/a
 | El ruido de la máquina tapa la mejora | Medio | Mediana de corridas alternadas y una medida de CPU por cuadro que no depende de la espera |
 | axe deja de ver contraste en tarjetas que no se pintan en el celular | Bajo | Escritorio no cambia y sigue revisando toda la página |
 | Turbopack no compila desde el worktree con junction | Medio | Build desde el checkout principal sobre un worktree temporal, como en la integración |
+| Un navegador no imprime el contenido que no se pinta | Medio | La regla vive dentro de `@media screen`: al imprimir, todas las tarjetas se pintan |
+| WebKit, con su anclaje del scroll, corrige la flotación de una tarjeta cada vez que otra entra o sale de la zona pintada | Bajo | Medido: 1 px como mucho al hacer scroll, y los enlaces directos a una tarjeta caen igual que antes (P-5907) |
 
 ## Validación
 

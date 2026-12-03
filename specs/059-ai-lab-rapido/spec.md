@@ -164,14 +164,16 @@ de producción.
   se pinten, y su alto se corrige al acercarse.
 - **Una demo abierta lejos de la pantalla:** se sigue pintando, porque una demo puede tener contenido que se sale de la
   tarjeta o que se ubica fijo en la pantalla.
+- **Imprimir la página:** la regla es solo de pantalla, así que al imprimir todas las tarjetas se pintan como hoy, sin
+  depender de cómo cada navegador trata el contenido que no se pinta.
 
 ## Requisitos
 
 - **FR-5901** La línea base y la medición final usan el mismo método: el build de producción, los dos perfiles, las
   mismas medidas y la misma página.
 - **FR-5902** El método y el script de medición quedan en la spec, para repetirlos.
-- **FR-5903** Por debajo de 992 px, cada tarjeta del AI Lab que no tiene su demo abierta deja de pintar su contenido
-  cuando está lejos de la pantalla (`content-visibility: auto`).
+- **FR-5903** En pantalla y por debajo de 992 px, cada tarjeta del AI Lab que no tiene su demo abierta deja de pintar
+  su contenido cuando está lejos de la pantalla (`content-visibility: auto`). Al imprimir, se pintan todas.
 - **FR-5904** El cambio de FR-5903 se activa con JavaScript, después de que la página pintó todas las tarjetas una vez
   con sus fuentes, para que cada tarjeta conserve su alto exacto (`contain-intrinsic-size: auto`).
 - **FR-5905** Si cambia el ancho de la ventana, la página desactiva FR-5903, deja que las tarjetas se pinten una vez y lo
@@ -239,3 +241,4 @@ de producción.
 | P-5904 | ¿Se baja el DOM o el HTML? | No: lo que pesa es el resaltado del código y el árbol de las tarjetas, y la página sin JavaScript los muestra |
 | P-5905 | ¿Se activa desde el primer pintado, con un alto estimado? | No: con un alto estimado, la página cambiaría de alto y los enlaces directos y el scroll quedarían en otra posición. Se activa después, con el alto exacto |
 | P-5906 | ¿Dónde vive el script de medición? | En la carpeta de la spec, con sus resultados en JSON |
+| P-5907 | ¿Se quita el anclaje del scroll de las tarjetas lejanas, para que WebKit no corrija la flotación? | No: el anclaje sostiene lo que se ve si una tarjeta lejana cambia de alto, por ejemplo con «Borrar». En WebKit la corrección es de 1 px como mucho al hacer scroll, y los enlaces directos a una tarjeta caen en el mismo lugar que antes (ver «Cómo quedó») |
