@@ -9,7 +9,7 @@ paralelo, porque toca otros archivos y no depende de otra. `US1` a `US4` son las
 
 ## Fase 0: enmiendas compartidas, en un commit `base(059):`
 
-- [ ] T5901 Las constantes y `downloadDetail` del registro de eventos, en un módulo sin `zod`; `events.ts` las
+- [x] T5901 Las constantes y `downloadDetail` del registro de eventos, en un módulo sin `zod`; `events.ts` las
       reexporta y `event-client.ts` las importa de ahí — archivos: `lib/ai/lab/event-rules.ts`,
       `lib/ai/lab/events.ts`, `lib/ai/lab/event-client.ts` — cubre: FR-5909
 
@@ -23,39 +23,41 @@ paralelo, porque toca otros archivos y no depende de otra. `US1` a `US4` son las
 
 ## Fase 2: H1, tocar «Probar» en el celular responde antes (P1)
 
-- [ ] T5920 [US1] Pruebas primero: el activador espera las fuentes y dos cuadros, quita y vuelve a poner el atributo
+- [x] T5920 [US1] Pruebas primero: el activador espera las fuentes y dos cuadros, quita y vuelve a poner el atributo
       si cambia el ancho, ignora el alto y limpia al desmontar; la regla de CSS solo vive por debajo de `lg`, con el
       atributo y sin la tarjeta abierta — archivos: `tests/unit/x0/lazy.test.ts` — cubre: FR-5903 a FR-5907
-- [ ] T5921 [US1] El activador y su componente — archivos: `components/ailab/shell/lazy.ts`,
+- [x] T5921 [US1] El activador y su componente — archivos: `components/ailab/shell/lazy.ts`,
       `components/ailab/shell/LabLazy.tsx`, `components/ailab/shell/LabPage.tsx` — cubre: FR-5904, FR-5905
-- [ ] T5922 [US1] La regla de `content-visibility` y `contain-intrinsic-size` — archivos:
+- [x] T5922 [US1] La regla de `content-visibility` y `contain-intrinsic-size` — archivos:
       `components/ailab/shell/LabCard.module.scss` — cubre: FR-5903, FR-5906, FR-5907, FR-5908
 
 ## Fase 3: H3, la página baja menos JavaScript (P2)
 
-- [ ] T5930 [US3] [P] Pruebas primero: el grafo de imports estáticos del shell no llega a `zod` ni al código de una
+- [x] T5930 [US3] [P] Pruebas primero: el grafo de imports estáticos del shell no llega a `zod` ni al código de una
       demo — archivos: `tests/unit/x0/bundle.test.ts` — cubre: FR-5909, FR-5910
-- [ ] T5931 [US3] `LabTry` importa `downloadDetail` del módulo sin `zod` — archivos:
+- [x] T5931 [US3] `LabTry` importa `downloadDetail` del módulo sin `zod` — archivos:
       `components/ailab/shell/LabTry.tsx` — cubre: FR-5909
 
 ## Fase 4: H2 y H4, la página se ve igual y el e2e pasa (P1 y P2)
 
-- [ ] T5940 [US2] e2e: en el celular, las tarjetas cerradas dejan de pintar lo lejano sin moverse de lugar; en escritorio
+- [x] T5940 [US2] e2e: en el celular, las tarjetas cerradas dejan de pintar lo lejano sin moverse de lugar; en escritorio
       y sin JavaScript, nada cambia; una demo baja su código al abrirla — archivos: `tests/e2e/x0/ai-lab.spec.ts` —
       cubre: FR-5903, FR-5906 a FR-5908, FR-5910
-- [ ] T5941 [US2] Build de después, capturas de los dos builds y comparación píxel a píxel, también en WebKit — cubre:
+- [x] T5941 [US2] Build de después, capturas de los dos builds y comparación píxel a píxel, también en WebKit — cubre:
       FR-5911
-- [ ] T5942 [US4] El e2e pesado con los procesos por defecto y, si hace falta, los ajustes justos — archivos:
+- [x] T5942 [US4] El e2e pesado con los procesos por defecto y, si hace falta, los ajustes justos — archivos:
       `tests/e2e/x0/ai-lab.spec.ts` — cubre: FR-5912
 
 ## Fase final: medir otra vez y cerrar
 
-- [ ] T5950 Medición alternada de los dos builds, con la tabla de antes y después — archivos:
+- [x] T5950 Medición alternada de los dos builds, con la tabla de antes y después — archivos:
       `specs/059-ai-lab-rapido/{medir.mjs,medicion.json}` — cubre: FR-5901, FR-5902, SC-5901 a SC-5904
-- [ ] T5951 Revisión a mano en el celular, en Chromium y WebKit — cubre: FR-5911
-- [ ] T5952 Nombres prohibidos con el diff en cero
-- [ ] T5953 «Cómo quedó» en la spec y tareas marcadas — archivos: `specs/059-ai-lab-rapido/spec.md`
-- [ ] T5954 Apagar `next start`, revisar que el puerto 3158 quede libre y borrar los builds temporales
+- [x] T5951 Revisión a mano en el celular, en Chromium y WebKit — cubre: FR-5911 (con recortes lado a lado, la
+      geometría de las cajas y sondas de scroll en Chromium y WebKit de Playwright; el teléfono real queda para el
+      autor)
+- [x] T5952 Nombres prohibidos con el diff en cero
+- [x] T5953 «Cómo quedó» en la spec y tareas marcadas — archivos: `specs/059-ai-lab-rapido/spec.md`
+- [x] T5954 Apagar `next start`, revisar que el puerto 3158 quede libre y borrar los builds temporales
 
 ## Dependencias y orden
 
@@ -67,8 +69,8 @@ paralelo, porque toca otros archivos y no depende de otra. `US1` a `US4` son las
 
 ## Validación final
 
-- [ ] `npx vitest run tests/unit/x0`, `npm run lint` y `npm run typecheck` en verde.
-- [ ] `npx playwright test tests/e2e/x0/ai-lab.spec.ts` en verde con los procesos por defecto, en los tres proyectos.
-- [ ] Capturas de antes y después idénticas, o cada diferencia explicada.
-- [ ] Cero llamadas a modelos reales ni descargas de modelos en pruebas, scripts y mediciones.
-- [ ] Nombres prohibidos con el diff en cero.
+- [x] `npx vitest run tests/unit/x0`, `npm run lint` y `npm run typecheck` en verde.
+- [x] `npx playwright test tests/e2e/x0/ai-lab.spec.ts` en verde con los procesos por defecto, en los tres proyectos.
+- [x] Capturas de antes y después idénticas, o cada diferencia explicada.
+- [x] Cero llamadas a modelos reales ni descargas de modelos en pruebas, scripts y mediciones.
+- [x] Nombres prohibidos con el diff en cero.

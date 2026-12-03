@@ -342,3 +342,43 @@ corrección pasa más seguido. Medido en el celular con el build de `23aa79b` (`
 
 Quitar el anclaje de las tarjetas lo evitaría, pero el anclaje es el que sostiene lo que se ve si una tarjeta lejana
 cambia de alto, por ejemplo con «Borrar». Queda como está (P-5907).
+
+### El e2e pesado
+
+Con los 4 procesos por defecto, contra el build de producción: antes, 24 pasan y 4 se pasan de 30 s; después, cuatro
+corridas seguidas con 35 de 35 en verde (tres con el build de `23aa79b` y una con el de `f7cb6c9`; las 16 omitidas son
+de `no-js` o de otro proyecto, por diseño), de 2,0 a 2,8 minutos cada una. En la última, la prueba más lenta tardó
+16 s. Ningún límite de tiempo subió. Los ajustes (`97cf7f6`):
+- la página entera lee las 25 tarjetas de una vez y las compara en una sola aserción, en vez de cien esperas seguidas;
+- axe en tema claro y en tema oscuro son dos pruebas, en el mismo proceso y una tras otra;
+- axe corre en modo legacy: las mismas reglas y los mismos resultados, sin abrir una página aparte para terminar (de
+  8,5 a 4,5 s por análisis en escritorio, medido);
+- el análisis con el diálogo de consentimiento abierto mira el diálogo, porque la página entera ya la miran las dos
+  pruebas de accesibilidad.
+
+Las pruebas nuevas (`97cf7f6` y `69a5b6a`) comprueban que en una columna las tarjetas cerradas usan
+`content-visibility` en pantalla y no al imprimir, con el mismo alto y lugar que sin él; que en escritorio y sin
+JavaScript no lo usan; y que una demo abierta se sigue pintando aunque quede lejos, y su código baja al abrirla.
+
+### Pruebas que corrieron
+
+- `npx vitest run tests/unit/x0 tests/unit/lab`: 16 archivos y 138 pruebas en verde. Una corrida con la máquina
+  cargada falló por tiempo en `catalog.test.ts`, que la línea no tocó, y pasó en las siguientes.
+- `npm run lint` y `npm run typecheck`: en verde.
+- `npx playwright test tests/e2e/x0/ai-lab.spec.ts`, con `E2E_PORT=3158` y `E2E_REUSE_SERVER=1` contra `next start` del
+  build de después: 35 de 35.
+- La medición alternada, las capturas, la geometría y las sondas de scroll, contra los dos builds de producción. Solo
+  `medir.mjs` queda en la spec; los demás scripts y las imágenes vivieron en una carpeta temporal.
+- Nombres prohibidos contra `041-base-ola6`: el diff en cero.
+- Ninguna prueba ni script llamó a un modelo real ni descargó modelos.
+
+Al terminar se apagó `next start`, el puerto 3158 quedó libre y se borraron los dos builds temporales.
+
+### Lo que queda
+
+- **Para el integrador:** ninguna estación, entrada del sitemap ni línea del README, porque no hay página ni ruta nueva y
+  el registro de estaciones no se tocó. Si quiere citar la mejora en los textos de evidencia del AI Lab, las cifras
+  están en la tabla de la medición. La enmienda `base(059):` toca `lib/ai/lab/` y conviene revisarla sola. No hay
+  dependencias nuevas.
+- **Para el autor:** confirmar o cambiar P-5901 a P-5907, y abrir el AI Lab en su iPhone y en un Android de gama media
+  para ver que nada cambió: aquí se midió sin GPU y con los navegadores de Playwright, no en un teléfono.
