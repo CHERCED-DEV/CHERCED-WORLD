@@ -242,3 +242,58 @@ de producción.
 | P-5905 | ¿Se activa desde el primer pintado, con un alto estimado? | No: con un alto estimado, la página cambiaría de alto y los enlaces directos y el scroll quedarían en otra posición. Se activa después, con el alto exacto |
 | P-5906 | ¿Dónde vive el script de medición? | En la carpeta de la spec, con sus resultados en JSON |
 | P-5907 | ¿Se quita el anclaje del scroll de las tarjetas lejanas, para que WebKit no corrija la flotación? | No: el anclaje sostiene lo que se ve si una tarjeta lejana cambia de alto, por ejemplo con «Borrar». En WebKit la corrección es de 1 px como mucho al hacer scroll, y los enlaces directos a una tarjeta caen en el mismo lugar que antes (ver «Cómo quedó») |
+
+## Cómo quedó (3 de diciembre de 2026)
+
+Construida por la línea L18 en la rama `lane/059-rendimiento`, desde la etiqueta `041-base-ola6`, con las preguntas
+abiertas en su valor por defecto. La enmienda compartida va en su commit `base(059):` aparte (`9cc78aa`).
+
+**Lo que cambió.**
+- **`content-visibility: auto` por tarjeta, en una columna** (`8199660` y `f7cb6c9`). `LabLazy` arranca
+  `startLabLazy` sobre la raíz de la página: espera `document.fonts.ready` y dos cuadros, y pone `data-cw-ailab-lazy`.
+  Con ese atributo, en pantalla y por debajo de 992 px, cada tarjeta sin su demo abierta lleva
+  `content-visibility: auto`; su alto exacto ya quedó guardado con `contain-intrinsic-size: auto 900px` (el 900 solo
+  se usaría si una tarjeta nunca se hubiera pintado). Si cambia el ancho, quita el atributo, deja pintar dos cuadros y
+  lo vuelve a poner. Al imprimir, la regla no aplica. Se probó en Chromium y WebKit que el alto recordado es el exacto
+  cuando la regla llega después del primer pintado, y el estimado cuando llega desde el inicio.
+- **`zod` fuera del cliente** (`9cc78aa` y `23aa79b`). `lib/ai/lab/event-rules.ts` tiene las constantes y
+  `downloadDetail`; `events.ts` las reexporta para la ruta del servidor. La página deja de bajar el chunk de `zod`.
+- **El e2e pesado, lo justo** (`97cf7f6` y `69a5b6a`), más abajo.
+
+### La medición de después
+
+El mismo script ([medir.mjs](./medir.mjs)), los mismos perfiles, la misma página y la misma laptop que la línea base.
+Los dos builds de producción, `3564460` (antes) y `f7cb6c9` (después), se alternan en la misma sesión: tres rondas de
+tres corridas por build, con el orden cambiado en cada ronda, y la mediana de las nueve corridas. Sin GPU, como la línea
+base. Ninguna corrida pidió nada fuera del sitio ni abrió una demo que descargue modelos. Los datos, corrida por
+corrida, están en [medicion.json](./medicion.json).
+
+| Medida | Celular, antes | Celular, después | Escritorio, antes | Escritorio, después |
+|---|---|---|---|---|
+| LCP | 992 ms | 768 ms | 320 ms | 272 ms |
+| CLS | 0 | 0 | 0 | 0 |
+| TBT hasta los 10 s | 1.182 ms | 566 ms | 0 ms | 0 ms |
+| Script, layout y estilo hasta los 10 s | 1.146, 472 y 799 ms | 1.010, 342 y 697 ms | 203, 71 y 91 ms | 183, 60 y 88 ms |
+| CPU del hilo principal por cuadro, en reposo | 7,3 ms (31 cuadros por segundo) | 4,8 ms (48 cuadros por segundo) | 3,6 ms (33 cuadros por segundo) | 3,3 ms (34 cuadros por segundo) |
+| JavaScript (archivos, comprimido / sin comprimir) | 21 archivos, 261 KB / 817 KB | 20 archivos, 229 KB / 708 KB | 27 archivos, 300 KB / 927 KB | 26 archivos, 268 KB / 818 KB |
+| Chunk más grande | 72 KB / 229 KB (React DOM) | 72 KB / 229 KB (React DOM) | 72 KB / 229 KB (React DOM) | 72 KB / 229 KB (React DOM) |
+| HTML | 114 KB / 1.133 KB | 115 KB / 1.134 KB | 114 KB / 1.133 KB | 115 KB / 1.134 KB |
+| Elementos del DOM | 5.760 | 5.759 | 5.770 | 5.769 |
+| INP al abrir R1 | 400 ms (espera 85, proceso 15, pintura 314) | 320 ms (espera 78, proceso 7, pintura 233) | 240 ms (espera 6, proceso 2, pintura 233) | 208 ms (espera 5, proceso 2, pintura 202) |
+| INP al abrir A14 | 304 ms (espera 76, proceso 9, pintura 217) | 280 ms (espera 69, proceso 8, pintura 160) | 216 ms (espera 4, proceso 1, pintura 211) | 232 ms (espera 6, proceso 2, pintura 225) |
+
+**Lectura.**
+- **SC-5901, cumplido.** En el celular, la CPU del hilo principal por cuadro en reposo baja de 7,3 a 4,8 ms (−34 %), y
+  las nueve corridas de después quedan por debajo de las nueve de antes (de 4,0 a 6,2 ms, contra 6,4 a 10,2). Bajan
+  también el TBT (−52 %), el layout (−28 %) y el estilo (−13 %).
+- **SC-5902, cumplido.** En el celular, el INP de abrir R1 baja de 400 a 320 ms (−20 %) y el de A14, de 304 a 280 ms
+  (−8 %). Lo que más baja es la pintura después del toque (−26 % en las dos).
+- **SC-5903, cumplido.** El LCP no empeora (baja en los dos perfiles) y el CLS sigue en 0.
+- **SC-5904, cumplido.** El JavaScript baja 31 KB comprimidos en el celular y 32 KB en escritorio, con un archivo menos:
+  el chunk de `zod`, 109 KB sin comprimir. Por eso también hay un elemento menos en el DOM, su `<script>`. El HTML
+  crece 1 KB sin comprimir, con la referencia al componente `LabLazy` en la carga de React Server Components.
+- **Escritorio** no usa `content-visibility`: su CPU por cuadro baja un 6 % y su INP de A14 sube de 216 a 232 ms,
+  dentro del ruido (las corridas de A14 van de 168 a 296 ms en los dos builds).
+- **Frente a la línea base.** Esta sesión corrió con la laptop más tranquila que la del 2 de diciembre: el mismo build de
+  antes dio 31 cuadros por segundo en reposo, contra 14. Por eso las cifras de antes de esta tabla son menores que las
+  de la línea base. La comparación vale dentro de esta tabla, que alterna los dos builds.
