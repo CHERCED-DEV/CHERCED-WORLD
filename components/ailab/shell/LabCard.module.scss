@@ -12,6 +12,16 @@
   min-width: 0;
   padding: clamp(1.25rem, 0.9rem + 1.4vw, 2rem);
   scroll-margin-top: calc(var(--cw-header-h) + var(--cw-space-4));
+
+  @include bp.down(lg) {
+    contain-intrinsic-size: auto 900px;
+
+    @media screen {
+      :global([data-cw-ailab-lazy]) &:not(:has([data-cw-lab-try][data-phase='open'])) {
+        content-visibility: auto;
+      }
+    }
+  }
 }
 
 .head {

@@ -4,7 +4,7 @@ import { Component, useCallback, useEffect, useMemo, useRef, useState, useSyncEx
 import type { LabDownload, LabExperimentId } from '@/content/types'
 import { Button, buttonClassName } from '@/components/ui/Button'
 import { useToast } from '@/components/ui/Toast'
-import { downloadDetail } from '@/lib/ai/lab/events'
+import { downloadDetail } from '@/lib/ai/lab/event-rules'
 import { labEvent } from '@/lib/ai/lab/event-client'
 import { consentedResources, onConsentChange, requestDownload, toDownloadRequest, withdrawConsent } from '@/lib/ailab/core/consent'
 import { onLabCleared } from '@/lib/ailab/core/store'

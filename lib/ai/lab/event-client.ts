@@ -1,6 +1,7 @@
 import type { LabExperimentId } from '@/content/types'
 import type { LabEventType } from '@/lib/data/types'
-import { LAB_EVENT_DETAIL, LAB_EVENTS_BATCH, LAB_EVENTS_ENDPOINT, type LabEventInput } from './events'
+import { LAB_EVENT_DETAIL, LAB_EVENTS_BATCH, LAB_EVENTS_ENDPOINT } from './event-rules'
+import type { LabEventInput } from './events'
 
 const FLUSH_MS = 4000
 

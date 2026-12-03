@@ -13,6 +13,7 @@ import { getDictionary } from '@/lib/i18n/server'
 import { ConsentDialog } from './ConsentDialog'
 import { LabCardView } from './LabCard'
 import { LabClearButton } from './LabClearButton'
+import { LabLazy } from './LabLazy'
 import {
   labCardLabels,
   labClearLabels,
@@ -141,6 +142,7 @@ export function LabPageView({ lang, labels, cardLabels, consentLabels, clearLabe
       })}
 
       <ConsentDialog lang={lang} labels={consentLabels} />
+      <LabLazy root="[data-cw-ailab]" />
     </div>
   )
 }
