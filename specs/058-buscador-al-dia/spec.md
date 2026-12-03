@@ -86,8 +86,8 @@ a una página o a una tarjeta que existen.
 
 ### H3 — La paleta los encuentra, sin cambiar su diseño (P2)
 
-El visitante abre la paleta y escribe «Cotejo», «pizarra», «escalera de costo» o «así se construye». La tarjeta o la
-página aparece en el grupo «Páginas» y, al elegirla, lo lleva ahí.
+El visitante abre la paleta y escribe «Cotejo», «pizarra», «escalera de costo» o «así se construye». La tarjeta aparece
+en el grupo «Proyectos» y la página en «Páginas», y al elegirla lo lleva ahí.
 
 **Por qué esta prioridad:** es la puerta más usada del índice, pero la paleta ya funciona; esto la completa.
 
@@ -183,8 +183,9 @@ sus palabras clave, y la respuesta nombra la tarjeta.
 - **FR-5817** `search_portfolio`, `search` y `fetch` del MCP público devuelven las tarjetas y las páginas nuevas, con
   enlaces absolutos a rutas del sitio que existen. La descripción de `search_portfolio` nombra los experimentos del AI
   Lab.
-- **FR-5818** La paleta encuentra las tarjetas y las páginas nuevas en el grupo «Páginas». La paleta vacía, sus grupos,
-  sus estilos y sus textos no cambian.
+- **FR-5818** La paleta encuentra las tarjetas en el grupo «Proyectos» y las páginas nuevas en «Páginas». La paleta
+  vacía, sus grupos, sus estilos y sus textos no cambian, y «saga», «Angular» y «Synergos» siguen dejando una habilidad
+  o un proyecto entre las 3 primeras opciones (SC-404 de la 004).
 - **FR-5819** El catálogo de evidencia de «¿Encajo en tu vacante?» (A6), con Gemini y con su simulador, no incluye los
   documentos nuevos (P-5804).
 - **FR-5820** Los demás lectores del índice (la caja de cristal de la A5, el asistente local de la paleta y las
@@ -264,10 +265,152 @@ No cambia. El integrador puede sumar a la estación de Mini Cherced una pregunta
 
 | ID | Pregunta | Por defecto |
 |---|---|---|
-| P-5801 | ¿Qué tipo de documento es una tarjeta? | Sección de la página del AI Lab, con id `lab:<id>`. No se crea un tipo nuevo, para no tocar los esquemas del MCP ni las etiquetas de la A5. En la paleta cae en «Páginas» |
+| P-5801 | ¿Qué tipo de documento es una tarjeta? | Sección de la página del AI Lab, con id `lab:<id>`. No se crea un tipo nuevo, para no tocar los esquemas del MCP ni las etiquetas de la A5. En la paleta cae en «Proyectos»: en «Páginas», el «Simulador de sagas» le ganaba a la habilidad y al caso en «saga» y rompía el SC-404 de la 004 |
 | P-5802 | ¿Las tarjetas y las páginas nuevas aparecen en la paleta vacía? | No: la paleta vacía sigue igual y se encuentran al escribir |
 | P-5803 | ¿La página del AI Lab tiene su propio documento? | No: la paleta ya la tiene como comando y un documento la duplicaría |
 | P-5804 | ¿Las tarjetas y las páginas nuevas cuentan como evidencia en la A6? | No en esta línea: su prompt crecería cerca de la mitad y su costo con él. Cambiarlo es quitar un filtro |
 | P-5805 | ¿Cada spec del tablero de ingeniería entra al índice? | No: son más de 50 y el tablero ya las lista |
 | P-5806 | ¿Cómo se cuenta el margen de 10 tarjetas? | Con la línea de tarjeta más larga del mapa, para el peor visitante (el autor) |
 | P-5807 | ¿El simulador abre la tarjeta sin que se lo pidan? | No: la ofrece, y la abre solo si el visitante pidió ir, como hace hoy con las demás páginas |
+
+## Cómo quedó (3 de diciembre de 2026)
+
+Construida por la línea L17 en la rama `lane/058-buscador`, desde la etiqueta `041-base-ola6`, con las preguntas
+abiertas en su valor por defecto. La Fase 0 va en siete commits `base(058):` aparte:
+1. el texto del recorrido por el código en i18n;
+2. el catálogo de evidencia de la A6;
+3. la paleta;
+4. `mostrar_fuente`;
+5. la prueba de enlaces del asistente local;
+6. el simulador en `AgentStage`;
+7. las tarjetas en «Proyectos» de la paleta, que corrige el tercero después del e2e de la 004.
+
+La cuarta, la quinta y la séptima no estaban en el plan y salieron al construir. Antes de las enmiendas va un commit
+con solo los predicados de `lib/search/pages.ts`, que ellas importan, para que cada commit quede en verde.
+
+**El índice.** `buildSearchIndex` suma 31 documentos por idioma: pasa de 99 a 130.
+- **Las 25 tarjetas** (`lab:<id>`, tipo sección). Llevan título; texto con el resumen, «dónde corre: con qué», los
+  pasos del recorrido y cada decisión con su porqué y su sacrificio; palabras clave con el id, el tema y el motor; y la
+  URL `/{lang}/ai-lab#lab-<id>`. Una prueba compara esa URL con `labCardId` de `LabCard`.
+- **Las 6 páginas** (`page:<id>`, tipo página). El título es el de su metadata; el texto, su descripción y su
+  introducción; las palabras clave, los títulos de sus secciones y términos fijos bilingües. El recorrido por el código
+  guardaba su título y su descripción en la página: pasaron a `ailab.codeTour.meta.*` con el mismo texto.
+- **Los hechos** suman `sitePages`.
+
+El contrato y su versión (2) no cambian. Las tarjetas no llevan «AI Lab» ni «laboratorio» en sus palabras clave: con
+25 documentos así, «laboratorio» dejaba de llevar al comando «Abrir el AI Lab» de la paleta, y una prueba de la A-703
+lo cuidaba.
+
+**Lo que pesa.** El JSON de `/api/search-index/{lang}` pasa de 107.767 a 147.318 caracteres en español (de 29,7 a
+46,3 kB con gzip) y de 105.876 a 145.578 en inglés (de 28,8 a 44,9 kB). La paleta lo baja solo al abrirse.
+
+**Los vectores de la A5.** `buildMeaningVectors` embebe 130 pasajes por idioma en lugar de 99 (+31 %). Cada pasaje
+conserva el tope de 1.600 caracteres; los 31 nuevos promedian unos 1.080 y los más largos llegan al tope. El
+tiempo de esa ruta en el build crece en la misma proporción, como mucho. No se midió en segundos: el modelo no está en
+la caché de la línea y bajarlo no era parte del pedido (pendiente del integrador).
+
+**Mini Cherced.** La sección de experimentos pasa de 2.820 a 970 caracteres: una línea con la ruta, el ancla y la orden
+de buscar, y las 25 tarjetas por id y título. La lista de páginas suma las 6 nuevas (de 273 a 524 caracteres).
+`KNOWLEDGE_MAX_CHARS` sigue en 36.000. Medido con la instrucción completa, sin tope:
+
+| Visitante | ES antes | ES ahora | Margen ES | EN antes | EN ahora | Margen EN |
+|---|---|---|---|---|---|---|
+| Anónimo | 36.371 | 34.772 | 1.228 | 36.122 | 34.525 | 1.475 |
+| Cuenta (nombre de 40 letras) | 36.281 | 34.682 | 1.318 | 36.032 | 34.435 | 1.565 |
+| Autor | 37.047 | 35.448 | 552 | 36.828 | 35.231 | 769 |
+
+Antes, el visitante anónimo perdía 3 de sus 10 ejemplos en español y 1 en inglés, y el autor perdía más. Ahora entran
+los 10 en los dos idiomas para los tres visitantes. Con la línea de tarjeta más larga (48 caracteres en español y 60 en
+inglés, con su salto), el peor caso (el autor) deja sitio para 11 tarjetas más en español y 12 en inglés; con la línea
+promedio (unos 29), para 18 y 26. Para el visitante anónimo son 25 y 24 con la más larga. La prueba exige el margen de
+10 tarjetas de la línea más larga para los tres visitantes: si una tarjeta nueva lo rompe, falla con el largo medido.
+
+La instrucción que viaja a Gemini Live para el visitante anónimo pasa de 35.915 a 34.772 caracteres en español y de
+35.969 a 34.525 en inglés, ahora con los 10 ejemplos: unos 300 a 400 tokens menos por sesión. El costo declarado de la
+V5 en la 056 no se tocó.
+
+**`mostrar_fuente`.** `sourceTitle` buscaba la fuente por la ruta sin ancla, así que cualquier `/ai-lab#lab-…` tomaba el
+título de la primera tarjeta del índice. Ahora busca primero la ruta exacta, si es de un solo documento, y después la
+página sin ancla. Las anclas compartidas, como las de los lóbulos, siguen dando el título de su página, y `/ai-lab` sin
+ancla sigue dando la ruta.
+
+**El simulador.** `simulatorQuery` pliega la pregunta como el buscador y quita las palabras de relleno de los dos
+idiomas. «¿qué es Cotejo?» busca «cotejo»; «Llévame a la pizarra multiagente», «pizarra multiagente». Si el primer
+resultado es una tarjeta, responde «"Cotejo: revisor de specs" es un experimento del AI Lab.», la primera frase del
+resumen y «¿Te llevo a su tarjeta?». Con «llévame», abre la tarjeta.
+
+**El MCP.** `search_portfolio`, `search` y `fetch` devuelven tarjetas y páginas sin cambiar sus esquemas; las tarjetas
+salen con tipo `section`. La descripción de `search_portfolio` nombra los experimentos del AI Lab.
+
+**La paleta.** Las tarjetas caen en «Proyectos» y las páginas nuevas, que ya eran de tipo página, en «Páginas». El plan
+decía «Páginas» para las tarjetas, pero el e2e de la 004 lo tumbó: en «saga», el «Simulador de sagas» quedaba primero,
+la paleta pone primero el grupo de la primera opción, y las 3 primeras eran páginas, sin la habilidad ni el caso que
+pide su SC-404. Bajarle el peso a las tarjetas no servía: con 0,5 la habilidad volvía a ganar, pero «escalera de costo»
+perdía contra un caso que solo comparte «costo». En «Proyectos», «saga» deja la tarjeta y el caso de Synergos arriba, y
+las cuatro búsquedas del pedido siguen dando la tarjeta o la página primero. La paleta vacía deja fuera las páginas
+nuevas (las tarjetas ya quedan fuera por su grupo), así que muestra lo mismo que antes; una prueba lo compara con el
+índice de antes. Sin grupos, estilos ni textos nuevos.
+
+**La A6.** `evidenceDocs` deja fuera las dos familias en el catálogo que va a Gemini y en el simulador. Una prueba
+compara el texto del prompt y el resultado del simulador con los del índice de antes: son iguales.
+
+**Los demás lectores.** La caja de cristal de la A5, el asistente local de la paleta y `search_portfolio` de WebMCP
+reciben las tarjetas sin cambios de código. El asistente local ahora responde «what is Cotejo» con la tarjeta (antes
+decía que no podía hablar de eso). «what do you write about» ya respondía con resultados sueltos (Contacto y
+Habilidades) y ahora suma la pizarra y «Crea tu skill»; no tiene una intención de blog en inglés, y eso no cambió.
+
+**Pruebas.**
+- Nuevas: `tests/unit/search/{index,consumers,palette}.test.ts`,
+  `tests/unit/agent/{knowledge-budget,simulator-lab}.test.ts` y `tests/unit/mcp/tools/search-lab.test.ts`.
+- Vitest en cuatro tandas, sin servidor al lado:
+  - `search`, `agent` y `mcp`: 34 archivos y 264 pruebas en verde;
+  - `l5`, `p6`, `x0` y `x2`: 28 y 336;
+  - `match`, `r3`, `route` y `s1`: 21 y 199;
+  - `pc3`, `pc4`, `cv2`, `p7`, `evals` y `engineering`: 22 archivos y 228 pruebas. Una de `engineering/tests` se pasó de
+    sus 5 s en la tanda y pasó al repetirla sola.
+- Después de llevar las tarjetas a «Proyectos», `search`, `x0`, `p6`, `l5` y `s1` otra vez: 30 archivos y 356 pruebas en
+  verde.
+- Con todo junto y el índice nuevo, dos pruebas que arman el índice dentro de la prueba (`agent/session` y
+  `s1/entry-points`) se pasaron de 5 s; solas pasan.
+- `npm run lint` y `npm run typecheck` en verde.
+- `tests/e2e/buscador.spec.ts` contra `next dev --webpack` en el puerto 3157: 8 en `desktop-chromium` y 1 en `no-js`,
+  en verde. La primera corrida, con dos workers, se pasó de tiempo cargando el índice y el AI Lab en dev; con un worker
+  y esperas de dev pasó entera.
+- El e2e de la paleta (`p6/palette.spec.ts` entero, el bloque de la paleta de `l5/experience.spec.ts` y el propio), en
+  `desktop-chromium` y `no-js`, con las tarjetas ya en «Proyectos»: 37 en verde y 37 saltadas (cada prueba corre solo en
+  su proyecto). Corrió contra `next dev --webpack` con una configuración temporal, sin commit, que sube la espera de
+  `expect` a 30 s, porque en dev el índice tarda en cargar. La primera corrida, con las tarjetas en «Páginas», falló en
+  «"saga" deja una habilidad o un proyecto entre los 3 primeros»: de ahí salió el séptimo `base(058):`.
+- Ninguna prueba llama a una API real: las del MCP cortan `fetch`, y nada de la línea usa el puerto de modelos.
+
+**Revisión a mano.** En `next dev --webpack` en el puerto 3157, sin llaves y con la base en memoria, con un script de
+Playwright y capturas del celular de 390×844 en Chromium y WebKit:
+- **Prueba de humo del simulador.** En la tarjeta V5, «Probar», «Conversar» y «¿qué es Cotejo?». Mini Cherced responde
+  «"Cotejo: revisor de specs" es un experimento del AI Lab.», la primera frase del resumen y «¿Te llevo a su
+  tarjeta?», con «Cómo pensó (2)» abajo: el saludo y la búsqueda. La traza enlaza la tarjeta (`#lab-a11`). Igual en
+  los dos motores.
+- **Paleta en el celular.** «pizarra» deja «Pizarra multiagente: el 409 a la vista» primero, en «Proyectos», y «Texto →
+  diagrama» después.
+- La página no se desplaza a lo ancho, y no sale ningún pedido a Google, Anthropic ni OpenAI.
+- En WebKit sin interfaz, la hoja de la paleta se ve con menos desenfoque y un marco gris alrededor de la lista; en
+  Chromium se ve como siempre. No toca estilos de esta línea.
+
+**Pendiente del integrador.**
+- Revisar los siete commits `base(058):`.
+- Medir en el log del build el tiempo de `/api/search-vectors/{lang}` antes y después.
+- `/es` no compila en `next dev --webpack`: `components/site/home/Home.module.scss:494` usa
+  `:global(:root[data-js]:has([data-cw-home-now]))` sin clase local, y webpack lo rechaza por no ser puro. Es de la 013
+  (el inicio de panel a panel), no de esta línea. Mientras tanto, cualquier ruta que se pida después de `/es` da 500 en
+  ese servidor. Pasa lo mismo con `:global([data-cw-listen-reading])` en
+  `components/blog/post/ListenPlayer.module.scss:73` (de la 005), que se compila al abrir «Sobre mí» o un post.
+  Turbopack tampoco sirve aquí: no encuentra `next` a través del junction de `node_modules`. Para correr el e2e de la
+  paleta, que empieza en `/es`, se quitaron a mano y sin commit la declaración `scroll-snap-type` del inicio y el bloque
+  del lector, y se repusieron al terminar (`git status` limpio). Una salida es llevar esas reglas a una hoja global.
+- La 058 no tiene estación, textos de evidencia, README ni sitemap que sumar.
+
+**Pendiente del autor.**
+- Confirmar P-5804: si las tarjetas y las páginas cuentan como evidencia en la A6, su catálogo pasa de unos 28.000 a
+  unos 41.400 caracteres (un 48 % más, en los dos idiomas) y hay que actualizar `TYPICAL_USE.A6`.
+- Confirmar P-5801, P-5802 y P-5806 (tipo sección, paleta vacía igual y margen contado con la línea más larga).
+- Cuando corra las evals de Mini Cherced, la huella de la instrucción ya es otra; `results.json` sigue vacío, así que el
+  tablero no muestra nada viejo.

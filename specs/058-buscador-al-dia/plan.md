@@ -9,12 +9,12 @@
 `buildSearchIndex(lang)` suma dos familias de documentos:
 1. **Tarjetas:** una por cada entrada de `labCatalog`, armada con sus textos localizados, el texto de «dónde corre» de
    `ailab.json` y el ancla de `LabCard`.
-2. **Páginas nuevas:** una por cada ruta de una lista fija (`SITE_PAGES`), con sus textos de i18n o de su módulo de
+2. **Páginas nuevas:** una por cada ruta de una lista fija (`SITE_PAGE_IDS`), con sus textos de i18n o de su módulo de
    textos.
 
 Los hechos del índice suman `sitePages` (id, título y URL), y el mapa de Mini Cherced los lista. La sección de
 experimentos del mapa pasa a id y título, con una línea de búsqueda. El simulador limpia la pregunta antes de buscar y
-presenta las tarjetas. La paleta agrupa las tarjetas en «Páginas» y deja su lista inicial igual. La A6 filtra las dos
+presenta las tarjetas. La paleta agrupa las tarjetas en «Proyectos» y deja su lista inicial igual. La A6 filtra las dos
 familias de su catálogo de evidencia.
 
 ## Contexto técnico
@@ -52,13 +52,13 @@ No hay violaciones que justificar.
 
 | Ruta | Qué va |
 |---|---|
-| `lib/search/pages.ts` | `SITE_PAGES` (id, ruta y palabras clave de las 6 páginas), `isSitePageDoc`, `LAB_DOC_PREFIX`, `labDocId`, `isLabDoc` y `labCardUrl` |
+| `lib/search/pages.ts` | `SITE_PAGE_IDS`, `SITE_PAGE_PATHS` y `SITE_PAGE_KEYWORDS` (las 6 páginas), `isSitePageDoc`, `LAB_PATH`, `LAB_DOC_PREFIX`, `LAB_ANCHOR_PREFIX`, `labDocId`, `isLabDoc` y `labCardUrl` |
 | `lib/search/lab.ts` | `labDocs(lang, ailab)`: un documento por tarjeta |
-| `lib/search/site-pages.ts` | `sitePageDocs(lang)`: un documento por página nueva, con sus textos |
+| `lib/search/site-pages.ts` | `sitePageDocs(lang, dicts)`: un documento por página nueva, con sus textos; `sitePageFacts` |
 | `lib/search/build-index.ts` | Suma las dos familias a `docs` y `sitePages` a los hechos |
 | `lib/search/types.ts` | `SitePageFact` y `AssistantFacts.sitePages` |
-| `lib/ai/agent/knowledge.ts` | El mapa con las páginas nuevas y los experimentos por id y título, y `LAB_GROWTH_CARDS` |
-| `lib/ai/agent/simulator.ts` | `simulatorQuery` y la respuesta para una tarjeta del AI Lab |
+| `lib/ai/agent/knowledge.ts` | El mapa con las páginas nuevas y los experimentos por id y título (`labIntro`, `labLine`), y `LAB_GROWTH_CARDS` |
+| `lib/ai/agent/simulator.ts` | `simulatorQuery`, `isLabCardRoute` y la respuesta para una tarjeta del AI Lab |
 | `lib/mcp/servers/portafolio/tools/search.ts` | La descripción de `search_portfolio` |
 | `tests/unit/search/**` | El índice, las URLs que existen y la paleta con el índice real |
 | `tests/unit/agent/**` | El tope con los 10 ejemplos y el margen, y el simulador con el índice real |
@@ -74,10 +74,17 @@ Van en commits `base(058):` aparte, para que el integrador las revise solas:
    con el mismo texto. La página los lee de ahí y el índice también.
 2. `lib/ai/match/{catalog,simulator}.ts`: la A6 arma su evidencia sin las tarjetas ni las páginas nuevas, con Gemini y
    con su simulador (FR-5819).
-3. `components/experience/palette-model.ts`: las tarjetas van al grupo «Páginas», y la lista de la paleta vacía deja
-   fuera las tarjetas y las páginas nuevas (FR-5818).
-4. `components/ailab/agent/AgentStage.tsx`: el simulador llama a `buscar_en_el_sitio` con `simulatorQuery(lang,
-   pregunta)` en lugar de la pregunta entera (FR-5814).
+3. `components/experience/palette-model.ts`: las tarjetas van al grupo «Proyectos», y la lista de la paleta vacía deja
+   fuera las páginas nuevas (FR-5818). Primero iban a «Páginas»; el e2e de la 004 llevó las tarjetas a «Proyectos», en un
+   commit `base(058):` aparte.
+4. `components/ailab/agent/AgentStage.tsx`: el simulador llama a `buscar_en_el_sitio` con `simulatorQuery(pregunta)`
+   en lugar de la pregunta entera (FR-5814).
+5. (Salió al construir) `lib/ai/agent/tools.ts`: `sourceTitle` busca primero la ruta exacta, si un solo documento la
+   tiene, y después la página sin ancla. Sin esto, `mostrar_fuente` con `/ai-lab#lab-…` tomaba el título de la primera
+   tarjeta del índice (FR-5813).
+6. (Salió al construir) Pruebas de lectores del índice que fijaban la lista de rutas o el catálogo completo:
+   - `tests/unit/l5/assistant.test.ts`: la lista de rutas públicas suma las tarjetas y las páginas nuevas;
+   - `tests/unit/match/match.test.ts`, en el commit de la A6: el catálogo trae todo el índice salvo las dos familias.
 
 No se tocan el catálogo del AI Lab (`content/ailab/catalog.ts`), el registro de estaciones de la ruta, ni
 `lib/ai/providers/**` ni `lib/ai/budget/**`.
@@ -100,9 +107,9 @@ No se tocan el catálogo del AI Lab (`content/ailab/catalog.ts`), el registro de
 
 - Documentos `lab:<id>` de tipo `section` y `page:<id>` de tipo `page`, con URL relativa al idioma.
 - `AssistantFacts.sitePages: { id, title, url }[]`.
-- `SITE_PAGES`, `isSitePageDoc`, `LAB_DOC_PREFIX`, `labDocId`, `isLabDoc` y `labCardUrl` en `lib/search/pages.ts`, sin
+- `SITE_PAGE_IDS`, `SITE_PAGE_PATHS`, `isSitePageDoc`, `LAB_DOC_PREFIX`, `labDocId`, `isLabDoc` y `labCardUrl` en `lib/search/pages.ts`, sin
   dependencias de servidor, para que la paleta y la A6 los usen.
-- `simulatorQuery(lang, question)` en el simulador.
+- `simulatorQuery(question)` e `isLabCardRoute(path)` en el simulador.
 - `LAB_GROWTH_CARDS = 10` en `knowledge.ts`: el margen que la prueba del tope exige.
 
 ## Diseño
@@ -116,8 +123,8 @@ No se tocan el catálogo del AI Lab (`content/ailab/catalog.ts`), el registro de
   2. «dónde corre: con qué» (`ailab.runsIn.<runsIn>` y `poweredBy[lang]`);
   3. los pasos del recorrido;
   4. cada decisión: «decisión. porqué sacrificio», como las decisiones de los casos.
-- **Palabras clave:** el id, `ai lab laboratorio laboratory experimento experiment`, el nombre del tema
-  (`ailab.theme.<tema>`) y el motor.
+- **Palabras clave:** el id, el nombre del tema (`ailab.theme.<tema>`) y el motor. Sin términos genéricos como «AI Lab» o
+  «laboratorio»: 25 documentos con ellos le ganaban al comando «Abrir el AI Lab» de la paleta.
 - **URL:** `/{lang}/ai-lab#lab-<id en minúsculas>`.
 
 ### El documento de una página nueva
@@ -143,14 +150,14 @@ Los términos fijos son palabras clave bilingües, sin tildes, como las de `PAGE
 - … (las 6 páginas nuevas)
 …
 # Experimentos del AI Lab
-Página: /es/ai-lab. Cada tarjeta se abre con /es/ai-lab#lab-<id en minúsculas>. Aquí van solo su id y su título: antes de contar qué hace una, cómo corre o qué decidió Camilo, búscala con buscar_en_el_sitio.
+Página: /es/ai-lab. Cada tarjeta se abre con /es/ai-lab#lab-<id en minúsculas>. Aquí van solo su id y su título: antes de contar qué hace una, cómo corre o qué se decidió en ella, búscala con buscar_en_el_sitio.
 - V5 Habla con mi portafolio
 - …
 ```
 
 ### El simulador
 
-- `simulatorQuery(lang, question)` pliega la pregunta como el buscador y quita las palabras de relleno de los dos
+- `simulatorQuery(question)` pliega la pregunta como el buscador y quita las palabras de relleno de los dos
   idiomas (qué, cómo, es, el, de, cuéntame, llévame, what, how, is, the, tell, show…). Si no queda nada, devuelve la
   pregunta.
 - `simulatorReply`: si el primer resultado es una tarjeta (`/ai-lab#lab-` en la ruta), responde con su título, «es un
@@ -158,8 +165,9 @@ Página: /es/ai-lab. Cada tarjeta se abre con /es/ai-lab#lab-<id en minúsculas>
 
 ### La paleta
 
-- `groupOf`: un documento `lab:` va a «Páginas».
-- La lista de la paleta vacía deja fuera los documentos `lab:` y las páginas de `SITE_PAGES`.
+- `groupOf`: un documento `lab:` va a «Proyectos». En «Páginas», el «Simulador de sagas» ganaba en «saga» y ponía las
+  páginas primero, sin habilidad ni caso entre las 3 primeras opciones (SC-404 de la 004).
+- La lista de la paleta vacía deja fuera las páginas de `SITE_PAGE_IDS`; las tarjetas ya quedan fuera por su grupo.
 
 ### La A6
 
