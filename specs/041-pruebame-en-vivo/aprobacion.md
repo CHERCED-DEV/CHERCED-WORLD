@@ -276,8 +276,8 @@ diseño y palabras propias, y nada específico de ese proyecto en un repo públi
 | 055 | Cotejo 0.3.0: reglas de oficio para specs (detalle de implementación que va en el plan, «No incluye» obligatorio y criterios atómicos) | L13 | ☑ Provisional · publicado y en `dev` |
 | 056 | Guardarraíles de costo de LLM: una GitHub Action propia, con CLI y núcleo puro, que dice si un PR sube el costo de las llamadas a LLM por encima del presupuesto del repo; repo nuevo, local hasta tu sí para hacerlo público (P-5601) | L15 | ☑ Provisional · ola 5, integrada |
 | 057 | Escalera de costo para Despacho, dentro de la O1: reglas, búsqueda, modelo barato con citas verificadas, modelo fuerte solo si hace falta y falla cerrada con evidencia negativa | L16 | ☑ Provisional · ola 5, integrada |
-| 058 | El buscador y Mini Cherced al día: el índice del sitio aprende las 25 tarjetas y las páginas nuevas, y el mapa de Mini Cherced se aligera para caber en su tope con sus 10 ejemplos | L17 | ☑ Provisional · ola 6 |
-| 059 | El AI Lab rápido con 25 tarjetas: medir contra producción, mejorar sin cambio visual y volver a medir | L18 | ☑ Provisional · ola 6 |
+| 058 | El buscador y Mini Cherced al día: el índice del sitio aprende las 25 tarjetas y las páginas nuevas, y el mapa de Mini Cherced se aligera para caber en su tope con sus 10 ejemplos | L17 | ☑ Provisional · ola 6, integrada |
+| 059 | El AI Lab rápido con 25 tarjetas: medir contra producción, mejorar sin cambio visual y volver a medir | L18 | ☑ Provisional · ola 6, integrada |
 
 ### Enmienda de la constitución 3.0.0 → 3.1.0
 
@@ -366,11 +366,7 @@ El detalle está en [plan.md](./plan.md). Los cinco que más pesan:
     - decidir si las 24 specs viejas sin «No incluye» lo suman o entran en una línea base;
     - repetir el bench en una máquina quieta.
   - **La O1 sin JavaScript:** queda a dos columnas en escritorio. Es una línea de CSS; se quita si no te gusta.
-  - **Mini Cherced:** con 25 tarjetas, su instrucción pasa el tope.
-    - En español se queda con 7 de sus 10 ejemplos de identidad, y en inglés con 9. Los que exigen las pruebas
-      siguen.
-    - Cada tarjeta nueva le quita más. Hay que decidir entre subir `KNOWLEDGE_MAX_CHARS`, que cuesta un poco más por
-      mensaje, y acortar más su mapa del sitio.
+  - **Mini Cherced:** con 25 tarjetas, su instrucción pasaba el tope. La 058 lo resolvió sin subirlo (ver la ola 6).
 - [ ] Ola 5, en provisional, confirmar, cambiar o tumbar cada spec.
   - **056, guardarraíles de costo de LLM:** el repo `costo-llm` está en local, sin remoto.
     - P-5601: el sí para crear el repo público y su release.
@@ -387,6 +383,28 @@ El detalle está en [plan.md](./plan.md). Los cinco que más pesan:
     - P-5701: una pregunta de derecho que las reglas no detectan recibe «no está en el material».
     - Con solo la llave de Gemini, el peldaño fuerte llama a `gemini-4-argon`, que sigue esperando tu aprobación
       (P-4301).
+- [ ] Ola 6, en provisional, confirmar, cambiar o tumbar cada spec.
+  - **058, el buscador y Mini Cherced al día:** el índice pasa de 99 a 130 documentos por idioma, y a Mini Cherced le
+    caben sus 10 ejemplos en ES y EN con el tope de 36.000 caracteres. En el peor visitante (tú), le sobra lugar para
+    unas 11 tarjetas más.
+    - P-5804, la que más pesa: las tarjetas y las páginas nuevas no cuentan como evidencia en «¿Encajo en tu vacante?»
+      (A6). Si dices que sí, su catálogo crece un 48 % (de unos 28.000 a unos 41.400 caracteres) y su costo con él.
+    - P-5801: en la paleta, las tarjetas caen en «Proyectos». En «Páginas», el «Simulador de sagas» le ganaba a la
+      habilidad y al caso al buscar «saga».
+    - P-5802: la paleta vacía sigue igual; las tarjetas y las páginas nuevas aparecen al escribir.
+    - P-5806: el margen se cuenta con la línea de tarjeta más larga.
+  - **059, el AI Lab rápido:** en el celular (CPU 4×), la CPU por cuadro en reposo baja un 34 %, el TBT de 1.182 a
+    566 ms, el INP al abrir R1 un 20 % y la página baja 31 KB menos de JavaScript comprimido. Las capturas sin
+    JavaScript y de escritorio son idénticas.
+    - P-5907, la que más pesa: en WebKit, el anclaje del scroll corrige la flotación de las tarjetas: 1 px como mucho
+      al hacer scroll y hasta 4 px en saltos grandes. Ya pasaba antes, ahora más seguido. Se deja porque el anclaje
+      sostiene la vista cuando una tarjeta lejana cambia de alto.
+    - P-5901: el pintado diferido es solo para una columna; en escritorio rompe el subgrid de las tarjetas.
+    - Abrir el AI Lab en tu iPhone y en un Android de gama media: todo se midió en la laptop, sin GPU.
+  - **Para las próximas líneas:** dos reglas viejas de estilos (la del inicio panel a panel de la 013 y la del
+    reproductor de la 005) no compilan en `next dev --webpack`, que es el modo que usan las líneas porque Turbopack no
+    encuentra `next` a través del junction. El build de producción no se ve afectado. No las toqué, para no mover el
+    diseño aprobado del inicio.
 - [ ] Autorizar, cuando quieras, las corridas que gastan:
   - la traza de respaldo, unos 0,10 USD;
   - `arena:run`, unos 0,16 USD más OpenAI;
