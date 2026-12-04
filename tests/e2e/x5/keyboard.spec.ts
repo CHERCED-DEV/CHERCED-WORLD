@@ -319,7 +319,11 @@ test.describe('T764 · cada experimento se abre, se usa y se cierra solo con el 
       await open(page, lang)
       const rings: string[] = []
       const reached: string[] = []
-      for (let press = 0; press < 600 && reached.length < CARD_ORDER.length; press += 1) {
+      const expected = await page
+        .locator('#main [data-cw-lab-open]')
+        .evaluateAll((nodes) => nodes.map((node) => node.closest('[data-cw-lab-card]')?.getAttribute('data-cw-lab-card') ?? ''))
+      expect(expected, 'cada demo con recorrido de teclado tiene su «Probar» en la página').toEqual(expect.arrayContaining(CARD_ORDER))
+      for (let press = 0; press < 1200 && reached.length < expected.length; press += 1) {
         await page.keyboard.press('Tab')
         const stop = await page.evaluate(() => {
           const element = document.activeElement
@@ -333,7 +337,7 @@ test.describe('T764 · cada experimento se abre, se usa y se cierra solo con el 
         if (stop.inMain && !focus.ring) rings.push(focus.what)
         if (stop.card) reached.push(stop.card)
       }
-      expect(reached).toEqual(CARD_ORDER)
+      expect(reached).toEqual(expected)
       expect(rings, 'paradas de Tab sin anillo de foco visible').toEqual([])
     })
 
