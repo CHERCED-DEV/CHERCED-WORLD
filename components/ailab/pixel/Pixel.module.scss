@@ -55,6 +55,10 @@
   display: grid;
   gap: var(--cw-space-3);
   min-width: 0;
+
+  &:focus-visible {
+    @include layout.focus-ring;
+  }
 }
 
 .note {

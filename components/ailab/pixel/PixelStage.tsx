@@ -169,6 +169,8 @@ export default function PixelStage({ lang }: LabDemoProps) {
   const id = useId()
   const fileRef = useRef<HTMLInputElement>(null)
   const cameraRef = useRef<HTMLInputElement>(null)
+  const dropRef = useRef<HTMLDivElement>(null)
+  const resultRef = useRef<HTMLDivElement>(null)
   const [photo, setPhoto] = useState<Photo | null>(null)
   const [sample, setSample] = useState(false)
   const [result, setResult] = useState<string | null>(null)
@@ -235,6 +237,7 @@ export default function PixelStage({ lang }: LabDemoProps) {
         setSimulated(false)
         setResult(await finish(`data:${body.image.mimeType};base64,${body.image.data}`))
       } else throw new Error('failed')
+      requestAnimationFrame(() => resultRef.current?.focus())
     } catch (cause) {
       const key = cause instanceof Error && cause.message in copy.errors ? (cause.message as ErrorKey) : 'failed'
       setError(key)
@@ -265,7 +268,7 @@ export default function PixelStage({ lang }: LabDemoProps) {
         <p className={styles.notice} id={`${id}-notice`}>
           {copy.notice}
         </p>
-        <div className={styles.drop} onPaste={onPaste} onDragOver={(event) => event.preventDefault()} onDrop={onDrop} tabIndex={0} aria-describedby={`${id}-drop`} data-cw-pixel-drop="">
+        <div className={styles.drop} ref={dropRef} onPaste={onPaste} onDragOver={(event) => event.preventDefault()} onDrop={onDrop} tabIndex={0} aria-describedby={`${id}-drop`} data-cw-pixel-drop="">
           <p id={`${id}-drop`}>{copy.drop}</p>
           <div className={styles.row}>
             <Button variant="glass" size="sm" onClick={() => fileRef.current?.click()} data-cw-pixel-pick="">
@@ -298,7 +301,7 @@ export default function PixelStage({ lang }: LabDemoProps) {
         {error ? <p role="alert">{copy.errors[error]}</p> : null}
 
         {result ? (
-          <div className={styles.result} data-cw-pixel-result="">
+          <div className={styles.result} ref={resultRef} tabIndex={-1} data-cw-pixel-result="">
             {simulated ? <p className={styles.note}>{copy.simulated}</p> : null}
             <div className={styles.scene}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -318,6 +321,7 @@ export default function PixelStage({ lang }: LabDemoProps) {
                 onClick={() => {
                   setResult(null)
                   setPhoto(null)
+                  requestAnimationFrame(() => dropRef.current?.focus())
                 }}
               >
                 {copy.again}
