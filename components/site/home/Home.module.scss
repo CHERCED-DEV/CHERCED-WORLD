@@ -491,7 +491,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :global(:root[data-js]:has([data-cw-home-now])) {
+  :global(:root[data-js]):has(.now) {
     scroll-snap-type: y mandatory;
 
     .hero > :global([data-cw-home-banner]) {

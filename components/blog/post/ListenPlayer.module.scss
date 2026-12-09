@@ -70,7 +70,7 @@
   }
 }
 
-:global([data-cw-listen-reading]) {
+:where(:global(:root):has(.player)) :global([data-cw-listen-reading]) {
   border-radius: var(--cw-radius-sm);
   background: color-mix(in srgb, var(--cw-graphic-accent) 14%, transparent);
   box-shadow: 0 0 0 6px color-mix(in srgb, var(--cw-graphic-accent) 14%, transparent);
