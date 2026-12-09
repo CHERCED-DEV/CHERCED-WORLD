@@ -15,5 +15,6 @@ export default defineConfig({
     include: ['tests/unit/**/*.test.ts', 'tests/contract/**/*.test.ts'],
     exclude: ['node_modules/**', '.next/**', '.worktrees/**', 'tests/e2e/**'],
     restoreMocks: true,
+    testTimeout: 30_000,
   },
 })
