@@ -88,6 +88,7 @@ beforeEach(() => {
     throw new Error('red real no permitida en pruebas')
   })
   vi.stubEnv('VERCEL', '')
+  vi.stubEnv('VERCEL_ENV', '')
   vi.stubEnv('MONGODB_INTEGRAL_DB', '')
   vi.stubEnv('NODE_ENV', 'test')
   keys(['gemini'])
