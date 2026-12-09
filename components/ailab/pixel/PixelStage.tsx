@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useRef, useState, type ClipboardEvent, type DragEvent } from 'react'
+import { useEffect, useId, useRef, useState, type ClipboardEvent, type DragEvent } from 'react'
 import { AgentAvatar } from '@/components/ailab/agent/AgentAvatar'
 import { GeminiConsent } from '@/components/ailab/shell/GeminiConsent'
 import type { LabDemoProps } from '@/components/ailab/shell/types'
@@ -177,6 +177,13 @@ export default function PixelStage({ lang }: LabDemoProps) {
   const [simulated, setSimulated] = useState(false)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<ErrorKey | null>(null)
+  const focusResult = useRef(false)
+
+  useEffect(() => {
+    if (!result || !focusResult.current) return
+    focusResult.current = false
+    resultRef.current?.focus()
+  }, [result])
 
   const choose = async (src: string, revoke?: () => void) => {
     setError(null)
@@ -230,14 +237,11 @@ export default function PixelStage({ lang }: LabDemoProps) {
       })
       const body = (await response.json()) as { image?: { mimeType: string; data: string }; simulated?: boolean; error?: string }
       if (!response.ok) throw new Error(body.error ?? 'failed')
-      if (body.simulated) {
-        setSimulated(true)
-        setResult(await pixelLocally(photo.preview))
-      } else if (body.image) {
-        setSimulated(false)
-        setResult(await finish(`data:${body.image.mimeType};base64,${body.image.data}`))
-      } else throw new Error('failed')
-      requestAnimationFrame(() => resultRef.current?.focus())
+      if (!body.simulated && !body.image) throw new Error('failed')
+      const image = body.simulated || !body.image ? await pixelLocally(photo.preview) : await finish(`data:${body.image.mimeType};base64,${body.image.data}`)
+      setSimulated(Boolean(body.simulated))
+      focusResult.current = true
+      setResult(image)
     } catch (cause) {
       const key = cause instanceof Error && cause.message in copy.errors ? (cause.message as ErrorKey) : 'failed'
       setError(key)

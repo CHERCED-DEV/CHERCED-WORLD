@@ -134,6 +134,13 @@ export default function MatchStage({ lang }: LabDemoProps) {
   const [printing, setPrinting] = useState(false)
   const resultRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
+  const focusResult = useRef(false)
+
+  useEffect(() => {
+    if (!result || !focusResult.current) return
+    focusResult.current = false
+    resultRef.current?.focus()
+  }, [result])
 
   useEffect(() => {
     let alive = true
@@ -197,9 +204,9 @@ export default function MatchStage({ lang }: LabDemoProps) {
       data = { error: 'failed' }
     }
     if (isMatchResult(data)) {
+      focusResult.current = true
       setResult(data)
       setPhase('done')
-      requestAnimationFrame(() => resultRef.current?.focus())
     } else {
       setError(errorOf(data))
       setPhase('ready')
