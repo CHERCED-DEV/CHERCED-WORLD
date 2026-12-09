@@ -15,7 +15,7 @@ paralelo, porque toca otros archivos y no depende de otra. `US1` a `US6` son las
 - [x] T5303 Namespace `pizarra` con su JSON de arranque — archivos: `lib/i18n/config.ts`, `lib/i18n/server.ts`, `tests/contract/signatures.ts`, `content/i18n/{es,en}/pizarra.json` — cubre: FR-5344
 - [x] T5304 Pruebas x0 de 24 a 25 tarjetas, 13 en el navegador, y el orden del e2e del AI Lab — archivos: `tests/unit/x0/catalog.test.ts`, `tests/unit/x0/shell.test.ts`, `tests/e2e/x0/ai-lab.spec.ts` — cubre: FR-5344
 - [x] T5305 Registro de la demo `A14`, su bloque sin JavaScript y su fragmento de código, cuando exista el componente — archivos: `components/ailab/shell/demos/l12-pizarra.ts`, `components/ailab/shell/demos/index.ts`, `components/ailab/shell/LabPage.tsx`, `content/ailab/catalog.ts`, `tests/unit/x0/shell.test.ts` — cubre: FR-5343
-- [ ] T5306 Etiqueta, nota en el plan de la 041, estación en el registro de la ruta y su texto de evidencia (del integrador) — archivos: `specs/041-pruebame-en-vivo/plan.md`, `content/ailab/route/index.ts`, `content/i18n/{es,en}/route.json` — cubre: FR-5348
+- [x] T5306 Etiqueta, nota en el plan de la 041, estación en el registro de la ruta y su texto de evidencia (del integrador) — archivos: `specs/041-pruebame-en-vivo/plan.md`, `content/ailab/route/index.ts`, `content/i18n/{es,en}/route.json` — cubre: FR-5348
 
 ## Fase 1: preparación
 

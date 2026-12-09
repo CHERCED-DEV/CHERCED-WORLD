@@ -12,7 +12,7 @@ rutas sin prefijo son del repo de Cotejo.
 
 - [x] T5501 Revisar si la línea toca archivos compartidos del sitio: no toca ninguno, así que no hay commits
       `base(055):` — cubre: FR-5516
-- [ ] T5502 (integrador) Pasar el sitio a la 0.3.0: URL de los tarballs y lock, `PINNED` de la prueba de contrato y
+- [x] T5502 (integrador) Pasar el sitio a la 0.3.0: URL de los tarballs y lock, `PINNED` de la prueba de contrato y
       lo que anote «Cómo quedó» sobre la verdad y los textos de la A11 — archivos: `package.json`,
       `package-lock.json`, `tests/unit/cotejo/**`, `content/ailab/cotejo/**` — cubre: FR-5516
 
@@ -67,7 +67,8 @@ rutas sin prefijo son del repo de Cotejo.
 - [x] T5553 [US4] Medición con las tres semillas — archivos: `bench/results/**` — cubre: FR-5515
 - [ ] T5554 (sesión principal) Repetir el bench en una máquina quieta antes de etiquetar la 0.3.0: la corrida de la
       línea se hizo con la CPU al 100 % por otras sesiones — archivos: `bench/results/**`, `README.md`,
-      `README.en.md` — cubre: SC-5502
+      `README.en.md` — cubre: SC-5502. Sigue abierta el 9 de diciembre: otras sesiones del autor tenían la máquina
+      ocupada
 
 ## Fase final: pulido
 

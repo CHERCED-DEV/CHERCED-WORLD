@@ -16,7 +16,7 @@ paralelo, porque toca otros archivos y no depende de otra. `US1` a `US5` son las
 - [x] T4804 `TYPICAL_USE.kb` y la línea `K1` del gasto — archivos: `lib/ai/models.ts`, `lib/ai/spend.ts` — cubre: FR-4810, FR-4812
 - [x] T4805 Espacio de i18n `kb` en el cargador — archivos: `lib/i18n/server.ts` — cubre: FR-4815
 - [x] T4806 Script `evals:kb` y ruta propia `evals/kb.eval.ts`; ruta propia `tests/e2e/kb.spec.ts` — archivos: `package.json` — cubre: FR-4814
-- [ ] T4807 Etiquetar `048-base` y anotar la enmienda en el plan de la 041 — archivos: `specs/041-pruebame-en-vivo/plan.md`
+- [x] T4807 Etiquetar `048-base` y anotar la enmienda en el plan de la 041 — archivos: `specs/041-pruebame-en-vivo/plan.md`
 
 ## Fase 1: preparación
 

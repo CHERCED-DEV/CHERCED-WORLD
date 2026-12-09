@@ -16,7 +16,7 @@ de la spec.
 - [x] T5004 `TYPICAL_USE.pymeTurn` y la línea `B1` del gasto — archivos: `lib/ai/models.ts`, `lib/ai/spend.ts` — cubre: FR-5011
 - [x] T5005 Espacio de i18n `pyme` — archivos: `lib/i18n/server.ts` — cubre: FR-5015
 - [x] T5006 Script `evals:pyme` y rutas propias `evals/pyme.eval.ts` y `tests/e2e/pyme.spec.ts` — archivos: `package.json` — cubre: FR-5014
-- [ ] T5007 Etiquetar `050-base` y anotar la enmienda en el plan de la 041 — archivos: `specs/041-pruebame-en-vivo/plan.md`
+- [x] T5007 Etiquetar `050-base` y anotar la enmienda en el plan de la 041 — archivos: `specs/041-pruebame-en-vivo/plan.md`
 
 ## Fase 1: preparación
 

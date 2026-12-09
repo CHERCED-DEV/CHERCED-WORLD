@@ -94,13 +94,14 @@ las otras `[P]` de la misma fase.
 - [x] T4534 e2e: tabla de specs, detalle de la 030, franja del despliegue, sección de evals vacía, teclado y axe —
   archivos: `tests/e2e/engineering/engineering.spec.ts` — cubre: FR-4501, SC-4505 (corrió contra `next dev --webpack`:
   la prueba de rendimiento se salta ahí y queda para un build de producción)
-- [ ] T4535 Integrador: sitemap y estación en la ruta (con P-4502) — archivos: `app/sitemap.ts`,
+- [x] T4535 Integrador: sitemap y estación en la ruta (con P-4502) — archivos: `app/sitemap.ts`,
   `content/ailab/route/index.ts` — cubre: E-4504, E-4505 (del integrador; el cambio exacto está en «Cómo quedó»)
 - [ ] T4536 Conteo a mano el día de la revisión: specs, archivos de prueba por tipo y commits de tres specs al azar —
   cubre: SC-4502 (queda para el día de la revisión; `tests/unit/engineering/tests.test.ts` ya compara el conteo por
   tipo con un recorrido aparte del árbol)
-- [ ] T4537 Capturas de 390×844 y WebKit de la página — cubre: FR-4108 de la 041 (hechas en Chromium a 390×844 y en
-  escritorio; falta WebKit, que no está entre los proyectos de Playwright del repo)
+- [x] T4537 Capturas de 390×844 y WebKit de la página — cubre: FR-4108 de la 041 (hechas en Chromium a 390×844 y en
+  escritorio; falta WebKit, que no está entre los proyectos de Playwright del repo). WebKit se tomó el 9 de diciembre
+  con un script aparte: sin desborde y con la misma estructura
 - [x] T4538 Sección «Cómo quedó» en la spec — archivos: `specs/045-tablero-de-ingenieria/spec.md`
 
 ## Dependencias y orden
@@ -118,7 +119,8 @@ las otras `[P]` de la misma fase.
 - [x] T4539 `npx vitest run tests/unit/engineering`, `npm run lint`, `npm run typecheck` y
   `npx playwright test tests/e2e/engineering/engineering.spec.ts` en verde; sin la suite exhaustiva y sin gastar API
   (el e2e corrió contra `next dev --webpack`, porque el build de producción no compila en el worktree; ver «Cómo quedó»)
-- [ ] T4540 Correr `npm run metrics:history` y versionar `content/engineering/history.json` en el mismo commit del push
-  de la ola, no en uno aparte (del integrador; la línea dejó una primera toma con `--sin-gh`)
-- [ ] T4541 Búsqueda de nombres internos en el diff antes del push (SC-4104 de la 041) (del integrador: la lista
+- [x] T4540 Correr `npm run metrics:history` y versionar `content/engineering/history.json` en el mismo commit del push
+  de la ola, no en uno aparte (del integrador; la línea dejó una primera toma con `--sin-gh`). Las olas 2 a 6 no lo
+  tomaron; se tomó el 9 de diciembre sobre 0603ef3: 919 commits y 59 specs con fecha
+- [x] T4541 Búsqueda de nombres internos en el diff antes del push (SC-4104 de la 041) (del integrador: la lista
   privada no está en el worktree de la línea)

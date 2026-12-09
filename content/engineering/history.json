@@ -1,8 +1,189 @@
 {
   "version": 1,
-  "takenAt": "2026-11-26T18:45:07.332Z",
-  "head": "86800cb",
+  "takenAt": "2026-12-09T13:07:14.236Z",
+  "head": "0603ef3",
   "commits": [
+    {"sha":"0603ef3","date":"2026-12-03T21:40:22-05:00","subject":"test(041): el orden de los «Probar» se lee de la página"},
+    {"sha":"2e581b9","date":"2026-12-03T21:40:20-05:00","subject":"fix(041): la demo Pixelate no pierde el foco del teclado al terminar"},
+    {"sha":"d9a79f6","date":"2026-12-03T10:23:06-05:00","subject":"docs(041): lo que la ola 6 deja para el autor"},
+    {"sha":"00b9a23","date":"2026-12-03T10:11:49-05:00","subject":"docs(059): «Cómo quedó», con el e2e, las pruebas y lo que queda (T5952 a T5954)"},
+    {"sha":"be0e762","date":"2026-12-03T10:08:33-05:00","subject":"docs(059): las capturas de antes y después, y el anclaje de WebKit (T5941, T5951)"},
+    {"sha":"c264037","date":"2026-12-03T10:04:32-05:00","subject":"docs(059): la medición de después, con la tabla de antes y después (T5950)"},
+    {"sha":"31f74fc","date":"2026-12-03T10:03:24-05:00","subject":"docs(059): la regla solo en pantalla y el anclaje de WebKit (P-5907)"},
+    {"sha":"69a5b6a","date":"2026-12-03T07:32:33-05:00","subject":"test(059): al imprimir, las tarjetas no usan content-visibility (T5940)"},
+    {"sha":"f7cb6c9","date":"2026-12-03T07:15:15-05:00","subject":"feat(059): content-visibility de las tarjetas, solo en pantalla (T5922)"},
+    {"sha":"33634a1","date":"2026-12-03T06:31:22-05:00","subject":"docs(058): plan al día y «Cómo quedó»"},
+    {"sha":"22b626f","date":"2026-12-03T06:15:17-05:00","subject":"test(058): la paleta busca las tarjetas en «Proyectos» y cuida el SC-404"},
+    {"sha":"522d6b3","date":"2026-12-03T06:15:13-05:00","subject":"base(058): las tarjetas del AI Lab van a «Proyectos» en la paleta"},
+    {"sha":"97cf7f6","date":"2026-12-03T05:55:07-05:00","subject":"test(059): el e2e del AI Lab pasa con los procesos por defecto (T5940, T5942)"},
+    {"sha":"23aa79b","date":"2026-12-02T18:06:26-05:00","subject":"feat(059): el AI Lab deja de bajar zod (T5930, T5931)"},
+    {"sha":"8199660","date":"2026-12-02T18:06:24-05:00","subject":"feat(059): en una columna, las tarjetas lejanas no se pintan (T5920 a T5922)"},
+    {"sha":"2018555","date":"2026-12-02T18:02:30-05:00","subject":"test(058): el e2e del buscador espera lo que tarda next dev"},
+    {"sha":"9cc78aa","date":"2026-12-02T17:44:16-05:00","subject":"base(059): las constantes del registro de eventos, sin zod"},
+    {"sha":"4990e87","date":"2026-12-02T17:42:18-05:00","subject":"docs(059): spec, plan y tareas"},
+    {"sha":"004a198","date":"2026-12-02T17:22:07-05:00","subject":"test(058): la paleta encuentra las tarjetas y las páginas nuevas"},
+    {"sha":"199458b","date":"2026-12-02T17:21:58-05:00","subject":"feat(058): el MCP público encuentra los experimentos"},
+    {"sha":"2d5a6ac","date":"2026-12-02T17:21:47-05:00","subject":"base(058): el simulador de Mini Cherced busca con simulatorQuery"},
+    {"sha":"e621d5c","date":"2026-12-02T17:21:26-05:00","subject":"feat(058): el simulador busca con palabras clave y presenta las tarjetas"},
+    {"sha":"670fbc2","date":"2026-12-02T17:21:08-05:00","subject":"feat(058): el mapa de Mini Cherced cabe con sus 10 ejemplos"},
+    {"sha":"524ee44","date":"2026-12-02T17:20:54-05:00","subject":"feat(058): el índice aprende las tarjetas del AI Lab y las páginas nuevas"},
+    {"sha":"d0da6c6","date":"2026-12-02T17:20:51-05:00","subject":"base(058): la prueba de enlaces del asistente local conoce las rutas nuevas"},
+    {"sha":"8a7248b","date":"2026-12-02T17:20:47-05:00","subject":"base(058): mostrar_fuente da el título de la tarjeta"},
+    {"sha":"818dc37","date":"2026-12-02T17:20:43-05:00","subject":"base(058): la paleta agrupa las tarjetas y no cambia su lista inicial"},
+    {"sha":"9fbd526","date":"2026-12-02T17:20:42-05:00","subject":"base(058): la A6 conserva su catálogo de evidencia"},
+    {"sha":"85aaa21","date":"2026-12-02T17:20:40-05:00","subject":"feat(058): ids y predicados de los documentos nuevos del índice"},
+    {"sha":"10ef79c","date":"2026-12-02T16:42:27-05:00","subject":"base(058): el recorrido por el código lee su título de i18n"},
+    {"sha":"fc79099","date":"2026-12-02T16:39:16-05:00","subject":"docs(058): spec, plan y tareas"},
+    {"sha":"6ba3a14","date":"2026-12-02T16:12:56-05:00","subject":"docs(041): la ola 6, en provisional"},
+    {"sha":"3564460","date":"2026-12-02T15:28:09-05:00","subject":"docs(041): lo que la ola 5 deja para el autor"},
+    {"sha":"fe27cb8","date":"2026-12-02T14:22:39-05:00","subject":"docs(056): reporte de costo-llm sobre el sitio y «Cómo quedó»"},
+    {"sha":"f14ee56","date":"2026-12-02T14:22:36-05:00","subject":"feat(056): presupuesto de costo de LLM del sitio y su prueba"},
+    {"sha":"f7b4cf2","date":"2026-12-02T14:22:11-05:00","subject":"docs(057): cómo quedó, tareas marcadas y plan al día"},
+    {"sha":"467c225","date":"2026-12-02T14:09:12-05:00","subject":"test(057): la escalera en el e2e de profesiones, en escritorio, celular y sin JavaScript (T5762)"},
+    {"sha":"ed37d75","date":"2026-12-02T14:09:10-05:00","subject":"feat(057): la escalera en la caja de cristal, la ficha y el contador de la sesión (T5712, T5752, T5761)"},
+    {"sha":"e0fd23a","date":"2026-12-02T13:50:16-05:00","subject":"feat(057): escalera de costo de Despacho con citas verificadas (T5711, T5720 a T5751)"},
+    {"sha":"9584fb7","date":"2026-12-02T13:49:46-05:00","subject":"base(057): la ruta de Despacho pide el tope mensual en cada peldaño"},
+    {"sha":"7515ee0","date":"2026-12-02T13:49:45-05:00","subject":"base(057): uso típico de Despacho con la escalera"},
+    {"sha":"a38e2ce","date":"2026-12-02T13:49:45-05:00","subject":"base(057): ficha de la O1 con la escalera de costo"},
+    {"sha":"2dd8db2","date":"2026-12-02T13:08:49-05:00","subject":"docs(057): spec, plan y tareas"},
+    {"sha":"85b93d9","date":"2026-12-02T13:08:38-05:00","subject":"docs(056): spec, plan y tareas"},
+    {"sha":"76ab40a","date":"2026-12-02T12:41:25-05:00","subject":"docs(041): la ola 5 de crecimiento, en provisional"},
+    {"sha":"afa4cbc","date":"2026-12-02T12:38:26-05:00","subject":"docs(041): lo que la ola 4 deja para el autor"},
+    {"sha":"f9a898c","date":"2026-12-02T12:34:58-05:00","subject":"test(047): el e2e de la A11 en inglés con la precisión de Cotejo 0.2.0 en adelante"},
+    {"sha":"edd7ef9","date":"2026-12-02T12:13:01-05:00","subject":"test(044): la página de la 052 cuenta como fuente del sitio"},
+    {"sha":"0526d7e","date":"2026-12-02T11:59:35-05:00","subject":"chore(052): datos de «Así se construye» al cierre de la ola 4"},
+    {"sha":"83a38c4","date":"2026-12-02T11:58:45-05:00","subject":"docs(041): la ola 4 en el plan, con sus etiquetas"},
+    {"sha":"5e49628","date":"2026-12-02T11:58:06-05:00","subject":"base(054): estación del visor seguro en la ruta"},
+    {"sha":"040010e","date":"2026-12-02T11:53:10-05:00","subject":"docs(054): cómo quedó, tareas marcadas y plan al día"},
+    {"sha":"df7e03c","date":"2026-12-02T11:45:53-05:00","subject":"test(054): el visor en el navegador, la estación y el foco con teclado"},
+    {"sha":"c462a38","date":"2026-12-02T11:19:28-05:00","subject":"base(053): estación de la pizarra en la ruta"},
+    {"sha":"480fc91","date":"2026-12-02T11:19:07-05:00","subject":"base(054): la A8 también sin JavaScript, en la ranura de la 049"},
+    {"sha":"d488c91","date":"2026-12-02T11:17:44-05:00","subject":"feat(054): el borrador, la galería, el pegado y la caja de cristal en la A8"},
+    {"sha":"a4aca66","date":"2026-12-02T11:14:54-05:00","subject":"docs(053): «Cómo quedó» y las tareas de la L12 marcadas (T5362, T5364)"},
+    {"sha":"911a434","date":"2026-12-02T11:14:53-05:00","subject":"feat(053): estación de la ruta, e2e y pulido del contraste (T5360, T5361, T5363)"},
+    {"sha":"2314886","date":"2026-12-02T11:11:27-05:00","subject":"feat(054): el saneador, el documento del visor y el borrador, como funciones puras"},
+    {"sha":"b65e0c8","date":"2026-12-02T09:38:11-05:00","subject":"base(052): estación de «Así se construye» en la ruta"},
+    {"sha":"b3354bc","date":"2026-12-02T09:32:56-05:00","subject":"fix(052): la página no publica filas del registro sobre el proyecto de referencia"},
+    {"sha":"6ed4c82","date":"2026-12-02T09:21:29-05:00","subject":"chore(052): datos de «Así se construye» regenerados al cierre, con Cotejo 0.3.0"},
+    {"sha":"5ec9023","date":"2026-12-02T09:21:23-05:00","subject":"test(052): el clic desde el tablero espera la hidratación"},
+    {"sha":"6af86a6","date":"2026-12-02T09:21:21-05:00","subject":"base(054): la ficha de la A8 con el borrador y el visor seguro"},
+    {"sha":"f8d8100","date":"2026-12-02T09:15:16-05:00","subject":"docs(054): spec, plan y tareas"},
+    {"sha":"1519705","date":"2026-12-02T09:04:43-05:00","subject":"fix(052): Cotejo 0.3.0 sin versión fija y la falla probada con un núcleo falso"},
+    {"sha":"ed9423e","date":"2026-12-02T09:01:08-05:00","subject":"base(053): registro de la demo A14, su bloque sin JavaScript y su código (T5305)"},
+    {"sha":"3cfa9db","date":"2026-12-02T08:59:25-05:00","subject":"base(055): Cotejo 0.3.0 en el sitio"},
+    {"sha":"97b8362","date":"2026-12-02T08:57:17-05:00","subject":"feat(053): la tarjeta, la caja de cristal y el bloque sin JavaScript (T5312, T5340 a T5352)"},
+    {"sha":"899a943","date":"2026-12-02T08:56:44-05:00","subject":"test(052): e2e en escritorio, 390×844 y sin JavaScript, y «Cómo quedó» (T5270 a T5273)"},
+    {"sha":"4cd12f5","date":"2026-12-02T08:46:55-05:00","subject":"docs(055): cómo quedó, tareas marcadas y plan al día"},
+    {"sha":"95e36c3","date":"2026-12-02T08:45:25-05:00","subject":"feat(053): los tres agentes y la corrida con semilla (T5330 a T5336)"},
+    {"sha":"789bef0","date":"2026-12-02T08:39:54-05:00","subject":"feat(053): la API de la pizarra y su contrato HTTP (T5310, T5311, T5320 a T5322)"},
+    {"sha":"ae94eca","date":"2026-12-02T08:39:47-05:00","subject":"feat(052): la página «Así se construye» con el flujo, las olas, Cotejo y el inventario (T5220 a T5261)"},
+    {"sha":"77f6cfd","date":"2026-12-02T08:30:15-05:00","subject":"base(053): tarjeta A14 y namespace pizarra (T5301 a T5304)"},
+    {"sha":"1d0c3de","date":"2026-12-02T08:22:25-05:00","subject":"docs(053): spec, plan y tareas"},
+    {"sha":"8c44af2","date":"2026-12-02T08:08:47-05:00","subject":"feat(052): el recolector, el archivo de datos y la lógica de la página (T5210 a T5213)"},
+    {"sha":"9c65048","date":"2026-12-02T08:01:21-05:00","subject":"base(052): enmiendas compartidas de «Así se construye» (T5201 a T5204)"},
+    {"sha":"23ddd80","date":"2026-12-02T07:53:37-05:00","subject":"feat(049): la ficha de producto de la O1, también sin JavaScript"},
+    {"sha":"984b712","date":"2026-12-02T07:52:48-05:00","subject":"docs(052): spec, plan y tareas"},
+    {"sha":"67ffbe8","date":"2026-12-02T07:47:59-05:00","subject":"docs(055): spec, plan y tareas"},
+    {"sha":"d24d9fd","date":"2026-11-29T08:54:58-05:00","subject":"docs(041): la ola 4 de crecimiento, en provisional"},
+    {"sha":"ac3ce80","date":"2026-11-29T08:52:35-05:00","subject":"base(047): Cotejo 0.2.0 en el sitio y el índice regenerado"},
+    {"sha":"1affdef","date":"2026-11-28T22:41:47-05:00","subject":"feat(045): las baterías de la 046, la 048, la 049 y la 050 en el tablero"},
+    {"sha":"e31b881","date":"2026-11-28T21:22:49-05:00","subject":"fix(041): lo que la suite completa encontró al integrar la ola 3"},
+    {"sha":"4ac3c0e","date":"2026-11-28T21:13:44-05:00","subject":"base(049): estación de los oficios, MCP nuevos en el README y nota de la ola 3"},
+    {"sha":"d73b247","date":"2026-11-28T21:09:55-05:00","subject":"fix(049): el skill del límite del derecho con palabras propias"},
+    {"sha":"9df6198","date":"2026-11-28T21:06:24-05:00","subject":"docs(049): «Cómo quedó» y las tareas de la L8 marcadas (T4976, T4977)"},
+    {"sha":"68a32c1","date":"2026-11-28T21:04:25-05:00","subject":"test(049): e2e de los oficios en escritorio, 390×844 y sin JavaScript (T4975)"},
+    {"sha":"7766bae","date":"2026-11-28T20:52:31-05:00","subject":"base(050): estación del agente de la pyme en la ruta"},
+    {"sha":"06e0cf0","date":"2026-11-28T20:45:22-05:00","subject":"docs(050): «Cómo quedó», tareas marcadas y pulido del celular"},
+    {"sha":"8b1069b","date":"2026-11-28T20:30:47-05:00","subject":"test(050): e2e de la estación con el simulador, en escritorio, 390×844 y sin JavaScript"},
+    {"sha":"f4b7b7d","date":"2026-11-28T11:29:16-05:00","subject":"base(049): registro de la demo O1 (al integrar la línea)"},
+    {"sha":"34f7048","date":"2026-11-28T11:28:02-05:00","subject":"feat(049): caja de cristal, contenedor de la O1, evals y estación (T4970 a T4974)"},
+    {"sha":"bd5b583","date":"2026-11-28T11:21:56-05:00","subject":"base(048): estación de la base de conocimiento en la ruta"},
+    {"sha":"507a1b6","date":"2026-11-28T11:17:05-05:00","subject":"docs(048): e2e de la tarjeta, revisión en el celular y «Cómo quedó» (T4884 a T4886)"},
+    {"sha":"64cfbb5","date":"2026-11-28T11:15:57-05:00","subject":"feat(049): la ficha de producto de cada oficio (T4960 y T4961)"},
+    {"sha":"3aecd8b","date":"2026-11-28T11:15:43-05:00","subject":"feat(050): guion de respaldo, batería de red team, calificador y estación"},
+    {"sha":"a873d62","date":"2026-11-28T11:14:11-05:00","subject":"base(049): TYPICAL_USE.despacho con los tokens del plan (T4904)"},
+    {"sha":"79eb796","date":"2026-11-28T11:12:52-05:00","subject":"feat(049): un MCP por oficio y el plugin de demostración para conectarlo (T4950 a T4954)"},
+    {"sha":"2d26407","date":"2026-11-28T11:02:53-05:00","subject":"feat(048): batería de evals, calificador, corredor manual y estación (T4880 a T4883)"},
+    {"sha":"c88e419","date":"2026-11-28T10:59:27-05:00","subject":"feat(050): H5, fuera de horario cambia el aviso y no las reglas"},
+    {"sha":"6e06ec1","date":"2026-11-28T10:58:19-05:00","subject":"feat(049): Obra convierte la bitácora como se habla, y Python hace las cuentas (T4940 a T4946)"},
+    {"sha":"ed5b123","date":"2026-11-28T10:57:17-05:00","subject":"base(048): registro de la demo K1 en el shell del AI Lab"},
+    {"sha":"855ae59","date":"2026-11-28T10:56:41-05:00","subject":"test(050): H4, la caja de cristal y el enmascarado"},
+    {"sha":"6771e10","date":"2026-11-28T10:56:13-05:00","subject":"feat(048): comparar con un chatbot ingenuo (H5, T4870 y T4871)"},
+    {"sha":"0cd3987","date":"2026-11-28T10:55:09-05:00","subject":"feat(050): H3, red team con dobles de un modelo que cede"},
+    {"sha":"040a980","date":"2026-11-28T10:53:14-05:00","subject":"feat(048): el MCP de la empresa en /api/mcp/empresa (H4, T4860 a T4863)"},
+    {"sha":"8dd96ea","date":"2026-11-28T10:52:23-05:00","subject":"base(050): registro de la demo B1 en el shell del AI Lab"},
+    {"sha":"72271c7","date":"2026-11-28T10:51:08-05:00","subject":"feat(050): H2, el dueño aprueba en un tablero y el servidor revalida"},
+    {"sha":"c367eee","date":"2026-11-28T10:49:22-05:00","subject":"feat(049): Despacho no responde derecho de memoria (T4930 a T4932)"},
+    {"sha":"a95a241","date":"2026-11-28T10:48:28-05:00","subject":"feat(048): la caja de cristal «Cómo respondió» (H3, T4850 a T4852)"},
+    {"sha":"bd7032d","date":"2026-11-28T10:46:06-05:00","subject":"feat(050): H1, el agente cotiza en el servidor y propone pedidos pendientes"},
+    {"sha":"a6f4b49","date":"2026-11-28T10:45:03-05:00","subject":"test(048): las trampas, con el simulador y con un modelo de prueba (H2, T4840 a T4842)"},
+    {"sha":"07bc836","date":"2026-11-28T10:43:11-05:00","subject":"feat(048): preguntar y ver la fuente, con guardas en el servidor (H1, T4820 a T4830)"},
+    {"sha":"f84d8e6","date":"2026-11-28T10:43:02-05:00","subject":"feat(049): Despacho le pregunta al caso, con guarda de piezas (T4920 a T4927)"},
+    {"sha":"d2ace61","date":"2026-11-28T10:29:46-05:00","subject":"feat(048): corpus ficticio de Rodamundo, sus metadatos y los textos de la tarjeta (T4810 a T4812)"},
+    {"sha":"b1532f6","date":"2026-11-28T10:22:51-05:00","subject":"feat(049): material ficticio de Despacho, frases de Obra y textos (T4910 a T4912)"},
+    {"sha":"db2db9b","date":"2026-11-28T10:17:31-05:00","subject":"feat(050): negocio ficticio Girasol de Papel, catálogo, agenda y textos"},
+    {"sha":"56b90e6","date":"2026-11-28T10:14:09-05:00","subject":"base(049): enmiendas compartidas de los oficios con agente (T4901 a T4906)"},
+    {"sha":"e462c3a","date":"2026-11-28T10:12:46-05:00","subject":"base(050): enmiendas compartidas del agente de la pyme (T5001 a T5006)"},
+    {"sha":"4c67e65","date":"2026-11-28T10:11:42-05:00","subject":"base(048): enmiendas de la Fase 0 para la base de conocimiento (T4801 a T4806)"},
+    {"sha":"3e815e0","date":"2026-11-28T09:50:30-05:00","subject":"docs(041): la ola 3 aprobada"},
+    {"sha":"e95f8ad","date":"2026-11-28T09:19:55-05:00","subject":"docs(041): lo que la ola 2 deja para el autor"},
+    {"sha":"3d8a617","date":"2026-11-28T09:18:24-05:00","subject":"base(047): estación de Cotejo en la ruta y descargas que se excluyen"},
+    {"sha":"8c39ed2","date":"2026-11-28T09:09:24-05:00","subject":"docs(047): «Cómo quedó» de la parte del sitio y las tareas de la L6 marcadas (T4743)"},
+    {"sha":"51c34e8","date":"2026-11-28T09:03:26-05:00","subject":"fix(047): la caja de cristal marca el término y numera las líneas (T4740, T4741)"},
+    {"sha":"ba8d374","date":"2026-11-28T09:01:20-05:00","subject":"base(046): estación del gate en la ruta y nombre de su línea de gasto"},
+    {"sha":"f01617a","date":"2026-11-28T08:56:19-05:00","subject":"test(047): e2e de la tarjeta y resultados que no traban el fondo (T4738, T4740)"},
+    {"sha":"b9db5cb","date":"2026-11-28T08:56:12-05:00","subject":"feat(046): estación de la ruta, pulido y cómo quedó"},
+    {"sha":"1eb8e4a","date":"2026-11-28T08:39:58-05:00","subject":"feat(047): estación de la ruta y texto del caso de estudio (T4736, T4737)"},
+    {"sha":"1cd3234","date":"2026-11-28T08:38:02-05:00","subject":"feat(046): batería de evals del gate y su calificación con reglas"},
+    {"sha":"f46f113","date":"2026-11-28T08:36:39-05:00","subject":"feat(047): capas semánticas en la demo, con permiso y la caché de A5 (T4734)"},
+    {"sha":"6d705b8","date":"2026-11-28T08:30:39-05:00","subject":"feat(047): índice del sitio con la CLI de Cotejo, del 2026-11-28 (T4731)"},
+    {"sha":"87db973","date":"2026-11-28T08:30:28-05:00","subject":"feat(046): spec.md, revision.json y el aporte al acta de la ruta"},
+    {"sha":"5ca0a9d","date":"2026-11-28T08:26:26-05:00","subject":"feat(046): pedir cambios, una ronda más con el comentario como datos"},
+    {"sha":"cf53621","date":"2026-11-28T08:23:21-05:00","subject":"feat(046): corrida en vivo con cuenta y los pasos a medida que terminan"},
+    {"sha":"2e65255","date":"2026-11-28T08:21:36-05:00","subject":"base(047): registro de la demo A11 (E-4704)"},
+    {"sha":"0c70473","date":"2026-11-28T08:21:16-05:00","subject":"fix(047): transformers solo dentro del worker de Cotejo"},
+    {"sha":"b421f52","date":"2026-11-28T08:16:40-05:00","subject":"feat(047): tarjeta de Cotejo con caja de cristal, métricas y descargas (T4719, T4720)"},
+    {"sha":"185bb82","date":"2026-11-28T08:10:25-05:00","subject":"base(046): registro de la demo A12 (E-4606)"},
+    {"sha":"d8172e1","date":"2026-11-28T08:09:17-05:00","subject":"feat(046): orquestador, regla de parada, simulador y corridas grabadas"},
+    {"sha":"ad45574","date":"2026-11-28T08:08:22-05:00","subject":"feat(047): muestra con su verdad, métricas en vivo y worker de la demo (T4716 a T4718)"},
+    {"sha":"cb04a07","date":"2026-11-27T21:56:29-05:00","subject":"feat(046): nadie revisa lo suyo, unión de hallazgos e instrucciones"},
+    {"sha":"7fe14c5","date":"2026-11-27T21:53:35-05:00","subject":"feat(046): esquemas de la spec breve, rúbrica y pedidos de ejemplo"},
+    {"sha":"caef9ce","date":"2026-11-27T21:52:54-05:00","subject":"test(047): la prueba de contrato del núcleo, también en el sitio (T4715)"},
+    {"sha":"4a7015b","date":"2026-11-27T21:51:28-05:00","subject":"base(047): tarjeta A11 de Cotejo y workflow informativo (E-4702, E-4703, E-4705)"},
+    {"sha":"938eb1f","date":"2026-11-27T21:43:16-05:00","subject":"base(046): enmiendas compartidas del gate de specs (E-4601 a E-4605)"},
+    {"sha":"89c8cf5","date":"2026-11-27T21:29:10-05:00","subject":"base(047): cotejo-core, cotejo-semantic y cotejo-trace del release v0.1.0"},
+    {"sha":"7c2b56d","date":"2026-11-27T21:23:31-05:00","subject":"test(041): las pruebas de la ruta y del gasto con la arena integrada"},
+    {"sha":"f22cd9e","date":"2026-11-27T21:16:02-05:00","subject":"base(043): estación de la arena en la ruta y el libro del mes en el tablero"},
+    {"sha":"fb1e23d","date":"2026-11-27T21:06:15-05:00","subject":"feat(043): estación de la ruta, guías de las llaves y cómo quedó"},
+    {"sha":"5421b1b","date":"2026-11-27T20:52:33-05:00","subject":"feat(043): corrida pregenerada a mano con npm run arena:run"},
+    {"sha":"e6db1b6","date":"2026-11-27T20:50:43-05:00","subject":"feat(043): arena en vivo con cuenta y consentimiento de proveedores"},
+    {"sha":"0ac2959","date":"2026-11-27T20:43:26-05:00","subject":"base(043): tarjeta del tope en el panel de gasto y demo A10 (E-4312, E-4310)"},
+    {"sha":"82ca6d3","date":"2026-11-27T20:41:41-05:00","subject":"feat(043): arena pregenerada con juez de otro proveedor"},
+    {"sha":"23efe75","date":"2026-11-27T20:41:29-05:00","subject":"docs(047): visto bueno para el repo público de Cotejo"},
+    {"sha":"caf695e","date":"2026-11-27T20:30:51-05:00","subject":"feat(043): techo mensual de 25 USD y tarjeta del tope"},
+    {"sha":"46c0e4b","date":"2026-11-27T20:25:26-05:00","subject":"feat(043): puerto listo"},
+    {"sha":"dfef0d7","date":"2026-11-27T20:12:07-05:00","subject":"feat(043): tipos del puerto, modelos por tarea y techo mensual"},
+    {"sha":"cc25cef","date":"2026-11-27T20:09:30-05:00","subject":"base(043): enmiendas compartidas de la arena (E-4302 a E-4311, E-4313 y E-4314)"},
+    {"sha":"00262a9","date":"2026-11-27T19:35:18-05:00","subject":"base(043): SDK de Claude y OpenAI y los scripts de la arena"},
+    {"sha":"64ac492","date":"2026-11-27T19:33:46-05:00","subject":"docs(041): Next 16.4.6 hecho y la ola 2 aprobada"},
+    {"sha":"e706b2b","date":"2026-11-27T19:33:46-05:00","subject":"chore(deps): Next 16.4.6 por seguridad"},
+    {"sha":"8a31063","date":"2026-11-27T17:29:09-05:00","subject":"docs(041, 051): análisis de seguridad de Next, revisión del tablero y el ícono de Forja"},
+    {"sha":"a5db558","date":"2026-11-27T17:20:45-05:00","subject":"docs(051): el autor da por cumplido SC-5110"},
+    {"sha":"0ef78b2","date":"2026-11-27T16:34:07-05:00","subject":"docs(051): la fase C medida con tres corridas reales"},
+    {"sha":"5e720a6","date":"2026-11-27T14:59:13-05:00","subject":"docs(051): fase C aprobada y construida, faltan sus tres corridas"},
+    {"sha":"7ff4eb3","date":"2026-11-27T12:18:21-05:00","subject":"docs(051): la corrida grabada se repitió con la regla de los comandos"},
+    {"sha":"6e78645","date":"2026-11-27T11:42:16-05:00","subject":"docs(051): los requisitos verificados por comando cuentan como cubiertos"},
+    {"sha":"beea28a","date":"2026-11-27T11:31:14-05:00","subject":"docs(051): el autor eligió la corrida grabada de cruzado-turnos"},
+    {"sha":"f6503d5","date":"2026-11-27T11:27:29-05:00","subject":"docs(051): las cinco corridas reales, los cinco controles y la fase C propuesta"},
+    {"sha":"6e37b5d","date":"2026-11-27T08:23:41-05:00","subject":"docs(051): control del revisor real conectado y minutos de la entrega"},
+    {"sha":"942335b","date":"2026-11-27T08:19:21-05:00","subject":"docs(051): primera corrida real de Forja, 15 de 15 en la suite oculta"},
+    {"sha":"13a6059","date":"2026-11-26T21:20:08-05:00","subject":"docs(051): la primera corrida real no arrancó y el corredor quedó aislado"},
+    {"sha":"a4604bc","date":"2026-11-26T20:40:14-05:00","subject":"docs(051): fase A de Forja construida en su repo aparte"},
+    {"sha":"4b918a1","date":"2026-11-26T19:10:51-05:00","subject":"docs(051): aprobada por el autor; la L10 arranca la fase A"},
+    {"sha":"bb4ac52","date":"2026-11-26T18:42:27-05:00","subject":"docs(051): upstream de Forja, de la spec de una prueba técnica a una solución probada"},
+    {"sha":"d91b57a","date":"2026-11-26T13:57:42-05:00","subject":"docs(041): ola 1 en dev con su vista previa en verde y worktrees borrados"},
+    {"sha":"a6942fa","date":"2026-11-26T13:50:08-05:00","subject":"test(041): tiempo explícito para la prueba del sitemap en content-refs"},
+    {"sha":"934efa6","date":"2026-11-26T13:45:26-05:00","subject":"docs(041): ola 1 integrada; estados de las specs e historial del tablero"},
     {"sha":"86800cb","date":"2026-11-26T13:43:50-05:00","subject":"fix(041): las entradas del AI Lab caen limpias en el celular"},
     {"sha":"ffdab8b","date":"2026-11-26T13:34:19-05:00","subject":"test(044): el e2e del probador MCP se salta en el proyecto sin JavaScript"},
     {"sha":"fcb3ff9","date":"2026-11-26T13:26:54-05:00","subject":"fix(045): el tablero ya no rastrea todo el proyecto en el build"},
@@ -792,12 +973,126 @@
     "047": "2026-11-26T09:30:17-05:00",
     "048": "2026-11-26T09:30:17-05:00",
     "049": "2026-11-26T09:30:17-05:00",
-    "050": "2026-11-26T09:30:17-05:00"
+    "050": "2026-11-26T09:30:17-05:00",
+    "051": "2026-11-26T18:42:27-05:00",
+    "052": "2026-12-02T07:52:48-05:00",
+    "053": "2026-12-02T08:22:25-05:00",
+    "054": "2026-12-02T09:15:16-05:00",
+    "055": "2026-12-02T07:47:59-05:00",
+    "056": "2026-12-02T13:08:38-05:00",
+    "057": "2026-12-02T13:08:49-05:00",
+    "058": "2026-12-02T16:39:16-05:00",
+    "059": "2026-12-02T17:42:18-05:00"
   },
   "deployments": {
-    "takenAt": "2026-11-26T18:45:07.332Z",
+    "takenAt": "2026-12-09T13:07:14.236Z",
     "byEnvironment": {
       "Preview": [
+        {
+          "sha": "0603ef3",
+          "date": "2026-12-04T02:50:33.000Z",
+          "state": "active"
+        },
+        {
+          "sha": "3564460",
+          "date": "2026-12-02T20:50:31.000Z",
+          "state": "active"
+        },
+        {
+          "sha": "f9a898c",
+          "date": "2026-12-02T17:46:44.000Z",
+          "state": "active"
+        },
+        {
+          "sha": "e31b881",
+          "date": "2026-11-29T02:36:20.000Z",
+          "state": "active"
+        },
+        {
+          "sha": "e95f8ad",
+          "date": "2026-11-28T14:34:51.000Z",
+          "state": "active"
+        },
+        {
+          "sha": "7c2b56d",
+          "date": "2026-11-28T02:32:54.000Z",
+          "state": "active"
+        },
+        {
+          "sha": "64ac492",
+          "date": "2026-11-28T00:41:16.000Z",
+          "state": "active"
+        },
+        {
+          "sha": "8a31063",
+          "date": "2026-11-27T22:34:43.000Z",
+          "state": "active"
+        },
+        {
+          "sha": "a5db558",
+          "date": "2026-11-27T22:26:31.000Z",
+          "state": "active"
+        },
+        {
+          "sha": "0ef78b2",
+          "date": "2026-11-27T21:39:05.000Z",
+          "state": "active"
+        },
+        {
+          "sha": "5e720a6",
+          "date": "2026-11-27T20:05:22.000Z",
+          "state": "active"
+        },
+        {
+          "sha": "7ff4eb3",
+          "date": "2026-11-27T17:23:33.000Z",
+          "state": "active"
+        },
+        {
+          "sha": "6e78645",
+          "date": "2026-11-27T16:47:30.000Z",
+          "state": "active"
+        },
+        {
+          "sha": "beea28a",
+          "date": "2026-11-27T16:38:57.000Z",
+          "state": "active"
+        },
+        {
+          "sha": "f6503d5",
+          "date": "2026-11-27T16:33:23.000Z",
+          "state": "active"
+        },
+        {
+          "sha": "6e37b5d",
+          "date": "2026-11-27T13:30:50.000Z",
+          "state": "active"
+        },
+        {
+          "sha": "942335b",
+          "date": "2026-11-27T13:25:08.000Z",
+          "state": "active"
+        },
+        {
+          "sha": "13a6059",
+          "date": "2026-11-27T02:31:20.000Z",
+          "state": "active"
+        },
+        {
+          "sha": "a4604bc",
+          "date": "2026-11-27T01:45:48.000Z",
+          "state": "active"
+        },
+        {
+          "sha": "bb4ac52",
+          "date": "2026-11-26T23:47:03.000Z",
+          "state": "active"
+        },
+        {
+          "sha": "a6942fa",
+          "date": "2026-11-26T18:56:16.000Z",
+          "state": "active"
+        },
         {
           "sha": "0cbf1b1",
           "date": "2026-11-26T14:36:38.000Z",
@@ -1186,111 +1481,6 @@
         {
           "sha": "e267c98",
           "date": "2026-11-12T00:09:07.000Z",
-          "state": "active"
-        },
-        {
-          "sha": "1f47404",
-          "date": "2026-11-12T00:05:30.000Z",
-          "state": "active"
-        },
-        {
-          "sha": "8d8c840",
-          "date": "2026-11-12T00:01:38.000Z",
-          "state": "active"
-        },
-        {
-          "sha": "b63b1e7",
-          "date": "2026-11-11T23:51:36.000Z",
-          "state": "active"
-        },
-        {
-          "sha": "df4475e",
-          "date": "2026-11-11T23:06:44.000Z",
-          "state": "active"
-        },
-        {
-          "sha": "438478d",
-          "date": "2026-11-11T22:54:45.000Z",
-          "state": "active"
-        },
-        {
-          "sha": "8cce66f",
-          "date": "2026-11-11T21:39:16.000Z",
-          "state": "active"
-        },
-        {
-          "sha": "1373aa4",
-          "date": "2026-11-11T20:31:05.000Z",
-          "state": "active"
-        },
-        {
-          "sha": "2142ac4",
-          "date": "2026-11-11T20:23:40.000Z",
-          "state": "active"
-        },
-        {
-          "sha": "bfaa30d",
-          "date": "2026-11-11T18:18:30.000Z",
-          "state": "active"
-        },
-        {
-          "sha": "ab229b0",
-          "date": "2026-11-11T17:32:29.000Z",
-          "state": "active"
-        },
-        {
-          "sha": "c945dfd",
-          "date": "2026-11-11T16:35:38.000Z",
-          "state": "active"
-        },
-        {
-          "sha": "a77fcb4",
-          "date": "2026-11-11T16:21:27.000Z",
-          "state": "failure"
-        },
-        {
-          "sha": "9310487",
-          "date": "2026-11-11T15:48:56.000Z",
-          "state": "active"
-        },
-        {
-          "sha": "b3caa87",
-          "date": "2026-11-11T15:42:54.000Z",
-          "state": "active"
-        },
-        {
-          "sha": "b53e9cd",
-          "date": "2026-11-11T14:43:24.000Z",
-          "state": "active"
-        },
-        {
-          "sha": "4a81d80",
-          "date": "2026-11-11T14:22:15.000Z",
-          "state": "active"
-        },
-        {
-          "sha": "3bf0bd8",
-          "date": "2026-11-11T14:11:35.000Z",
-          "state": "active"
-        },
-        {
-          "sha": "75839a9",
-          "date": "2026-11-11T13:27:50.000Z",
-          "state": "active"
-        },
-        {
-          "sha": "365c99b",
-          "date": "2026-11-07T23:45:21.000Z",
-          "state": "active"
-        },
-        {
-          "sha": "d8f63aa",
-          "date": "2026-11-07T13:54:52.000Z",
-          "state": "active"
-        },
-        {
-          "sha": "6a61aee",
-          "date": "2026-11-07T13:09:15.000Z",
           "state": "active"
         }
       ],

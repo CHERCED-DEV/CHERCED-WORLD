@@ -90,14 +90,22 @@ las otras `[P]` de la misma fase.
   — cubre: FR-4101 de la 041
 - [x] T4431 e2e de la página: catálogo renderizado, probador con una llamada real a la función local, error visible
   con el servidor caído, teclado y axe — archivos: `tests/e2e/mcp/mcp.spec.ts` — cubre: FR-4411
-- [ ] T4432 Integrador: sitemap, enlace en el AI Lab, estación en la ruta y sección del README — archivos:
+- [x] T4432 Integrador: sitemap, enlace en el AI Lab, estación en la ruta y sección del README — archivos:
   `app/sitemap.ts`, `components/ailab/shell/LabPage.tsx`, `content/ailab/route/index.ts`, `README.md` — cubre: E-4403,
   E-4404, E-4405, E-4406
 - [ ] T4433 Prueba de conexión en la vista previa con Claude Code, un conector personalizado de Claude y el MCP
-  Inspector (y Cursor y ChatGPT si conectan), con la fecha anotada en `content/mcp/clients.ts` — cubre: SC-4401
-- [ ] T4434 Medir p95 de `tools/call` en la vista previa sin contar el arranque en frío — cubre: SC-4404
-- [ ] T4435 Capturas de 390×844 y WebKit de `/mcp` y del inicio del AI Lab contra la última vista aprobada — cubre:
-  FR-4108 de la 041
+  Inspector (y Cursor y ChatGPT si conectan), con la fecha anotada en `content/mcp/clients.ts` — cubre: SC-4401. El 9
+  de diciembre, sobre la vista previa de `dev` (0603ef3), se probó el protocolo a mano con JSON-RPC: `initialize`,
+  `tools/list` (12 herramientas) y `tools/call` responden, y el límite de 60 llamadas cada 10 minutos devuelve 429.
+  Eso no cuenta como cliente: conectar Claude Code, el conector de Claude y el Inspector toca la configuración del
+  autor, así que queda para él
+- [x] T4434 Medir p95 de `tools/call` en la vista previa sin contar el arranque en frío — cubre: SC-4404. El 9 de
+  diciembre, en la vista previa de `dev` (0603ef3), 40 llamadas tibias a cuatro herramientas: la espera desde que sale
+  la petición hasta el primer byte da p50 128 ms y p95 178 ms. Contando cada conexión TLS nueva, p50 339 ms y p95
+  445 ms. Cumple SC-4404 con la conexión abierta, como la usa un cliente MCP
+- [x] T4435 Capturas de 390×844 y WebKit de `/mcp` y del inicio del AI Lab contra la última vista aprobada — cubre:
+  FR-4108 de la 041. Tomadas el 9 de diciembre en WebKit y Chromium: sin desborde y con la misma estructura (ver la
+  nota de T4230 de la 042 sobre la negrita en WebKit)
 - [x] T4436 Sección «Cómo quedó» en la spec — archivos: `specs/044-mcp-publico-del-portafolio/spec.md`
 
 ## Dependencias y orden
@@ -114,4 +122,4 @@ las otras `[P]` de la misma fase.
 
 - [x] T4437 `npx vitest run tests/unit/mcp`, `npm run lint`, `npm run typecheck` y
   `npx playwright test tests/e2e/mcp/mcp.spec.ts` en verde; sin la suite exhaustiva y sin gastar API
-- [ ] T4438 Búsqueda de nombres internos en el diff antes del push (SC-4104 de la 041)
+- [x] T4438 Búsqueda de nombres internos en el diff antes del push (SC-4104 de la 041)

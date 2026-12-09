@@ -7,16 +7,16 @@ las otras `[P]` de la misma fase (archivos distintos y sin dependencias entre s�
 
 ## Fase 0 — Enmiendas de la base (las hace el integrador)
 
-- [ ] T4201 Namespace `route` en i18n — archivos: `lib/i18n/config.ts`, `lib/i18n/server.ts` — cubre: E-4201 — la hizo
+- [x] T4201 Namespace `route` en i18n — archivos: `lib/i18n/config.ts`, `lib/i18n/server.ts` — cubre: E-4201 — la hizo
   la base (`89f511e`), no la línea
-- [ ] T4202 `export` de `clock` sin cambiar su comportamiento — archivos: `lib/ai/agent/interview.ts` — cubre: E-4204 —
+- [x] T4202 `export` de `clock` sin cambiar su comportamiento — archivos: `lib/ai/agent/interview.ts` — cubre: E-4204 —
   la hizo la base (`89f511e`), no la línea
-- [ ] T4203 Etiqueta `042-base` en la rama base después de T4201 y T4202 — del integrador: la base quedó en la etiqueta
+- [x] T4203 Etiqueta `042-base` en la rama base después de T4201 y T4202 — del integrador: la base quedó en la etiqueta
   `041-base-ola1`
 
 ## Fase 1 — Preparación
 
-- [ ] T4204 Crear la rama `lane/l1-ruta` y el worktree `.worktrees/l1-ruta` desde `042-base`, con la junction de
+- [x] T4204 Crear la rama `lane/l1-ruta` y el worktree `.worktrees/l1-ruta` desde `042-base`, con la junction de
   `node_modules` creada antes de arrancar la sesión de la línea — del integrador: quedó como `lane/042-ruta` en
   `.worktrees/L1-ruta`, desde `041-base-ola1`
 - [x] T4205 [P] Diccionarios vacíos con las claves de la interfaz — archivos: `content/i18n/es/route.json`,
@@ -76,14 +76,14 @@ las otras `[P]` de la misma fase (archivos distintos y sin dependencias entre s�
 - [x] T4223 [US4] `RouteReturnPill`: solo con ruta activa, se cierra, teclado, sin tapar contenido en 390×844 —
   archivos: `components/ailab/route/RouteReturnPill.tsx`, `components/ailab/route/RouteReturnPill.module.scss` —
   cubre: FR-4211 — construida y probada aislada; montarla es la T4226
-- [ ] T4224 [US4] Integrador: enlace de texto en la ventana «Para reclutadores» — archivos:
+- [x] T4224 [US4] Integrador: enlace de texto en la ventana «Para reclutadores» — archivos:
   `components/site/home/RecruitersBlock.tsx` — cubre: E-4202, FR-4210 — del integrador, con el código listo en el
   reporte de la línea
-- [ ] T4225 [US4] Integrador: acceso al inicio del AI Lab — archivos: `components/ailab/shell/LabPage.tsx` — cubre:
+- [x] T4225 [US4] Integrador: acceso al inicio del AI Lab — archivos: `components/ailab/shell/LabPage.tsx` — cubre:
   E-4203, FR-4210 — del integrador, con el código listo en el reporte de la línea
-- [ ] T4226 [US4] Integrador: montar la pastilla, si el autor aprobó P-4204 — archivos: `app/[lang]/layout.tsx` —
+- [x] T4226 [US4] Integrador: montar la pastilla, si el autor aprobó P-4204 — archivos: `app/[lang]/layout.tsx` —
   cubre: E-4206, FR-4211 — del integrador (P-4204 quedó en «sí» por defecto), con el código listo en el reporte
-- [ ] T4227 [US4] Integrador: URL de la ruta en el sitemap — archivos: `app/sitemap.ts` — cubre: E-4205 — del
+- [x] T4227 [US4] Integrador: URL de la ruta en el sitemap — archivos: `app/sitemap.ts` — cubre: E-4205 — del
   integrador, con el código listo en el reporte de la línea
 
 ## Fase 7 — Pulido
@@ -93,10 +93,12 @@ las otras `[P]` de la misma fase (archivos distintos y sin dependencias entre s�
 - [x] T4229 e2e de punta a punta: empezar, abrir una estación, volver, marcar las cuatro, descargar el acta, axe sin
   violaciones críticas, y cero llamadas a `/api/ailab/*` y `/api/agent/*` sin abrir estaciones — archivos:
   `tests/e2e/route/route.spec.ts` — cubre: FR-4213, FR-4214, SC-4205
-- [ ] T4230 Capturas de 390×844 y WebKit de la ruta, de la ventana «Para reclutadores» y del inicio del AI Lab, contra
+- [x] T4230 Capturas de 390×844 y WebKit de la ruta, de la ventana «Para reclutadores» y del inicio del AI Lab, contra
   la última vista aprobada; se describe cada cambio visual — cubre: SC-4204 — la línea hizo las de la ruta (Chromium
   en 390×844 y escritorio, y WebKit en 390×844); las de la ventana y del AI Lab son del integrador al aplicar E-4202 y
-  E-4203
+  E-4203. El integrador las tomó el 9 de diciembre sobre el build de producción, en WebKit y Chromium a 390×844: sin
+  desborde horizontal y con la misma estructura. El WebKit de Windows dibuja los títulos sin la negrita sintética de
+  Montserrat (el sitio solo tiene la regular local); falta confirmarlo en un iPhone real
 - [ ] T4231 Cronometrar la ruta con el autor (las dos personas más las consigue él) — cubre: SC-4201, SC-4202 — espera
   al autor
 - [x] T4232 Sección «Cómo quedó» en la spec — archivos: `specs/042-ruta-de-10-minutos/spec.md`
@@ -114,5 +116,5 @@ las otras `[P]` de la misma fase (archivos distintos y sin dependencias entre s�
 
 - [x] T4233 `npx vitest run tests/unit/route`, `npm run lint`, `npm run typecheck` y
   `npx playwright test tests/e2e/route/route.spec.ts` en verde; sin la suite exhaustiva y sin gastar API
-- [ ] T4234 Búsqueda de nombres internos en el diff antes del push (SC-4104 de la 041) — limpia en el diff de la línea
+- [x] T4234 Búsqueda de nombres internos en el diff antes del push (SC-4104 de la 041) — limpia en el diff de la línea
   contra `041-base-ola1`; el integrador la repite sobre el diff integrado antes del push

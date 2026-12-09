@@ -13,7 +13,7 @@ paralelo, porque toca otros archivos y no depende de otra. `US1` a `US5` son las
 - [x] T5202 `/asi-se-construye` en el sitemap — archivos: `app/sitemap.ts` — cubre: FR-5222
 - [x] T5203 Script `fabrica:datos` — archivos: `package.json` — cubre: FR-5215
 - [x] T5204 Enlace de texto desde el tablero de ingeniería, con su clave y `FABRICA_PATH` — archivos: `components/engineering/EngineeringDashboard.tsx`, `content/i18n/{es,en}/engineering.json`, `lib/fabrica/paths.ts` — cubre: FR-5220
-- [ ] T5205 Anotar la enmienda y la etiqueta `052-base` en el plan de la 041 (del integrador) — archivos: `specs/041-pruebame-en-vivo/plan.md`
+- [x] T5205 Anotar la enmienda y la etiqueta `052-base` en el plan de la 041 (del integrador) — archivos: `specs/041-pruebame-en-vivo/plan.md`
 
 ## Fase 1: los datos
 

@@ -16,7 +16,7 @@ paralelo, porque toca otros archivos y no depende de otra. `US1` a `US5` son las
       archivos: `components/ailab/shell/LabPage.tsx`, `tests/unit/x0/shell.test.ts`, `tests/e2e/professions.spec.ts`
       — cubre: FR-5415
 - [x] T5403 Revisar si hace falta un namespace de i18n: no, `visor.json` se importa directo — cubre: FR-5417
-- [ ] T5404 (integrador) Registrar `visorStation` en la ruta y su texto de evidencia `route.evidence.visor-attack` —
+- [x] T5404 (integrador) Registrar `visorStation` en la ruta y su texto de evidencia `route.evidence.visor-attack` —
       archivos: `content/ailab/route/index.ts`, `content/i18n/{es,en}/route.json`
 
 ## Fase 1: preparación, las funciones puras (bloquea todo lo demás)

@@ -17,8 +17,10 @@ paralelo, porque toca otros archivos y no depende de otra. `US1` a `US4` son las
       FR-5715, FR-5718
 - [x] T5704 (salió al construir) La ruta de Despacho le pasa el tope mensual a la escalera en vivo — archivos:
       `app/api/ailab/professions/despacho/route.ts` — cubre: FR-5715, FR-5722
-- [ ] T5705 (integrador) Decidir la estación de la ruta y su evidencia (P-5708) — archivos:
-      `content/ailab/professions/station.ts`, `content/ailab/route/index.ts`
+- [x] T5705 (integrador) Decidir la estación de la ruta y su evidencia (P-5708) — archivos:
+      `content/ailab/professions/station.ts`, `content/ailab/route/index.ts`. Decidido el 9 de diciembre, en
+      provisional: la estación no cambia. La ruta está medida a 10 minutos, y la escalera ya se ve en la ficha de la
+      O1. El autor puede pedir el paso «mira el peldaño y el ahorro» al revisar P-5708
 
 ## Fase 1: preparación
 

@@ -402,9 +402,26 @@ El detalle está en [plan.md](./plan.md). Los cinco que más pesan:
     - P-5901: el pintado diferido es solo para una columna; en escritorio rompe el subgrid de las tarjetas.
     - Abrir el AI Lab en tu iPhone y en un Android de gama media: todo se midió en la laptop, sin GPU.
   - **Para las próximas líneas:** dos reglas viejas de estilos (la del inicio panel a panel de la 013 y la del
-    reproductor de la 005) no compilan en `next dev --webpack`, que es el modo que usan las líneas porque Turbopack no
-    encuentra `next` a través del junction. El build de producción no se ve afectado. No las toqué, para no mover el
-    diseño aprobado del inicio.
+    reproductor de la 005) no compilaban en `next dev --webpack`, que es el modo que usan las líneas porque Turbopack
+    no encuentra `next` a través del junction. Arreglado el 9 de diciembre sin mover el diseño: cada regla se ancla en
+    una clase de su módulo, con la misma especificidad y las mismas declaraciones. Ahora `/es`, «Sobre mí» y los
+    posts compilan en webpack. El build de producción sigue igual, y las pruebas del inicio y del lector pasan.
+- [ ] Cierre del 9 de diciembre (sin ola nueva):
+  - **Arreglado:** la prueba de teclado de la A6 fallaba 3 de cada 16 veces. No era la prueba: la A6 y la P1
+    enfocaban el resultado un cuadro después de pedirlo, y a veces React aún no lo había pintado. Ahora lo enfocan
+    cuando ya está en pantalla; pasaron 32 de 32.
+  - **Medido en la vista previa de `dev`:** el MCP del portafolio responde `tools/call` con p95 de 178 ms (SC-4404
+    pide menos de 300). Se tomó el historial del tablero, que no se tomaba desde la ola 1. Hay capturas en WebKit a
+    390×844 de la ruta, la ventana de reclutadores, el AI Lab, `/mcp` y el tablero: sin desbordes. El WebKit de
+    Windows dibuja los títulos sin negrita; míralo en tu iPhone.
+  - **Decidido en provisional:** la estación de la ruta de la 057 no cambia (P-5708).
+  - **Los `tasks.md` de la 042 a la 057** quedaron al día. Abiertas solo quedan las tuyas:
+    - conectar el MCP con Claude Code, el conector de Claude y el Inspector (SC-4401);
+    - cronometrar la ruta y Cotejo;
+    - el conteo a mano del tablero;
+    - las corridas que gastan;
+    - el PR de prueba en el repo público de Cotejo (T4724), que necesita tu sí porque es público;
+    - el bench de Cotejo en una máquina quieta.
 - [ ] Autorizar, cuando quieras, las corridas que gastan:
   - la traza de respaldo, unos 0,10 USD;
   - `arena:run`, unos 0,16 USD más OpenAI;

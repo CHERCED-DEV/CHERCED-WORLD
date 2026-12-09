@@ -16,7 +16,7 @@ de la spec.
 - [x] T4904 `TYPICAL_USE.despacho`, `TYPICAL_USE.obra` y la línea `O1` del gasto — archivos: `lib/ai/models.ts`, `lib/ai/spend.ts` — cubre: FR-4913
 - [x] T4905 Espacio de i18n `professions` — archivos: `lib/i18n/server.ts` — cubre: FR-4916
 - [x] T4906 Script `evals:professions` y rutas propias `evals/professions.eval.ts` y `tests/e2e/professions.spec.ts` — archivos: `package.json` — cubre: FR-4914
-- [ ] T4907 Etiquetar `049-base` y anotar la enmienda en el plan de la 041 — archivos: `specs/041-pruebame-en-vivo/plan.md`
+- [x] T4907 Etiquetar `049-base` y anotar la enmienda en el plan de la 041 — archivos: `specs/041-pruebame-en-vivo/plan.md`
 
 ## Fase 1: preparación
 
