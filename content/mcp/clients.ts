@@ -21,7 +21,7 @@ export const mcpClients: readonly McpClientGuide[] = [
       { es: 'Abre Claude Code, escribe /mcp para ver que conectó y pregúntale por un caso.', en: 'Open Claude Code, type /mcp to check that it connected and ask it about a case.' },
     ],
     snippet: { lang: 'bash', code: `claude mcp add --transport http cherced-world ${MCP_URL_TOKEN}` },
-    testedOn: null,
+    testedOn: '2026-12-10',
   },
   {
     id: 'claude-connector',

@@ -51,7 +51,15 @@ Implementación:
 - [x] T4721 [P] [US2] Prueba de la CLI: salidas, alias, raíz y línea base — archivos: `cotejo/packages/cli/test/cli.test.ts` — cubre: FR-4711, FR-4712, FR-4720
 - [x] T4722 [US2] CLI `analizar`/`analyze`, `indexar` y `linea-base` — archivos: `cotejo/packages/cli/src/**` — cubre: FR-4711, FR-4712
 - [x] T4723 [US2] Action con SARIF (hasta 1.000 por severidad) y respaldo como artefacto en forks — archivos: `cotejo/action/action.yml`, `cotejo/action/src/**` — cubre: FR-4712
-- [ ] T4724 [US2] PR de prueba en el repo de Cotejo con una contradicción sembrada y su anotación — cubre: historia 2, escenario 1
+- [x] T4724 [US2] PR de prueba en el repo de Cotejo con una contradicción sembrada y su anotación — cubre: historia 2, escenario 1.
+  Abierto el 10 de diciembre como [CHERCED-DEV/cotejo#1](https://github.com/CHERCED-DEV/cotejo/pull/1), con el sí del
+  autor: dos contradicciones (`conflict.value` y `conflict.polarity`) en `action/fixtures/demo-contradiccion.md`.
+  Code scanning anota las líneas 9 a 12 con CT-0001 y CT-0002, y el job de Cotejo pasa (`falla-con: nunca`). El check
+  rojo es el de GitHub Advanced Security, que así marca toda alerta nueva de nivel error. Queda abierto como demo y no se
+  fusiona.
+  En su primera corrida, GitHub no pudo leer `action/action.yml` de la v0.3.0: el nombre de un paso llevaba «: » sin
+  comillas. Arreglado en el `main` de Cotejo (adb836b), con una prueba que lee todos sus YAML. `.github/workflows/cotejo.yml`
+  del sitio pasa de f050aee a ese commit. Sin el arreglo, el workflow habría fallado en el primer PR que tocara una spec
 
 ## Fase 5: Historia 3 — Para agentes (P2)
 

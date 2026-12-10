@@ -98,7 +98,10 @@ las otras `[P]` de la misma fase.
   de diciembre, sobre la vista previa de `dev` (0603ef3), se probó el protocolo a mano con JSON-RPC: `initialize`,
   `tools/list` (12 herramientas) y `tools/call` responden, y el límite de 60 llamadas cada 10 minutos devuelve 429.
   Eso no cuenta como cliente: conectar Claude Code, el conector de Claude y el Inspector toca la configuración del
-  autor, así que queda para él
+  autor, así que queda para él. El 10 de diciembre, con su sí, la integradora agregó el servidor a Claude Code
+  (`claude mcp add --scope local --transport http portafolio …`, solo para la carpeta del proyecto). `claude mcp get`
+  dio «✔ Connected», y `content/mcp/clients.ts` lo marca probado ese día. Faltan el conector de Claude.ai (lo hace el
+  autor) y el Inspector
 - [x] T4434 Medir p95 de `tools/call` en la vista previa sin contar el arranque en frío — cubre: SC-4404. El 9 de
   diciembre, en la vista previa de `dev` (0603ef3), 40 llamadas tibias a cuatro herramientas: la espera desde que sale
   la petición hasta el primer byte da p50 128 ms y p95 178 ms. Contando cada conexión TLS nueva, p50 339 ms y p95
