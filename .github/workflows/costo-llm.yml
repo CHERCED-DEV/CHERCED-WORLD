@@ -1,0 +1,41 @@
+name: costo-llm
+
+on:
+  pull_request:
+    paths:
+      - 'lib/ai/**'
+      - 'lib/security/rate-limit.ts'
+      - 'content/ailab/**/results.json'
+      - '.costo-llm.yml'
+  push:
+    branches:
+      - dev
+    paths:
+      - 'lib/ai/**'
+      - 'lib/security/rate-limit.ts'
+      - 'content/ailab/**/results.json'
+      - '.costo-llm.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: costo-llm-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  costo:
+    name: Costo de LLM contra el presupuesto (informativo)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: CHERCED-DEV/costo-llm@06878eda30757586a7574d2e3d676fbb7179368f # v0.1.0
+        with:
+          mode: report
+          base: ${{ github.event_name == 'push' && github.event.before || '' }}

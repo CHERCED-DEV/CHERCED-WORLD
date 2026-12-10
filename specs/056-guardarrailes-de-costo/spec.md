@@ -5,6 +5,8 @@ equipo que pone llamadas a modelos en su producto y para quien revisa sus PR. De
 [043](../043-tres-proveedores-y-arena/spec.md) (precios, techo y meta del mes) y de la
 [045](../045-tablero-de-ingenieria/spec.md) (resultados de evals y consumos típicos).
 
+Estado final: aprobada por el autor el 10 de diciembre de 2026, con sus preguntas abiertas en su valor por defecto.
+
 Estado: provisional, 2 de diciembre de 2026. Se construye con las preguntas abiertas en su valor por defecto, y el
 autor la confirma, la cambia o la tumba al revisarla ([aprobacion.md](../041-pruebame-en-vivo/aprobacion.md), ola 5).
 
@@ -295,7 +297,8 @@ dan el mismo hash.
 - **FR-5653** Una prueba del sitio falla si el presupuesto de ejemplo se separa de los precios, del libro de la 043 o
   de los topes diarios.
 - **FR-5654** El reporte de la CLI sobre el sitio queda en «Cómo quedó».
-- **FR-5655** El sitio no tiene workflow de `costo-llm` en esta ola (P-5602).
+- **FR-5655** El sitio no tiene workflow de `costo-llm` en esta ola (P-5602). Cambió el 10 de diciembre de 2026: con el
+  repo público y su release, el sitio suma `.github/workflows/costo-llm.yml`, en modo informar.
 
 ## Entidades clave
 
@@ -362,7 +365,7 @@ tablero de ingeniería, cuando exista el release.
 | ID | Pregunta | Por defecto |
 |---|---|---|
 | P-5601 | ¿Se crea el repo público `costo-llm` en GitHub? | No, hasta el sí explícito del autor. El repo queda local |
-| P-5602 | ¿Se agrega el workflow al sitio? | No, hasta que exista el repo público y su release |
+| P-5602 | ¿Se agrega el workflow al sitio? | No, hasta que exista el repo público y su release. Existen desde el 10 de diciembre de 2026, y el workflow entró en modo informar |
 | P-5603 | ¿Qué presupuesto manda si el PR lo cambia? | El de la cabeza, en los dos lados, para que el delta mida solo el cambio del código. El cambio del presupuesto sale como advertencia |
 | P-5604 | ¿Un techo que ya estaba pasado bloquea el PR? | Solo si el PR sube el costo que cubre (trinquete). Si no lo sube, advertencia |
 | P-5605 | ¿Qué volumen usa el presupuesto del sitio? | El peor caso: los topes diarios globales de cada línea de gasto, con las pruebas sin cuenta contadas como sesiones completas |
@@ -517,3 +520,20 @@ falla al cambiar un precio o un volumen. También pasan las pruebas que leen `sp
 - **P-5613:** si se queda el techo diario de 25 USD.
 - Confirmar o cambiar las demás (P-5603, P-5604, P-5606 a P-5612) en su valor por defecto.
 - Repetir la medición de SC-5607 en una máquina quieta.
+
+## Cómo quedó la publicación (10 de diciembre de 2026)
+
+El autor dijo «Sí, público» a P-5601.
+- **Repo:** [CHERCED-DEV/costo-llm](https://github.com/CHERCED-DEV/costo-llm), público, con licencia MIT. Sus 7
+  commits van firmados con el correo personal del autor.
+- **Release:** la etiqueta `v0.1.0` (06878ed), con su [release](https://github.com/CHERCED-DEV/costo-llm/releases/tag/v0.1.0).
+- **Revisiones antes de publicar:** ningún nombre de la lista privada, ni del proyecto de referencia, URL de vista previa,
+  ruta `privado/` o correo en sus 107 archivos. Las 129 pruebas pasan, y `npm run build` reproduce el `dist`
+  versionado sin diferencias.
+- **El sitio:** `.github/workflows/costo-llm.yml` corre la Action, fijada por SHA, en cada PR y en cada push a `dev` que
+  toque `lib/ai/**`, los topes, los resultados de evals o el presupuesto. Va en modo informar y con
+  `continue-on-error`, como Cotejo: con el volumen de peor caso (P-5605), el techo mensual ya está pasado y el modo
+  fallar bloquearía cualquier aumento.
+- **Primera lectura real:** P-5804 sube la A6 de 0,0120 a 0,0146 USD por corrida. En el peor caso son +3,83 USD al mes,
+  y la CLI lo marca como «ya pasado y el PR lo empeora». El freno real sigue siendo el libro mensual de la 043.
+- **Sigue abierto:** el Marketplace (P-5611) y el tiempo de la CLI en una máquina quieta (SC-5607).
