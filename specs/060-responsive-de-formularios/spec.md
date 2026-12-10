@@ -25,9 +25,10 @@ secciones aprobadas. En escritorio, las capturas de antes y de después son igua
 
 ## La auditoría
 
-**Método.** El servidor de desarrollo (`next dev --webpack`) del commit de partida, sin llaves ni base de datos, así que
-las demos corren en modo simulador y el panel usa el almacenamiento en memoria. Scripts de Playwright, fuera del repo,
-abren cada pantalla así:
+**Método.** El commit de partida (`23a9b6b`), sin llaves ni base de datos, así que las demos corren en modo simulador y
+el panel usa el almacenamiento en memoria. La primera pasada por el AI Lab corrió sobre `next dev --webpack`. El resto
+corrió sobre `next build` y `next start`, que es más rápido y da capturas estables: las demás pantallas, las tarjetas
+detrás del aviso de Gemini y las capturas de escritorio. Scripts de Playwright, fuera del repo, abren cada pantalla así:
 - **Motores:** Chromium con el agente de un Pixel 7 (Android) y WebKit con el de un iPhone 13, los dos táctiles y con
   `isMobile`, DPR 2 y movimiento reducido.
 - **Tamaños:** 360×800, 390×844 y 412×915, y los mismos girados: 800×360, 844×390 y 915×412.
@@ -50,7 +51,65 @@ abren cada pantalla así:
   - elementos `fixed` o `sticky` cerca de los campos.
 - **En el código:** `100vh` y otras alturas en `vh` donde hace falta `dvh` o `svh`.
 
-El resultado, defecto por defecto con su captura de antes y de después, queda en «Cómo quedó».
+### Lo que encontró
+
+Diecinueve defectos. Los que se ven en local tienen su captura de antes en `capturas/`, recortada y a DPR 1. Cada
+arreglo está en «Cómo quedó».
+
+**AI Lab**
+
+| ID | Tarjeta | Qué pasa | Dónde | Causa | Captura |
+|---|---|---|---|---|---|
+| D-01 | A6 «¿Encajo en tu vacante?» | «Usar una vacante de ejemplo» se sale de la tarjeta y de la pantalla, y la página se mueve 39 px de lado | 360 px (y 9 px a 390), los dos motores | el `white-space: nowrap` del botón compartido: el texto no parte línea | `a6-boton-antes.png` |
+| D-02 | A6 | El campo de la vacante tiene fuente de 14 px, y iOS acerca la página al tocarlo | todos los tamaños, los dos motores | `--cw-text-sm` en `.input` | `a6-campo-antes.png` |
+| D-03 | V1 | «Cargar Whisper base (int8)» se sale 14 px de la tarjeta | 360 px, los dos motores | el mismo `nowrap` | `v1-boton-antes.png` |
+| D-04 | V2 y V3 | El texto y las listas «Voz» y «Velocidad» a 14 px | todos, Chromium; WebKit no tiene voces y no pinta las listas | `.input` y `.textarea` de la voz | `v2-campos-antes.png` |
+| D-05 | V4 | El campo de texto a 14 px | todos, los dos motores | `.input` de la voz | `v4-campo-antes.png` |
+| D-06 | B1 «Sé el dueño» | El mensaje del cliente a 14 px; Enter lo envía, pero la tecla no lo dice | todos, los dos motores | `.textarea, .input` de la pyme, sin `enterKeyHint` | `b1-campo-antes.png` |
+| D-07 | A7 | Las pestañas miden 35 px de alto | todos, los dos motores | `.tab` sin alto mínimo | `a7-pestanas-antes.png` |
+| D-08 | A8 | «Usar una captura de ejemplo» se sale y ensancha la zona para soltar la imagen; la página se mueve 17 px | 360 px, los dos motores | el mismo `nowrap`, en `.row` | `a8-boton-antes.png` |
+| D-09 | P1 | «Probar con la foto de Camilo» se sale, y con él la zona para soltar y el aviso; la página se mueve 22 px | 360 y 390 px, los dos motores | el mismo `nowrap`, en `.row` | `p1-boton-antes.png` |
+| D-10 | V5 | «Llévalo contigo por el sitio» se toca en un área de 21 px de alto | todos | un enlace de una línea | `v5-enlace-antes.png` |
+| D-11 | Mini Cherced flotante | El panel mide `78vh` y `72vh` y no sube con el teclado; minimizar y cerrar miden 32 px y quedan a 6 px | en el código | `vh` en lugar de `dvh`; el panel no lee el teclado | — |
+| D-12 | Formularios en vivo: A10, A11, A12, K1, el panel del dueño de B1 y el visor de A8 | Sus áreas de texto y listas a 14 px, y 12 px en el visor | en el código: en local, sin llaves ni sesión, no se pintan | `--cw-text-sm` y `--cw-text-xs` en sus `.textarea` y `.select` | — |
+
+A7, A8, A9, P1 y V6 muestran primero el aviso de Gemini, y la primera pasada midió solo el aviso. D-08 salió en la
+primera corrida de la e2e, que acepta el aviso. Una segunda pasada con el aviso aceptado midió las cinco: D-08 y D-09
+en A8 y P1, y nada en A9 ni en V6.
+
+**Las demás pantallas**
+
+| ID | Pantalla | Qué pasa | Dónde | Causa | Captura |
+|---|---|---|---|---|---|
+| D-13 | MCP | Los argumentos en JSON a 14 px; las opciones de época miden 36 px de alto | todos, los dos motores | `.field textarea` en monoespaciada pequeña; `.radio` sin alto mínimo | `mcp-campo-antes.png` |
+| D-14 | Contacto y comentarios | La casilla del consentimiento, con su etiqueta, mide de 21 a 24 px en contacto y 42 px en comentarios | con el celular de lado (800 a 915 px), los dos motores | el relleno táctil iba en `bp.down(md)`, que no aplica desde 768 px | `contacto-consentimiento-antes.png` |
+| D-15 | «Sobre mí», la terminal | El campo mide 38 px dentro de su caja de 44, y tocar el borde de la caja no lo enfoca | de lado, los dos motores | el campo no ocupa el alto de su caja | `terminal-antes.png` |
+| D-16 | «Mi cuenta», con sesión | Las opciones de foto miden 40 px de alto | todos, Chromium | `.chip` con `min-height: 40px` | `foto-antes.png` |
+| D-17 | «Mi cuenta», ingreso local | «Entrar como esta cuenta» no parte línea, y la página se mueve 34 px | 360 px (y 4 px a 390), solo en `next dev` | en dev el CSS del botón compartido carga después y su `nowrap` gana; en producción no pasa | — |
+| D-18 | Panel, borrador del blog | El cuerpo del borrador a 14 px | en el código; el editor solo se abre con un borrador | `--cw-text-sm` en `.field .body` | — |
+| D-19 | Panel, gasto | La tabla se sale 15 px de la pantalla y de su tarjeta | 360 px, Chromium | cinco columnas que no caben | `gasto-antes.png` |
+
+**Lo que se mira y no se toca**
+
+- **Resúmenes plegables y filtros:** los `<summary>` de las evals, el tablero de ingeniería, los clientes del MCP y «Mis
+  habilidades, en palabras» miden entre 21 y 32 px. Los botones de fuentes de «Sobre mí» miden 36 px con el celular de
+  lado. No son formularios y están en secciones aprobadas (P-6007).
+- **La barra de secciones del AI Lab:** en WebKit a 360 px empieza 15 px antes del borde. Va de lado a lado a propósito
+  (`calc(50% - 50vw)`) y no mueve la página.
+- **Falsos positivos de los scripts:**
+  - el enlace «AI Lab» del pie: su brillo mide más que el texto;
+  - los `input[type=file]` ocultos que abre un botón, en A8, P1 y la foto de «Mi cuenta»;
+  - los campos trampa contra spam de contacto y comentarios, fuera de la pantalla a propósito y con `aria-hidden`.
+- **El teclado ya ayuda:**
+  - contacto trae `autocomplete` (nombre, correo y teléfono) e `inputMode` (correo y teléfono);
+  - la paleta usa `enterKeyHint="go"`, el asistente `send`, el buscador del blog `search` y la terminal `enter`.
+
+  A contacto, comentarios y «Mi cuenta» no se les pone `enterKeyHint="next"`: en iOS esa tecla envía el formulario igual,
+  y diría algo que no hace.
+- **Hojas con teclado:** la paleta, el asistente y las hojas ya restan el teclado de su alto con `--cw-keyboard-inset`.
+- **Otras alturas en `vh`:** el `70vh` del recorrido por el código es un bloque de código, no un campo. Quedan también
+  el `100vh` de un proyecto a pantalla completa y los márgenes `min(12vh, 120px)` de la paleta y los atajos. Están
+  bien.
 
 ## Historias de usuario
 
