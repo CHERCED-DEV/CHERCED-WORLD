@@ -6,6 +6,8 @@ controla la calidad cuando hasta tres agentes construyen en paralelo. Depende de
 [045](../045-tablero-de-ingenieria/spec.md) (el tablero y su historial versionado) y de la
 [047](../047-cotejo-revisor-de-specs/spec.md) (el núcleo de Cotejo).
 
+Estado final: aprobada por el autor el 10 de diciembre de 2026, con sus preguntas abiertas en su valor por defecto.
+
 Estado: provisional, 29 de noviembre de 2026. Arranca con sus preguntas abiertas en su valor por defecto y el autor la
 revisa después ([aprobacion.md](../041-pruebame-en-vivo/aprobacion.md), ola 4).
 

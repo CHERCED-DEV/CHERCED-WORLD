@@ -5,6 +5,8 @@ entrevistador de AI Engineer o de backend que quiere ver, en un minuto, por qué
 ciegas en un estado compartido y cómo se resuelve. No depende de otra spec de la ola: no usa modelos ni el puerto de la
 [043](../043-tres-proveedores-y-arena/spec.md).
 
+Estado final: aprobada por el autor el 10 de diciembre de 2026, con sus preguntas abiertas en su valor por defecto.
+
 Estado: provisional, 29 de noviembre de 2026.
 
 Arranca con sus preguntas abiertas en su valor por defecto. El autor la confirma, la cambia o la tumba al revisar

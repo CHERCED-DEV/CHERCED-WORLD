@@ -5,6 +5,8 @@ entrevistador de AI Engineer o de frontend senior, y para el equipo que muestra 
 modelo. Crece dentro de la A8, «De captura a componentes» ([024](../024-captura-a-componentes/spec.md)), sin quitarle
 nada.
 
+Estado final: aprobada por el autor el 10 de diciembre de 2026, con sus preguntas abiertas en su valor por defecto.
+
 Estado: provisional, 29 de noviembre de 2026. Se construye con las preguntas abiertas en su valor por defecto, y el
 autor la confirma, la cambia o la tumba al revisarla ([aprobacion.md](../041-pruebame-en-vivo/aprobacion.md), ola 4).
 

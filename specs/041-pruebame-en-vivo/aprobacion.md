@@ -270,14 +270,14 @@ diseño y palabras propias, y nada específico de ese proyecto en un repo públi
 
 | Spec | Qué hace | Línea | Estado |
 |---|---|---|---|
-| 052 | «Así se construye»: tu método spec-driven explicado en una página pública, con datos reales del repo y Cotejo corriendo sobre tus propias specs | L11 | ☑ Provisional · en `dev` |
-| 053 | Pizarra multiagente: tres agentes escriben en un tablero compartido con concurrencia optimista; el 409 y la pérdida de escrituras se ven, en el navegador y sin gasto | L12 | ☑ Provisional · en `dev` |
-| 054 | Visor seguro del HTML que genera la IA, dentro de la A8: iframe aislado, sin scripts y con su caja de cristal | L14 | ☑ Provisional · en `dev` |
-| 055 | Cotejo 0.3.0: reglas de oficio para specs (detalle de implementación que va en el plan, «No incluye» obligatorio y criterios atómicos) | L13 | ☑ Provisional · publicado y en `dev` |
-| 056 | Guardarraíles de costo de LLM: una GitHub Action propia, con CLI y núcleo puro, que dice si un PR sube el costo de las llamadas a LLM por encima del presupuesto del repo; repo nuevo, local hasta tu sí para hacerlo público (P-5601) | L15 | ☑ Provisional · ola 5, integrada |
-| 057 | Escalera de costo para Despacho, dentro de la O1: reglas, búsqueda, modelo barato con citas verificadas, modelo fuerte solo si hace falta y falla cerrada con evidencia negativa | L16 | ☑ Provisional · ola 5, integrada |
-| 058 | El buscador y Mini Cherced al día: el índice del sitio aprende las 25 tarjetas y las páginas nuevas, y el mapa de Mini Cherced se aligera para caber en su tope con sus 10 ejemplos | L17 | ☑ Provisional · ola 6, integrada |
-| 059 | El AI Lab rápido con 25 tarjetas: medir contra producción, mejorar sin cambio visual y volver a medir | L18 | ☑ Provisional · ola 6, integrada |
+| 052 | «Así se construye»: tu método spec-driven explicado en una página pública, con datos reales del repo y Cotejo corriendo sobre tus propias specs | L11 | ☑ Aprobada el 10 de diciembre |
+| 053 | Pizarra multiagente: tres agentes escriben en un tablero compartido con concurrencia optimista; el 409 y la pérdida de escrituras se ven, en el navegador y sin gasto | L12 | ☑ Aprobada el 10 de diciembre |
+| 054 | Visor seguro del HTML que genera la IA, dentro de la A8: iframe aislado, sin scripts y con su caja de cristal | L14 | ☑ Aprobada el 10 de diciembre |
+| 055 | Cotejo 0.3.0: reglas de oficio para specs (detalle de implementación que va en el plan, «No incluye» obligatorio y criterios atómicos) | L13 | ☑ Aprobada el 10 de diciembre |
+| 056 | Guardarraíles de costo de LLM: una GitHub Action propia, con CLI y núcleo puro, que dice si un PR sube el costo de las llamadas a LLM por encima del presupuesto del repo; repo nuevo, local hasta tu sí para hacerlo público (P-5601) | L15 | ☑ Aprobada el 10 de diciembre |
+| 057 | Escalera de costo para Despacho, dentro de la O1: reglas, búsqueda, modelo barato con citas verificadas, modelo fuerte solo si hace falta y falla cerrada con evidencia negativa | L16 | ☑ Aprobada el 10 de diciembre |
+| 058 | El buscador y Mini Cherced al día: el índice del sitio aprende las 25 tarjetas y las páginas nuevas, y el mapa de Mini Cherced se aligera para caber en su tope con sus 10 ejemplos | L17 | ☑ Aprobada el 10 de diciembre |
+| 059 | El AI Lab rápido con 25 tarjetas: medir contra producción, mejorar sin cambio visual y volver a medir | L18 | ☑ Aprobada el 10 de diciembre |
 
 ### Enmienda de la constitución 3.0.0 → 3.1.0
 
@@ -287,7 +287,8 @@ diseño y palabras propias, y nada específico de ese proyecto en un repo públi
 
   Detalle en [enmienda-constitucion.md](./enmienda-constitucion.md).
 - **No bloquea la ola 1.**
-- **Decisión:** ☐ Aprobada · ☐ Con cambios · ☐ Rechazada · ☐ Más tarde
+- **Decisión:** ☑ Aprobada el 10 de diciembre de 2026 y aplicada: la constitución pasa a la 3.1.0 · ☐ Con cambios ·
+  ☐ Rechazada · ☐ Más tarde
 
 ## Orden recomendado para aprobar
 
@@ -311,14 +312,17 @@ El detalle está en [plan.md](./plan.md). Los cinco que más pesan:
 
 ## Lo que necesita de ti
 
-- [ ] Decidir cada spec y la enmienda (arriba).
+Desde el 10 de diciembre, lo que solo puedes hacer tú está paso a paso en [pasos-del-autor.md](./pasos-del-autor.md).
+
+- [x] Decidir cada spec y la enmienda (arriba). Hecho el 10 de diciembre: todas aprobadas y la constitución en 3.1.0.
 - [ ] Consultar con el arquitecto si las ideas generales se pueden usar en proyectos públicos y con qué crédito
   (P-4105).
-- [ ] Ola 2:
+- [ ] Ola 2 (el 10 de diciembre aprobaste la tabla de modelos y quedaste en crear las dos llaves):
   - crear `ANTHROPIC_API_KEY` y `OPENAI_API_KEY` con límite en cada consola, siguiendo `configurar-claude.md` y
     `configurar-openai.md` de la 043 (5 USD de prepago y sin recarga automática);
-  - crear la colección `ai_budget` en Atlas;
-  - aprobar los modelos que propone la 043 (P-4301), con precios en USD por millón de tokens, entrada y salida,
+  - crear la colección `ai_budget` en Atlas. No hace falta a mano: el sitio la crea con su índice TTL en el primer
+    gasto. Se comprueba en el panel de gasto después de la primera llamada;
+  - ☑ aprobado el 10 de diciembre: los modelos que propone la 043 (P-4301), con precios en USD por millón de tokens, entrada y salida,
     consultados el 27 de noviembre:
     - OpenAI: `gpt-6-luna` (0,10 / 0,50) para `cheap`, `gpt-6.2-sol` (2 / 10) para `balanced` y `gpt-6.2-astra`
       (8 / 40) para `strong`;
@@ -328,7 +332,8 @@ El detalle está en [plan.md](./plan.md). Los cinco que más pesan:
   - Cotejo (047): probar las capas semánticas con los modelos reales (solo se probaron con dobles), confirmar el INP
     y los fps en un celular real sobre la vista previa, y cronometrarte con y sin Cotejo (T4739).
 - [x] Dar el visto bueno para crear el repo público de Cotejo. Dado el 27 de noviembre.
-- [ ] Forja (051): crear el repo privado `CHERCED-DEV/forja`, probarlo en una sesión tuya con pantalla compartida
+- [ ] Forja (051): ~~crear el repo privado `CHERCED-DEV/forja`~~ (creado el 10 de diciembre por la integradora, con tus
+  30 commits), probarlo en una sesión tuya con pantalla compartida
   y, después de P-4105, hacer público el repo. Ya elegiste la corrida grabada (`cruzado-turnos`) y que los requisitos
   verificados por comando cuenten como cubiertos.
 - [x] Forja, fase C (la firma CHERCED): aprobada el 27 de noviembre con los valores por defecto.
@@ -336,7 +341,8 @@ El detalle está en [plan.md](./plan.md). Los cinco que más pesan:
   noviembre.
 - [x] Forja, fase C: decidir SC-5110. La firma subió la fase construir 3,07 minutos de media y el criterio pide 3 o
   menos; casi todo es variación entre corridas. Dado por cumplido el 27 de noviembre.
-- [ ] Revisar los datos ficticios de la 048, la 049 y la 050 antes de publicarlos.
+- [ ] Revisar los datos ficticios de la 048, la 049 y la 050 antes de publicarlos. Ya están en producción desde el 9
+  de diciembre; el 10 dijiste que los revisas tú, con el resumen de [datos-ficticios.md](./datos-ficticios.md).
 - [x] Decidir la actualización de seguridad de Next. El sitio usaba 16.4.3 y `npm audit` le marcaba siete avisos
   moderados (de 16.0.0 a 16.4.4). Los corrige 16.4.6, del 9 de noviembre, que no cambia de versión mayor y también
   trae `eslint-config-next` 16.4.6. Revisado el 27 de noviembre contra el código:
@@ -349,7 +355,8 @@ El detalle está en [plan.md](./plan.md). Los cinco que más pesan:
     avisos de `next` desaparecen. `npm audit` sigue marcando siete moderados de otra cadena que ya estaba antes:
     `minimatch` dentro de `typescript-eslint`, que solo corre en el lint y no llega al sitio.
 - [ ] Conseguir dos personas que cronometren la ruta.
-- [ ] Ola 4, en provisional y ya en `dev` desde el 2 de diciembre: confirmar, cambiar o tumbar cada spec.
+- [x] Ola 4, en provisional y ya en `dev` desde el 2 de diciembre: confirmar, cambiar o tumbar cada spec. Confirmadas el
+  10 de diciembre con sus valores por defecto; P-5203 se queda como está.
   - **052, «Así se construye»:** P-5201 a P-5208. La que más pesa es P-5203: la página publica tus palabras del
     registro de decisiones, salvo las filas que mencionan el proyecto de referencia. También medir SC-5206: una
     persona que no conoce el sitio explica el flujo en cinco minutos o menos.
@@ -367,7 +374,8 @@ El detalle está en [plan.md](./plan.md). Los cinco que más pesan:
     - repetir el bench en una máquina quieta.
   - **La O1 sin JavaScript:** queda a dos columnas en escritorio. Es una línea de CSS; se quita si no te gusta.
   - **Mini Cherced:** con 25 tarjetas, su instrucción pasaba el tope. La 058 lo resolvió sin subirlo (ver la ola 6).
-- [ ] Ola 5, en provisional, confirmar, cambiar o tumbar cada spec.
+- [x] Ola 5, en provisional, confirmar, cambiar o tumbar cada spec. Confirmadas el 10 de diciembre con sus valores por
+  defecto. P-5601: sí al repo público de `costo-llm`.
   - **056, guardarraíles de costo de LLM:** el repo `costo-llm` está en local, sin remoto.
     - P-5601: el sí para crear el repo público y su release.
     - P-5602: el workflow en el sitio, después del release.
@@ -383,7 +391,8 @@ El detalle está en [plan.md](./plan.md). Los cinco que más pesan:
     - P-5701: una pregunta de derecho que las reglas no detectan recibe «no está en el material».
     - Con solo la llave de Gemini, el peldaño fuerte llama a `gemini-4-argon`, que sigue esperando tu aprobación
       (P-4301).
-- [ ] Ola 6, en provisional, confirmar, cambiar o tumbar cada spec.
+- [x] Ola 6, en provisional, confirmar, cambiar o tumbar cada spec. Confirmadas el 10 de diciembre con sus valores por
+  defecto, salvo P-5804: las tarjetas y las páginas nuevas sí cuentan como evidencia en la A6.
   - **058, el buscador y Mini Cherced al día:** el índice pasa de 99 a 130 documentos por idioma, y a Mini Cherced le
     caben sus 10 ejemplos en ES y EN con el tope de 36.000 caracteres. En el peor visitante (tú), le sobra lugar para
     unas 11 tarjetas más.
@@ -406,7 +415,7 @@ El detalle está en [plan.md](./plan.md). Los cinco que más pesan:
     no encuentra `next` a través del junction. Arreglado el 9 de diciembre sin mover el diseño: cada regla se ancla en
     una clase de su módulo, con la misma especificidad y las mismas declaraciones. Ahora `/es`, «Sobre mí» y los
     posts compilan en webpack. El build de producción sigue igual, y las pruebas del inicio y del lector pasan.
-- [ ] Cierre del 9 de diciembre (sin ola nueva):
+- [x] Cierre del 9 de diciembre (sin ola nueva):
   - **Arreglado:** la prueba de teclado de la A6 fallaba 3 de cada 16 veces. No era la prueba: la A6 y la P1
     enfocaban el resultado un cuadro después de pedirlo, y a veces React aún no lo había pintado. Ahora lo enfocan
     cuando ya está en pantalla; pasaron 32 de 32.
@@ -422,7 +431,8 @@ El detalle está en [plan.md](./plan.md). Los cinco que más pesan:
     - las corridas que gastan;
     - el PR de prueba en el repo público de Cotejo (T4724), que necesita tu sí porque es público;
     - el bench de Cotejo en una máquina quieta.
-- [ ] Autorizar, cuando quieras, las corridas que gastan:
+- [x] Autorizar, cuando quieras, las corridas que gastan. Autorizadas todas el 10 de diciembre; `arena:run` y
+  `evals:gates` esperan a las llaves de Claude y OpenAI:
   - la traza de respaldo, unos 0,10 USD;
   - `arena:run`, unos 0,16 USD más OpenAI;
   - `evals:gates`, unos 0,80 USD: la batería cuesta unos 0,60 (el plan calculaba 0,40) y las seis corridas grabadas,
@@ -446,3 +456,19 @@ El detalle está en [plan.md](./plan.md). Los cinco que más pesan:
 | 28 de noviembre de 2026 | 048, 049 y 050 | Aprobadas, con sus preguntas abiertas en su valor por defecto. Siguen esperando al autor la revisión de los datos ficticios antes de publicar (P-4802, P-4904 y P-5002), las horas medidas de la 049 (P-4902) y no enlazar el repo del espacio legal hasta cerrar P-420 (P-4903) | «Sí, apruébalas» |
 | 29 de noviembre de 2026 | 052, 053, 054 y 055 | Ola 4 de crecimiento en provisional, con sus valores por defecto; las decisiones esperan la revisión del autor. Nada específico del proyecto de referencia entra al repo público antes de P-4105 | «quiero que sigamos incrementando producto», «procede autónomamente» |
 | 2 de diciembre de 2026 | 058 y 059 | Ola 6 en provisional: el buscador y Mini Cherced al día, y el AI Lab rápido con 25 tarjetas | «Arranca la ola 6» |
+| 10 de diciembre de 2026 | Constitución | Enmienda 3.0.0 → 3.1.0 aprobada y aplicada | «Aprobarla» |
+| 10 de diciembre de 2026 | 052 a 059 | Aprobadas con sus preguntas abiertas en su valor por defecto | «Confirmarlas todas» |
+| 10 de diciembre de 2026 | 058 | P-5804 cambia: las tarjetas y las páginas nuevas cuentan como evidencia en la A6 | «Sí, que cuenten» |
+| 10 de diciembre de 2026 | 052 | P-5203: el registro con tus palabras se queda en «Así se construye» | «Sí, como está» |
+| 10 de diciembre de 2026 | 043 | Creas las llaves de Claude y OpenAI con 5 USD de prepago cada una | «Las dos, 5 USD c/u» |
+| 10 de diciembre de 2026 | 043 | P-4301: tabla de modelos aprobada (`gemini-4-argon`, `gpt-6-luna`, `gpt-6.2-sol` y `gpt-6.2-astra`); los precios se confirman antes de usarlos | «Toda la tabla» |
+| 10 de diciembre de 2026 | 042, 043, 046, 049 y 050 | Corridas que gastan autorizadas: traza de respaldo, `evals:professions`, `evals:pyme`, `evals:gates` y `arena:run` | «Evals de oficios y pyme, Traza de respaldo, evals:gates, arena:run» |
+| 10 de diciembre de 2026 | 041 | P-4105 sigue abierta: consultas tú al arquitecto | «Aún no, lo consulto yo» |
+| 10 de diciembre de 2026 | 048, 049 y 050 | Los datos ficticios los revisas tú; siguen visibles mientras tanto | «Los reviso yo» |
+| 10 de diciembre de 2026 | 056 | P-5601: `costo-llm` se publica como repo público con su release | «Sí, público» |
+| 10 de diciembre de 2026 | 047 | T4724: PR de prueba en el repo público de Cotejo, abierto como demo y sin fusionar | «Sí, ábrelo» |
+| 10 de diciembre de 2026 | 044 | T4433: la integradora conecta Claude Code al MCP; tú conectas el de Claude.ai; el Inspector, después | «Yo Claude Code, tú Claude.ai» |
+| 10 de diciembre de 2026 | 055 y 056 | Bench de Cotejo y tiempo de la CLI de `costo-llm` al final de la sesión, con la máquina quieta | «Al final de esta sesión» |
+| 10 de diciembre de 2026 | 059 y 060 | Lista de 10 minutos para probar en tu iPhone y en un Android | «Arma una lista» |
+| 10 de diciembre de 2026 | 051 | P-5102: la integradora crea el repo privado `CHERCED-DEV/forja` | «Sí, créalo privado» |
+| 10 de diciembre de 2026 | 060 (nueva) | Línea exclusiva de responsive para formularios e inputs, sobre todo en el AI Lab | «crea una línea de trabajo exclusiva para la parte del responsive» |

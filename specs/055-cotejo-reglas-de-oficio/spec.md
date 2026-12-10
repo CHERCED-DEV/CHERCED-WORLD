@@ -4,6 +4,8 @@ Pedido del autor, 29 de noviembre de 2026 (línea [041](../041-pruebame-en-vivo/
 escribe specs con agentes y para el líder técnico que las recibe. Depende de la
 [047](../047-cotejo-revisor-de-specs/spec.md) (Cotejo 0.2.0).
 
+Estado final: aprobada por el autor el 10 de diciembre de 2026, con sus preguntas abiertas en su valor por defecto.
+
 Estado: provisional, 29 de noviembre de 2026. Se construye con las preguntas abiertas en su valor por defecto, y el
 autor la confirma, la cambia o la tumba al revisarla ([aprobacion.md](../041-pruebame-en-vivo/aprobacion.md), ola 4).
 

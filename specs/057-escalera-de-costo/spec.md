@@ -6,6 +6,8 @@ paga cada pregunta que le hace a su agente. Crece dentro de la O1, «Oficios con
 ([049](../049-plugins-por-profesion/spec.md)), sin tarjeta nueva y sin quitarle nada. Depende de la
 [043](../043-tres-proveedores-y-arena/spec.md) (puerto de modelos y tope mensual).
 
+Estado final: aprobada por el autor el 10 de diciembre de 2026, con sus preguntas abiertas en su valor por defecto.
+
 Estado: provisional, 2 de diciembre de 2026. Se construye con las preguntas abiertas en su valor por defecto, y el autor
 la confirma, la cambia o la tumba al revisarla ([aprobacion.md](../041-pruebame-en-vivo/aprobacion.md), ola 5).
 

@@ -1,8 +1,8 @@
 # 041 — Enmienda propuesta a la constitución (3.0.0 → 3.1.0)
 
-Estado: **propuesta**. `.specify/memory/constitution.md` no se toca hasta que el autor la apruebe (casilla en
-[aprobacion.md](./aprobacion.md)). La gobernanza de la constitución lo exige: toda enmienda se propone por escrito y la
-aprueba el autor.
+Estado: **aprobada por el autor el 10 de diciembre de 2026** y aplicada ese día en `.specify/memory/constitution.md`,
+que pasa a la 3.1.0 (registro en [aprobacion.md](./aprobacion.md)). La gobernanza de la constitución lo exige: toda
+enmienda se propone por escrito y la aprueba el autor.
 
 **Tipo:** MINOR. No elimina ni redefine ningún principio. Amplía la guía del principio VIII y de las restricciones
 técnicas.

@@ -5,6 +5,8 @@ entrevistador que abre el AI Lab desde el celular y toca «Probar», y para el i
 sabes que es rápido?». La página `/{lang}/ai-lab` pasó de 19 a 25 tarjetas sin que nadie la midiera entera, y su e2e
 pesado ya no cabe en 30 s con varios procesos.
 
+Estado final: aprobada por el autor el 10 de diciembre de 2026, con sus preguntas abiertas en su valor por defecto.
+
 Estado: provisional, 2 de diciembre de 2026. Se construye con las preguntas abiertas en su valor por defecto, y el autor
 la confirma, la cambia o la tumba al revisarla ([aprobacion.md](../041-pruebame-en-vivo/aprobacion.md), ola 6).
 
