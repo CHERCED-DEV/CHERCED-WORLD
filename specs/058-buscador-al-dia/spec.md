@@ -5,6 +5,9 @@ visitante que busca algo del sitio y no sabe dónde está, para el cliente de IA
 ([044](../044-mcp-publico-del-portafolio/spec.md)) y para Mini Cherced, que se quedaba sin aire. Sin tarjeta nueva en
 el AI Lab y sin tocar su catálogo.
 
+Estado final: aprobada por el autor el 10 de diciembre de 2026, con sus preguntas abiertas en su valor por defecto,
+salvo P-5804, que cambia: las tarjetas y las páginas nuevas sí cuentan como evidencia en la A6.
+
 Estado: provisional, 2 de diciembre de 2026. Se construye con las preguntas abiertas en su valor por defecto, y el autor
 la confirma, la cambia o la tumba al revisarla ([aprobacion.md](../041-pruebame-en-vivo/aprobacion.md), ola 6).
 
@@ -82,7 +85,8 @@ a una página o a una tarjeta que existen.
 3. **Dado** un cliente MCP que llama `search_portfolio` con «Cotejo», **cuando** recibe los resultados, **entonces** la
    tarjeta A11 viene con enlace absoluto a una ruta del sitio que existe y aparece entre sus fuentes.
 4. **Dado** «¿Encajo en tu vacante?» (A6), que también lee el índice, **cuando** arma su catálogo de evidencia,
-   **entonces** el catálogo no cambia: ni su prompt ni su costo crecen sin que el autor lo decida (P-5804).
+   **entonces** el catálogo trae también las tarjetas y las páginas nuevas, y su costo típico sube con él (P-5804,
+   decidido por el autor el 10 de diciembre de 2026).
 
 ### H3 — La paleta los encuentra, sin cambiar su diseño (P2)
 
@@ -186,8 +190,9 @@ sus palabras clave, y la respuesta nombra la tarjeta.
 - **FR-5818** La paleta encuentra las tarjetas en el grupo «Proyectos» y las páginas nuevas en «Páginas». La paleta
   vacía, sus grupos, sus estilos y sus textos no cambian, y «saga», «Angular» y «Synergos» siguen dejando una habilidad
   o un proyecto entre las 3 primeras opciones (SC-404 de la 004).
-- **FR-5819** El catálogo de evidencia de «¿Encajo en tu vacante?» (A6), con Gemini y con su simulador, no incluye los
-  documentos nuevos (P-5804).
+- **FR-5819** El catálogo de evidencia de «¿Encajo en tu vacante?» (A6), con Gemini y con su simulador, incluye los
+  documentos nuevos, y `TYPICAL_USE.A6` refleja el catálogo más grande (P-5804, cambiada el 10 de diciembre de 2026;
+  antes decía que no los incluía).
 - **FR-5820** Los demás lectores del índice (la caja de cristal de la A5, el asistente local de la paleta y las
   capacidades de WebMCP) reciben los documentos nuevos sin cambios en su código.
 - **FR-5821** Cada URL de un documento nuevo lleva a algo que existe: una página del sitio en su idioma, o una tarjeta
@@ -236,7 +241,6 @@ sus palabras clave, y la respuesta nombra la tarjeta.
 - Un tipo de documento nuevo, un grupo nuevo en la paleta o cambios en su diseño.
 - Un documento propio para la página del AI Lab: la paleta ya la tiene como comando y las tarjetas la cubren (P-5803).
 - Un documento por cada spec de `/ingenieria/<número>` (P-5805).
-- Que los experimentos cuenten como evidencia en la A6 (P-5804).
 - Búsqueda semántica en la paleta, en Mini Cherced o en el MCP: siguen con la búsqueda léxica.
 - Cambiar las intenciones fijas del simulador ni su voz.
 - Correr las evals de Mini Cherced ni ninguna batería: las corre el autor.
@@ -268,7 +272,7 @@ No cambia. El integrador puede sumar a la estación de Mini Cherced una pregunta
 | P-5801 | ¿Qué tipo de documento es una tarjeta? | Sección de la página del AI Lab, con id `lab:<id>`. No se crea un tipo nuevo, para no tocar los esquemas del MCP ni las etiquetas de la A5. En la paleta cae en «Proyectos»: en «Páginas», el «Simulador de sagas» le ganaba a la habilidad y al caso en «saga» y rompía el SC-404 de la 004 |
 | P-5802 | ¿Las tarjetas y las páginas nuevas aparecen en la paleta vacía? | No: la paleta vacía sigue igual y se encuentran al escribir |
 | P-5803 | ¿La página del AI Lab tiene su propio documento? | No: la paleta ya la tiene como comando y un documento la duplicaría |
-| P-5804 | ¿Las tarjetas y las páginas nuevas cuentan como evidencia en la A6? | No en esta línea: su prompt crecería cerca de la mitad y su costo con él. Cambiarlo es quitar un filtro |
+| P-5804 | ¿Las tarjetas y las páginas nuevas cuentan como evidencia en la A6? | Sí, decidido por el autor el 10 de diciembre de 2026: «Sí, que cuenten». Antes era «no en esta línea» |
 | P-5805 | ¿Cada spec del tablero de ingeniería entra al índice? | No: son más de 50 y el tablero ya las lista |
 | P-5806 | ¿Cómo se cuenta el margen de 10 tarjetas? | Con la línea de tarjeta más larga del mapa, para el peor visitante (el autor) |
 | P-5807 | ¿El simulador abre la tarjeta sin que se lo pidan? | No: la ofrece, y la abre solo si el visitante pidió ir, como hace hoy con las demás páginas |
@@ -409,8 +413,24 @@ Playwright y capturas del celular de 390×844 en Chromium y WebKit:
 - La 058 no tiene estación, textos de evidencia, README ni sitemap que sumar.
 
 **Pendiente del autor.**
-- Confirmar P-5804: si las tarjetas y las páginas cuentan como evidencia en la A6, su catálogo pasa de unos 28.000 a
-  unos 41.400 caracteres (un 48 % más, en los dos idiomas) y hay que actualizar `TYPICAL_USE.A6`.
-- Confirmar P-5801, P-5802 y P-5806 (tipo sección, paleta vacía igual y margen contado con la línea más larga).
+- ~~Confirmar P-5804~~. Hecho el 10 de diciembre (ver abajo).
+- ~~Confirmar P-5801, P-5802 y P-5806~~. Confirmadas el 10 de diciembre con su valor por defecto.
 - Cuando corra las evals de Mini Cherced, la huella de la instrucción ya es otra; `results.json` sigue vacío, así que el
   tablero no muestra nada viejo.
+
+## Cómo quedó P-5804 (10 de diciembre de 2026)
+
+El autor decidió que las tarjetas y las páginas nuevas sí cuentan como evidencia en la A6.
+- `evidenceDocs` (`lib/ai/match/catalog.ts`) ya no filtra las tarjetas ni las páginas. El catálogo pasa de 28.079 a
+  41.475 caracteres en español (un 47,7 % más) y de 27.391 a 40.796 en inglés (un 48,9 % más).
+- `TYPICAL_USE.A6` sube de 7.000 a 10.400 tokens de entrada, en la misma proporción. El tablero y el panel de gasto lo
+  toman de ahí.
+- Con la vacante de AI Engineer de la 029, el simulador ahora cita la vitrina de Despacho y Obra, la base de
+  conocimiento (K1), los oficios (O1) y el tablero de ingeniería; en inglés, también la arena (A10) y «Navega hablando»
+  (V4). Las otras cuatro vacantes no citan nada nuevo.
+- Con más documentos, el BM25 reordena un poco la evidencia de las demás vacantes, aunque sus requisitos no cambian.
+  Por eso la prueba que pedía el mismo resultado exacto ahora pide los mismos requisitos y solo ids del catálogo
+  (`tests/unit/search/consumers.test.ts`). `tests/unit/match/match.test.ts` pide que el catálogo traiga las tarjetas y
+  las páginas.
+- Pruebas: `tests/unit/match`, `tests/unit/search`, `tests/unit/mcp`, el gasto del tablero y la base de Gemini, en
+  verde. Sin gastar API.

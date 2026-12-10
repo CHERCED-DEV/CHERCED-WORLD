@@ -52,7 +52,7 @@ const DESPACHO_QUESTION: Budget = {
 
 export const TYPICAL_USE: Record<string, Budget> = {
   V5: { model: GEMINI_MODELS.live, input: { text: 9000, audio: 6000 }, output: { text: 1200, audio: 6000 } },
-  A6: { model: GEMINI_MODELS.text, input: { text: 7000 }, output: { text: 1800 } },
+  A6: { model: GEMINI_MODELS.text, input: { text: 10400 }, output: { text: 1800 } },
   code: { model: GEMINI_MODELS.text, input: { text: 8000 }, output: { text: 1500 } },
   summary: { model: GEMINI_MODELS.text, input: { text: 3000 }, output: { text: 300 } },
   diagram: { model: GEMINI_MODELS.text, input: { text: 1500 }, output: { text: 1200 } },

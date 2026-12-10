@@ -24,8 +24,10 @@ describe('catálogo de evidencia (029)', () => {
   it('trae los documentos públicos del índice y una entrada por cada decisión de los casos', () => {
     const ids = catalog.entries.map((entry) => entry.id)
     expect(new Set(ids).size).toBe(ids.length)
-    for (const doc of index.docs.filter((item) => !/\.pdf/i.test(item.url) && !isLabDoc(item) && !isSitePageDoc(item))) expect(ids).toContain(doc.id)
-    for (const doc of index.docs.filter((item) => isLabDoc(item) || isSitePageDoc(item))) expect(ids, '058: la A6 no los usa como evidencia').not.toContain(doc.id)
+    for (const doc of index.docs.filter((item) => !/\.pdf/i.test(item.url))) expect(ids).toContain(doc.id)
+    const added = index.docs.filter((item) => isLabDoc(item) || isSitePageDoc(item))
+    expect(added.length, 'P-5804: las 25 tarjetas y las páginas nuevas').toBeGreaterThan(25)
+    for (const doc of added) expect(ids, 'P-5804: la A6 los usa como evidencia').toContain(doc.id)
     const decisions = catalog.entries.filter((entry) => entry.kind === 'decision')
     expect(decisions).toHaveLength(index.facts.projects.reduce((total, project) => total + project.adrs.length, 0))
     expect(decisions[0]!.id).toMatch(/^decision:[\w-]+-1$/)

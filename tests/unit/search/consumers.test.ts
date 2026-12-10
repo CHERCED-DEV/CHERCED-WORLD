@@ -23,20 +23,39 @@ function withoutNewDocs(index: SearchIndex): SearchIndex {
   return { ...index, docs: index.docs.filter((doc) => !isLabDoc(doc) && !isSitePageDoc(doc)) }
 }
 
-describe('«¿Encajo en tu vacante?» (A6) conserva su catálogo de evidencia (FR-5819, SC-5808)', () => {
-  it.each(LANGS)('%s: mismos ids y el mismo texto del prompt que con el índice de antes', (lang) => {
+describe('«¿Encajo en tu vacante?» (A6) cita las tarjetas y las páginas nuevas (FR-5819, P-5804 del 10 de diciembre)', () => {
+  it.each(LANGS)('%s: el catálogo trae todo lo de antes, más las tarjetas y las páginas, y crece cerca de la mitad', (lang) => {
     const index = indexes[lang]
     const before = evidenceCatalog(withoutNewDocs(index))
     const after = evidenceCatalog(index)
-    expect(after.entries.map((entry) => entry.id)).toEqual(before.entries.map((entry) => entry.id))
-    expect(catalogText(after)).toBe(catalogText(before))
-    expect(evidenceDocs(index).some((doc) => isLabDoc(doc) || isSitePageDoc(doc))).toBe(false)
+    const ids = after.entries.map((entry) => entry.id)
+    for (const entry of before.entries) expect(ids).toContain(entry.id)
+    const added = evidenceDocs(index).filter((doc) => isLabDoc(doc) || isSitePageDoc(doc))
+    expect(added.length).toBeGreaterThan(25)
+    for (const doc of added) expect(ids).toContain(doc.id)
+    const growth = catalogText(after).length / catalogText(before).length
+    expect(growth).toBeGreaterThan(1.3)
+    expect(growth).toBeLessThan(1.6)
   })
 
-  it('el simulador de la A6 da el mismo resultado con el índice de antes y con el de ahora', () => {
+  it('con una vacante de AI Engineer, el simulador de la A6 cita tarjetas del AI Lab', () => {
+    const vacancy = VACANCIES_029.find((item) => (Array.isArray(item) ? item.join('\n') : String(item)).includes('AI Engineer'))!
+    for (const lang of LANGS) {
+      const result = simulateMatch(vacancy, indexes[lang]) as { requirements: { evidence: { id: string }[] }[] }
+      const cited = result.requirements.flatMap((requirement) => requirement.evidence.map((evidence) => evidence.id))
+      expect(cited.some((id) => isLabDoc({ id })), lang).toBe(true)
+    }
+  })
+
+  it('todas las vacantes de la 029 conservan sus requisitos y solo citan ids del catálogo', () => {
+    type Simulated = { requirements: { text: string; kind: string; evidence: { id: string }[] }[] }
     for (const vacancy of VACANCIES_029) {
       for (const lang of LANGS) {
-        expect(simulateMatch(vacancy, indexes[lang])).toEqual(simulateMatch(vacancy, withoutNewDocs(indexes[lang])))
+        const now = simulateMatch(vacancy, indexes[lang]) as Simulated
+        const before = simulateMatch(vacancy, withoutNewDocs(indexes[lang])) as Simulated
+        expect(now.requirements.map(({ text, kind }) => ({ text, kind }))).toEqual(before.requirements.map(({ text, kind }) => ({ text, kind })))
+        const catalog = evidenceCatalog(indexes[lang])
+        for (const requirement of now.requirements) for (const evidence of requirement.evidence) expect(catalog.byId.has(evidence.id), evidence.id).toBe(true)
       }
     }
   })
