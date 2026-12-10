@@ -48,25 +48,25 @@ lane 002 necesita cambiarlas, lo pide como enmienda al orquestador.
 ## Tasks
 
 ### R0 (va primero y congela al terminar con el tag `r0-frozen`)
-- [ ] T201 Tokens nuevos de tipografía fluida, movimiento y grafismos en `styles/tokens.scss`, sin tocar los existentes
-- [ ] T202 Mixins `glass-edge`, `glass-grain`, `glass-depth` y `glass-light` en `styles/_glass.scss`, con fallback sólido que conserva borde y grano
-- [ ] T203 `lib/fx/pointer-light.ts` (un listener, rAF, sin re-render; se apaga con movimiento reducido y en táctil)
-- [ ] T204 `GlassSurface` con props opcionales `edge`, `grain`, `depth` y `light`, que por defecto quedan como hoy
-- [ ] T205 Grafismos en `components/ui/graphics/` y `Reveal` en `components/ui/Reveal.tsx`
-- [ ] T206 Transiciones entre páginas (View Transitions) en `app/[lang]/layout.tsx` y `next.config.ts`
-- [ ] T207 D-01: `BackToTop` con scroll real a 0 y foco en `main`; prueba e2e desde el final de cada página
-- [ ] T208 Buzón en el header y `GET /api/inbox-count` (`{ unread }`, revalidate 30 s, polling cada 60 s con pestaña visible); enlace al panel
-- [ ] T209 Header y footer refinados con cristal v2 y grafismos, sin cambiar su estructura
-- [ ] T210 Enmienda E-02 en `content/types.ts` (`gallery?`, `highlights?` en `Project`) y namespaces `home` y `portfolio` sembrados
-- [ ] T211 `npm run verify` y e2e de l0 y r0 en verde, más el tag `r0-frozen`
+- [x] T201 Tokens nuevos de tipografía fluida, movimiento y grafismos en `styles/tokens.scss`, sin tocar los existentes
+- [x] T202 Mixins `glass-edge`, `glass-grain`, `glass-depth` y `glass-light` en `styles/_glass.scss`, con fallback sólido que conserva borde y grano
+- [x] T203 `lib/fx/pointer-light.ts` (un listener, rAF, sin re-render; se apaga con movimiento reducido y en táctil)
+- [x] T204 `GlassSurface` con props opcionales `edge`, `grain`, `depth` y `light`, que por defecto quedan como hoy
+- [x] T205 Grafismos en `components/ui/graphics/` y `Reveal` en `components/ui/Reveal.tsx`
+- [x] T206 Transiciones entre páginas (View Transitions) en `app/[lang]/layout.tsx` y `next.config.ts`
+- [x] T207 D-01: `BackToTop` con scroll real a 0 y foco en `main`; prueba e2e desde el final de cada página
+- [x] T208 Buzón en el header y `GET /api/inbox-count` (`{ unread }`, revalidate 30 s, polling cada 60 s con pestaña visible); enlace al panel
+- [x] T209 Header y footer refinados con cristal v2 y grafismos, sin cambiar su estructura
+- [x] T210 Enmienda E-02 en `content/types.ts` (`gallery?`, `highlights?` en `Project`) y namespaces `home` y `portfolio` sembrados
+- [x] T211 `npm run verify` y e2e de l0 y r0 en verde, más el tag `r0-frozen`
 
 ### R1, R2, R3 y R4 (en paralelo después de `r0-frozen`)
-- [ ] T220 R1: hero editorial con grafismos y "Ahora trabajo en"; banner intacto en contenido
-- [ ] T221 R2: carrusel con imagen completa (D-02), galería, stack visual, resultados y `ProjectEmbed` (D-03)
-- [ ] T222 R3: línea de tiempo de carrera, cifras destacadas públicas y servicios con cristal v2
-- [ ] T224 R3 (US6c): "Sobre mí" en tres escenas con índice fijo, y el mapa cerebral Matrix sobre cristal (lóbulos, neuronas, fuentes, panel terminal, lluvia acotada), con respaldo completo sin JS, chips en móvil y pruebas e2e de teclado, sin JS, móvil y movimiento reducido
+- [x] T220 R1: hero editorial con grafismos y "Ahora trabajo en"; banner intacto en contenido
+- [x] T221 R2: carrusel con imagen completa (D-02), galería, stack visual, resultados y `ProjectEmbed` (D-03)
+- [x] T222 R3: línea de tiempo de carrera, cifras destacadas públicas y servicios con cristal v2
+- [x] T224 R3 (US6c): "Sobre mí" en tres escenas con índice fijo, y el mapa cerebral Matrix sobre cristal (lóbulos, neuronas, fuentes, panel terminal, lluvia acotada), con respaldo completo sin JS, chips en móvil y pruebas e2e de teclado, sin JS, móvil y movimiento reducido
   - Enmienda E-03 (orquestador, 2026-11-04): R3 puede tocar `content/types.ts` solo para agregar `skills.lobes?`, y pasa a ser dueña de `content/site.ts`. `content/projects.ts` lo lee pero no lo edita (es de R2)
-- [ ] T225 R3: correcciones de la auditoría del autor en "Sobre mí"
+- [x] T225 R3: correcciones de la auditoría del autor en "Sobre mí"
   - Índice fijo que tapa títulos, huecos en Carrera cuando la animación no corre, texto justificado, títulos de lóbulos duplicados para lectores de pantalla, íconos servidos a 3840 px, contraste de etiquetas grises y bloques vacíos que se muestran
   - "Aprendiendo ahora": Azure AI Foundry, Semantic Kernel y RAG salen de las barras y del chat (decisión del autor, 2026-11-04). E-03 se amplía con `skills.learningNow?`
 - [x] T226 Orquestador: enlaces a la página actual (logo, Privacidad, buzón) suben al inicio, y "Regresar" en la configuración del panel lleva al inicio del sitio (hallazgos de R5)
@@ -74,18 +74,18 @@ lane 002 necesita cambiarlas, lo pide como enmienda al orquestador.
   - Con el layout raíz en `[lang]`, `notFound()` deja el cuerpo vacío sin JS. Next 16 documenta `global-not-found.tsx`, que es experimental, para este caso. El intento 8e1e074 se revirtió en 86d7634; hoy responde 200 con `noindex`
   - Revisar también el 404 de `/es/portfolio/no-existe`, que tiene el mismo cuerpo vacío sin JS desde la 001
   - Resuelta en la 007 (T940, lane PC4): `app/global-not-found.tsx` (con `experimental.globalNotFound`, todavía experimental en 16.4.3) envuelve `NotFoundView` en el mismo layout de `[lang]`. Sale la ruta comodín y `dynamicParams = false` en el layout, los casos y los posts, así que toda ruta inexistente queda sin coincidencia y Next la sirve con 404 y el HTML completo. El proxy le pasa el idioma de la URL en `x-cw-lang`
-- [ ] T229 R3: corrección de skills (decisiones del autor D7 y D9, 2026-11-04)
+- [x] T229 R3: corrección de skills (decisiones del autor D7 y D9, 2026-11-04)
   - Ningún skill se borra: vuelven React, Next.js, Node.js, MongoDB y Figma, y Arquitectura se completa con Clean Architecture, SOLID, patrones de diseño y sistemas distribuidos
   - "Oficio" se reemplaza por "Prácticas de ingeniería" e "Idiomas y negocio" (6 lóbulos)
   - Niveles con chips de años de uso, aprobados tal como los propuso el autor
 - [x] T228 Resuelta en R3.2 de la 012 (2026-11-11). Antes: al guardar una respuesta, el panel muestra un instante la anterior, y cada acción de moderación dispara de 8 a 15 prefetch extra (`components/admin/ReplyEditor.tsx`, `lib/actions/admin.ts`)
-- [ ] T223 R4: lectura refinada (portada, índice flotante, citas, código), post 5 integrado e investigación de D-05
+- [x] T223 R4: lectura refinada (portada, índice flotante, citas, código), post 5 integrado e investigación de D-05
 
 ### R5 (en paralelo; corre su auditoría completa al integrar)
-- [ ] T230 Auditoría de interacción: inventario de controles por página y efecto verificable de cada uno
-- [ ] T231 Responsive de 320 a 2560 px en todas las páginas (panel, catálogo, 404 y los 12 casos)
-- [ ] T232 Escaneo de privacidad con la excepción del número del buzón
-- [ ] T233 D-04: estabilizar moderación (L3) y tema desde la palette (L5); 3 corridas completas en verde
+- [x] T230 Auditoría de interacción: inventario de controles por página y efecto verificable de cada uno
+- [x] T231 Responsive de 320 a 2560 px en todas las páginas (panel, catálogo, 404 y los 12 casos)
+- [x] T232 Escaneo de privacidad con la excepción del número del buzón
+- [x] T233 D-04: estabilizar moderación (L3) y tema desde la palette (L5); 3 corridas completas en verde
 
 ### Cierre (2026-11-05)
 

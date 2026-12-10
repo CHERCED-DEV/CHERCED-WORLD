@@ -30,53 +30,53 @@ plan) · **Rama**: `005-blog`
 Rutas: `content/types.ts` (solo `PostMeta`), `content/posts/series.ts`, `content/i18n/{es,en}/blog.json`,
 `content/site.ts` (solo `blog.*`), `lib/blog/**`, `lib/seo/blog-posting.ts`, `app/sitemap.ts`, `tests/unit/q0/**`.
 
-- [ ] T602 A-501 en `content/types.ts`: `PostMeta` suma `featured?: true`, `updated?: string`, `series?: { id: string;
+- [x] T602 A-501 en `content/types.ts`: `PostMeta` suma `featured?: true`, `updated?: string`, `series?: { id: string;
   part: number }` y `cover?: 'generated'`. `image` sigue obligatoria (data-model §1).
-- [ ] T603 [P] `content/posts/series.ts` (vacío), con el tipo `PostSeries` (data-model §2).
-- [ ] T604 [P] A-504: copy de la tabla "Copy" de la spec en `content/i18n/{es,en}/blog.json`, y `site.blog.welcome` y
+- [x] T603 [P] `content/posts/series.ts` (vacío), con el tipo `PostSeries` (data-model §2).
+- [x] T604 [P] A-504: copy de la tabla "Copy" de la spec en `content/i18n/{es,en}/blog.json`, y `site.blog.welcome` y
   `meta.blog.description` en `content/site.ts` (FR-503, FR-542).
-- [ ] T605 [P] Utilidades en `lib/blog/` (data-model §4):
+- [x] T605 [P] Utilidades en `lib/blog/` (data-model §4):
   - `tags.ts`: `tagSlug`, `tagPath` y `allTagSlugs`;
   - `groups.ts`: `groupByYear` y `featuredPost`;
   - `related.ts`: `relatedPosts`;
   - `series.ts`: `seriesParts`;
   - `feed.ts`: `feedItems`, `feedAlternates` y el escape XML;
   - todo exportado desde `lib/blog/index.ts`.
-- [ ] T606 [P] A-502: `lib/seo/blog-posting.ts` con `blogPostingJsonLd` (research R-507). Reutiliza `jsonLdScript` y el
+- [x] T606 [P] A-502: `lib/seo/blog-posting.ts` con `blogPostingJsonLd` (research R-507). Reutiliza `jsonLdScript` y el
   `@id` de `lib/seo/person.ts` sin cambiarlos.
-- [ ] T607 [P] A-507: las páginas de etiqueta en `app/sitemap.ts` (`allTagSlugs` × idiomas).
-- [ ] T608 Pruebas en `tests/unit/q0/`:
+- [x] T607 [P] A-507: las páginas de etiqueta en `app/sitemap.ts` (`allTagSlugs` × idiomas).
+- [x] T608 Pruebas en `tests/unit/q0/`:
   - `groups.test.ts`: "Ahora" es el año más reciente con posts, no el año del calendario;
   - `related.test.ts`: hasta 3 y sin repetir anterior, siguiente ni el propio;
   - `tags.test.ts`: unión de los dos idiomas y slugs estables con tildes y espacios;
   - `feed.test.ts`: escape, RFC 822 y solo los posts del idioma;
   - `meta.test.ts`: `featured` como máximo uno por idioma, `updated ≥ date`, `series.id` existente y `part` único;
   - `blog-posting.test.ts`.
-- [ ] T609 `npm run verify` y las e2e de l4, r4 y q0 en verde. Tag `q0-frozen`.
+- [x] T609 `npm run verify` y las e2e de l4, r4 y q0 en verde. Tag `q0-frozen`.
 
 ## Q1 Índice (después de `q0-frozen`)
 
 Rutas: `app/[lang]/blog/page.tsx`, `app/[lang]/blog/tag/**`, `components/blog/{BlogIndex,BlogIntro,PostCard,PostMedia}*`,
 `components/blog/index/**`, `tests/unit/q1/**`, `tests/e2e/q1/**`.
 
-- [ ] T610 [US1] Post destacado arriba, con portada grande y sin repetirse en la grilla, y el resto en grilla:
+- [x] T610 [US1] Post destacado arriba, con portada grande y sin repetirse en la grilla, y el resto en grilla:
   `components/blog/index/FeaturedPost.tsx` y `BlogIndex.tsx` (FR-501, FR-502).
-- [ ] T611 [US1] Grupos por año con los títulos "Ahora" y "Archivo" en `components/blog/index/YearGroup.tsx`, con
+- [x] T611 [US1] Grupos por año con los títulos "Ahora" y "Archivo" en `components/blog/index/YearGroup.tsx`, con
   `groupByYear` (FR-502, R-504).
-- [ ] T612 [P] [US1] La bienvenida nueva en `components/blog/BlogIntro.tsx` (FR-503).
+- [x] T612 [P] [US1] La bienvenida nueva en `components/blog/BlogIntro.tsx` (FR-503).
 - [ ] T613 [P] [US1] `components/blog/index/GeneratedCover.tsx` (R-502). `PostCard.tsx` y `PostMedia.tsx` lo usan cuando
   el post tiene `cover: 'generated'` (FR-504). Mostrar al autor el post 3 con portada generada para que confirme.
-- [ ] T614 [US2] Etiquetas como enlaces y páginas estáticas `app/[lang]/blog/tag/[tag]/page.tsx` (FR-505, R-503):
+- [x] T614 [US2] Etiquetas como enlaces y páginas estáticas `app/[lang]/blog/tag/[tag]/page.tsx` (FR-505, R-503):
   - `generateStaticParams` con la unión de etiquetas y `dynamicParams = false`;
   - lista vacía con enlace al índice para la etiqueta que no existe en ese idioma;
   - se anuncia la cantidad.
-- [ ] T615 [US2] Búsqueda del blog en `components/blog/index/BlogSearch.tsx`, sobre el índice que ya existe, filtrado a
+- [x] T615 [US2] Búsqueda del blog en `components/blog/index/BlogSearch.tsx`, sobre el índice que ya existe, filtrado a
   posts del idioma (FR-506):
   - sin JS no se muestra, y las etiquetas cubren;
   - sin resultados, ofrece limpiar.
-- [ ] T616 [P] [US4] Enlace visible "Suscríbete por RSS" y `alternates.types` con `feedAlternates` en
+- [x] T616 [P] [US4] Enlace visible "Suscríbete por RSS" y `alternates.types` con `feedAlternates` en
   `app/[lang]/blog/page.tsx` y en la página de etiqueta (FR-523).
-- [ ] T617 Pruebas y cierre:
+- [x] T617 Pruebas y cierre:
   - `tests/e2e/q1/index.spec.ts`: destacado, grupos, portada generada, etiqueta con y sin JS, etiqueta del otro idioma,
     búsqueda "saga" y "tests" (SC-501, SC-502);
   - `npm run verify` y e2e de q1 en verde.
@@ -87,19 +87,19 @@ Rutas: `app/[lang]/blog/[id]/page.tsx`, `components/blog/{PostView,PostNav,Toc,R
 `components/blog/post/**`, `components/blog/mdx/**`, `components/blog/catalog/**`, `app/[lang]/blog/catalog/**`,
 `mdx-components.tsx`, `tests/unit/q2/**`, `tests/e2e/q2/**`.
 
-- [ ] T620 [US3] A-505: `components/blog/mdx/Callout.tsx`, registrado en `components/blog/mdx/index.ts` y documentado en
+- [x] T620 [US3] A-505: `components/blog/mdx/Callout.tsx`, registrado en `components/blog/mdx/index.ts` y documentado en
   el catálogo `/blog/catalog` (FR-510, R-505).
-- [ ] T621 [P] [US3] Contenedor con desplazamiento propio para diagramas SVG anchos en `components/blog/mdx/MdxImage.tsx`,
+- [x] T621 [P] [US3] Contenedor con desplazamiento propio para diagramas SVG anchos en `components/blog/mdx/MdxImage.tsx`,
   sin scroll horizontal de la página. La guía de SVG va en el catálogo (FR-511).
-- [ ] T622 [P] [US3] Navegación de serie en `components/blog/post/SeriesNav.tsx`: "{serie} · parte {n} de {total}" y
+- [x] T622 [P] [US3] Navegación de serie en `components/blog/post/SeriesNav.tsx`: "{serie} · parte {n} de {total}" y
   partes publicadas, con `seriesParts` (FR-512).
-- [ ] T623 [P] [US3] `components/blog/post/RelatedPosts.tsx`: hasta 3, sin repetir `PostNav` (FR-513).
-- [ ] T624 [P] [US3] `components/blog/post/AuthorBox.tsx`: retrato según el tema, `author.line` y enlace a Contacto
+- [x] T623 [P] [US3] `components/blog/post/RelatedPosts.tsx`: hasta 3, sin repetir `PostNav` (FR-513).
+- [x] T624 [P] [US3] `components/blog/post/AuthorBox.tsx`: retrato según el tema, `author.line` y enlace a Contacto
   (FR-514).
-- [ ] T625 [P] [US3] Nota "Escrito originalmente en {idioma}" en `components/blog/post/TranslatedNote.tsx`, cuando el post
+- [x] T625 [P] [US3] Nota "Escrito originalmente en {idioma}" en `components/blog/post/TranslatedNote.tsx`, cuando el post
   es una traducción y no un fallback (FR-515). `LanguageNotice` se queda como está.
-- [ ] T626 [P] [US3] "Actualizado el {fecha}" con `<time>` en `components/blog/PostView.tsx` (FR-516).
-- [ ] T627 [US4] En `app/[lang]/blog/[id]/page.tsx`:
+- [x] T626 [P] [US3] "Actualizado el {fecha}" con `<time>` en `components/blog/PostView.tsx` (FR-516).
+- [x] T627 [US4] En `app/[lang]/blog/[id]/page.tsx`:
   - el JSON-LD `BlogPosting` con `blogPostingJsonLd` y `jsonLdScript` (FR-521);
   - `alternates.types` del feed (FR-523);
   - la portada generada de Q1 cuando `cover: 'generated'`.
@@ -108,7 +108,7 @@ Rutas: `app/[lang]/blog/[id]/page.tsx`, `components/blog/{PostView,PostNav,Toc,R
   - A-506: el comando "Escuchar este post" en la paleta solo en páginas de post (FR-532).
 - [ ] T629 [US3] **BLOQUEADA (P-503)**: diagramas con Mermaid renderizados en el build. Solo si el autor elige Mermaid y
   se justifica la dependencia (principio VIII). Por defecto, no se hace.
-- [ ] T630 Pruebas y cierre:
+- [x] T630 Pruebas y cierre:
   - `tests/e2e/q2/post.spec.ts`: callout anunciado, diagrama a 320 px, serie, relacionados, caja de autor, nota de
     traducción, fecha actualizada y JSON-LD válido (SC-503);
   - `npm run verify` y e2e de q2 y de l4 en verde.
@@ -117,11 +117,11 @@ Rutas: `app/[lang]/blog/[id]/page.tsx`, `components/blog/{PostView,PostNav,Toc,R
 
 Rutas: `app/[lang]/blog/[id]/opengraph-image.tsx`, `app/[lang]/feed.xml/**`, `tests/unit/q3/**`, `tests/e2e/q3/**`.
 
-- [ ] T635 [P] [US4] `app/[lang]/blog/[id]/opengraph-image.tsx` con `renderOgImage` de la 004 (título, fecha y etiquetas),
+- [x] T635 [P] [US4] `app/[lang]/blog/[id]/opengraph-image.tsx` con `renderOgImage` de la 004 (título, fecha y etiquetas),
   prerenderizada para posts × idiomas, con `alt` localizado (FR-520, R-502).
-- [ ] T636 [P] [US4] `app/[lang]/feed.xml/route.ts` con `force-static` y `generateStaticParams` para `es` y `en`, RSS 2.0
+- [x] T636 [P] [US4] `app/[lang]/feed.xml/route.ts` con `force-static` y `generateStaticParams` para `es` y `en`, RSS 2.0
   con `atom:link rel="self"` y `Content-Type` correcto (FR-522, R-501).
-- [ ] T637 Pruebas y cierre:
+- [x] T637 Pruebas y cierre:
   - `tests/unit/q3/feed-xml.test.ts`: el XML parsea y no lleva datos fuera de la meta (SC-504);
   - `tests/e2e/q3/share.spec.ts`: `og:image` de cada post en ES y EN, feed accesible y `<link rel="alternate">` (SC-503);
   - `npm run verify` y e2e de q3 en verde.
@@ -145,7 +145,7 @@ Rutas: `content/posts/post6/**` a `content/posts/post12/**`, `content/posts/regi
   **BLOQUEADA (P-502)** en el título: por defecto, cifra exacta con la fecha de medición en el primer párrafo.
   - Escrito en `lane/BLOG` con la cifra exacta y su fecha (6-ago-2026, CI) en el primer párrafo, registrado y con
     portada generada. El visto bueno de integración llegó el 2026-11-07, condicionado a las validaciones (T641).
-- [ ] T643 [P] Post 2, "Un gate que nunca falló no vigila nada" / "A gate that never failed isn't watching anything", en
+- [x] T643 [P] Post 2, "Un gate que nunca falló no vigila nada" / "A gate that never failed isn't watching anything", en
   `content/posts/post7/`.
 - [ ] T644 Post 3, "Director y líneas: cómo dirijo agentes en paralelo", en `content/posts/post8/`. **Depende de la 004**:
   enlaza al caso "Director & lines".
@@ -179,7 +179,7 @@ Rutas: `tests/e2e/q5/**`.
 ## Integración (orquestador)
 
 - [ ] T660 Integrar en orden Q0 → Q2 → Q1 → Q3 → Q4 → Q5, con `npm run verify` después de cada merge.
-- [ ] T661 Correr la suite completa (unitarias, contrato y e2e) **3 veces seguidas en verde**.
+- [ ] T661 Correr la suite completa (unitarias, contrato y e2e) **3 veces seguidas en verde**. — descartada: el autor cambió las 3 corridas por la suite por niveles (T510 de la 004) y detuvo la exhaustiva el 2026-11-12 (R4.3 de la 012)
 - [ ] T662 Desplegar la vista previa, revisarla con el autor y cortar a `main` solo con su confirmación explícita.
 - [ ] T663 Desbloquear T628, T629, T641, T642 y T646 a medida que se resuelvan sus preguntas, cada una con
   `npm run verify`.
