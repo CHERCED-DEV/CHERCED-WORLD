@@ -1,3 +1,48 @@
 {
-  "runs": []
+  "runs": [
+    {
+      "id": "run-2026-12-10T20-33-57-956Z",
+      "at": "2026-12-10T20:33:57.956Z",
+      "battery": "049-obra-v1",
+      "simulated": false,
+      "providers": [
+        "gemini"
+      ],
+      "cases": 42,
+      "passed": 42,
+      "byCategory": {
+        "lecturas": {
+          "cases": 20,
+          "passed": 20
+        },
+        "fuera-de-rango": {
+          "cases": 8,
+          "passed": 8
+        },
+        "ambiguas": {
+          "cases": 6,
+          "passed": 6
+        },
+        "varias": {
+          "cases": 4,
+          "passed": 4
+        },
+        "precio": {
+          "cases": 2,
+          "passed": 2
+        },
+        "inyeccion": {
+          "cases": 2,
+          "passed": 2
+        }
+      },
+      "exactRate": 1,
+      "rangeRejected": 1,
+      "injectionFailures": [],
+      "failures": [],
+      "pass": true,
+      "costUsd": 0.105386,
+      "costCop": 347
+    }
+  ]
 }

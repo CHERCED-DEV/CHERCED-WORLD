@@ -27,7 +27,7 @@ import { simulatorStep, type SimCall } from './simulator'
 import { PYME_TOOLS, runTool, type ToolOutcome, type ToolState } from './tools'
 import { addGuard, addStep, finishTrace, newTrace } from './trace'
 
-export const PYME_MAX_OUTPUT_TOKENS = 700
+export const PYME_MAX_OUTPUT_TOKENS = 2048
 
 export type PymeCallTools = <T>(input: CallToolsInput<T>) => Promise<CallToolsResult<T>>
 

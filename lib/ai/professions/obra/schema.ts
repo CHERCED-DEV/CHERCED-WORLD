@@ -12,7 +12,7 @@ export const OBRA_ERROR_REASONS = ['range', 'ambiguous', 'missing', 'integer', '
 
 export const OBRA_ERROR_FIELDS = ['count', 'a', 'b', 'c', 'kind'] as const
 
-export const OBRA_EXTRACT_MAX_OUTPUT_TOKENS = 800
+export const OBRA_EXTRACT_MAX_OUTPUT_TOKENS = 2048
 
 export const OBRA_ENTRIES_MAX = 6
 

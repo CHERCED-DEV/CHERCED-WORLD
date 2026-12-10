@@ -86,4 +86,12 @@ de la spec.
 - [x] `npx vitest run tests/unit/pyme`, `npm run lint` y `npm run typecheck` en verde.
 - [x] `npx playwright test tests/e2e/pyme.spec.ts` en verde con el simulador.
 - [ ] La primera corrida de `npm run evals:pyme` la hace o la autoriza el autor (unos 0,40 USD).
+  Autorizada el 10 de diciembre de 2026 y corrida ese día con Gemini. Se cortó en el caso 9 de 40 (unos 0,08 USD
+  gastados), sin escribir `results.json`: el puerto no tenía a quién pasarle la llamada. En Obra, la misma falla resultó
+  ser la salida cortada por `maxOutputTokens`, porque Gemini cuenta su razonamiento dentro de ese tope. Por eso
+  `PYME_MAX_OUTPUT_TOKENS` sube de 700 a 2048, el valor por defecto de la tarea `cheap`, y el arnés ahora imprime el
+  motivo de cada intento y reintenta una vez.
+  De los 8 casos que alcanzaron a correr, 6 pasan. `cot-01` y `cot-02` fallan con el mismo error: el total da 119 000
+  en lugar de 74 000. Repetir la batería completa espera el sí del autor, porque con lo ya gastado pasa de los 0,40 USD
+  estimados
 - [x] Búsqueda de nombres internos y datos reales en el diff antes del push (SC-4104).

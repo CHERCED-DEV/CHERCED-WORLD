@@ -431,8 +431,16 @@ Desde el 10 de diciembre, lo que solo puedes hacer tú está paso a paso en [pas
     - las corridas que gastan;
     - el PR de prueba en el repo público de Cotejo (T4724), que necesita tu sí porque es público;
     - el bench de Cotejo en una máquina quieta.
-- [x] Autorizar, cuando quieras, las corridas que gastan. Autorizadas todas el 10 de diciembre; `arena:run` y
-  `evals:gates` esperan a las llaves de Claude y OpenAI:
+- [x] Autorizar, cuando quieras, las corridas que gastan. Autorizadas todas el 10 de diciembre. `arena:run` y
+  `evals:gates` esperan a las llaves de Claude y OpenAI. Lo que se corrió ese día costó unos 0,46 USD en Gemini:
+  - **Obra:** 42 de 42, publicada.
+  - **Despacho:** 31 de 40, sin publicar. Tiene 3 fallas que FR-4914 no deja pasar; los arreglos están en las tareas
+    de la 049.
+  - **Pyme:** se cortó en el caso 9. Repetirla espera tu sí; los detalles están en las tareas de la 050.
+  - **Traza de respaldo:** todavía no se graba. Necesita una sesión de Mini Cherced en vivo, con el sitio levantado y la
+    máquina libre.
+
+  Las corridas que se autorizaron:
   - la traza de respaldo, unos 0,10 USD;
   - `arena:run`, unos 0,16 USD más OpenAI;
   - `evals:gates`, unos 0,80 USD: la batería cuesta unos 0,60 (el plan calculaba 0,40) y las seis corridas grabadas,

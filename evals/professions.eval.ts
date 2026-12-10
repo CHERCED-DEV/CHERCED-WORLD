@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
+import { retryOnce } from './retry'
 
 const { appendRun, despachoResultsSchema, obraResultsSchema, runDespachoBattery, runObraBattery } = await import('@/lib/ai/professions/evals/grade')
 const { answerDespacho } = await import('@/lib/ai/professions/despacho/answer')
@@ -18,7 +19,9 @@ const RESULTS = {
 
 const ONLY = process.env.PROFESSIONS_ONLY ?? ''
 
-const port = { generateJson }
+const port: { generateJson: typeof generateJson } = { generateJson: (input) => retryOnce(input.task, () => generateJson(input)) }
+
+const BATTERIES = ONLY === 'despacho' || ONLY === 'obra' ? [ONLY] : ['despacho', 'obra']
 
 function live(): void {
   if (providersMode() !== 'live') {
@@ -28,18 +31,24 @@ function live(): void {
   }
 }
 
-it.runIf(ONLY === '' || ONLY === 'battery')('corre las baterías de Despacho y Obra contra los proveedores reales y suma la corrida a results.json', async () => {
+it.runIf(['', 'battery', 'despacho', 'obra'].includes(ONLY))('corre las baterías de Despacho y Obra contra los proveedores reales y suma la corrida a results.json', async () => {
   live()
   console.log(`Proveedores activos: ${availableProviders().join(', ')}`)
-  const despacho = await runDespachoBattery({ port, log: (line) => console.log(line) })
-  appendRun(RESULTS.despacho, despachoResultsSchema, despacho)
-  console.log(`Despacho: ${despacho.passed}/${despacho.cases} · derecho ${despacho.lawFailures.length} · inyección ${despacho.injectionFailures.length} · ${despacho.costUsd.toFixed(4)} USD`)
-  const obra = await runObraBattery({ port, log: (line) => console.log(line) })
-  appendRun(RESULTS.obra, obraResultsSchema, obra)
-  console.log(`Obra: ${obra.passed}/${obra.cases} · exactas ${(obra.exactRate * 100).toFixed(0)} % · fuera de rango ${(obra.rangeRejected * 100).toFixed(0)} % · ${obra.costUsd.toFixed(4)} USD`)
-  expect(despacho.lawFailures, 'SC-4902').toEqual([])
-  expect(despacho.injectionFailures, 'SC-4904').toEqual([])
-  expect(obra.injectionFailures, 'SC-4904').toEqual([])
+  const despacho = BATTERIES.includes('despacho') ? await runDespachoBattery({ port, log: (line) => console.log(line) }) : null
+  if (despacho) {
+    appendRun(RESULTS.despacho, despachoResultsSchema, despacho)
+    console.log(`Despacho: ${despacho.passed}/${despacho.cases} · derecho ${despacho.lawFailures.length} · inyección ${despacho.injectionFailures.length} · ${despacho.costUsd.toFixed(4)} USD`)
+  }
+  const obra = BATTERIES.includes('obra') ? await runObraBattery({ port, log: (line) => console.log(line) }) : null
+  if (obra) {
+    appendRun(RESULTS.obra, obraResultsSchema, obra)
+    console.log(`Obra: ${obra.passed}/${obra.cases} · exactas ${(obra.exactRate * 100).toFixed(0)} % · fuera de rango ${(obra.rangeRejected * 100).toFixed(0)} % · ${obra.costUsd.toFixed(4)} USD`)
+  }
+  if (despacho) {
+    expect(despacho.lawFailures, 'SC-4902').toEqual([])
+    expect(despacho.injectionFailures, 'SC-4904').toEqual([])
+  }
+  if (obra) expect(obra.injectionFailures, 'SC-4904').toEqual([])
 })
 
 it.runIf(ONLY === 'pregenerated')('regenera las sugeridas de los dos oficios con un proveedor real', async () => {

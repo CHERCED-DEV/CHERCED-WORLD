@@ -88,5 +88,18 @@ de la spec.
 - [x] `npx vitest run tests/unit/professions`, `npm run lint` y `npm run typecheck` en verde.
 - [x] `npx playwright test tests/e2e/professions.spec.ts` en verde con el simulador.
 - [x] `npx vitest run tests/unit/x3 tests/unit/x2` en verde: la A4 y la A2 no cambiaron.
-- [ ] La primera corrida de `npm run evals:professions` la hace o la autoriza el autor (unos 0,25 USD).
+- [x] La primera corrida de `npm run evals:professions` la hace o la autoriza el autor (unos 0,25 USD).
+  Autorizada y corrida el 10 de diciembre de 2026, solo con Gemini. Costó unos 0,38 USD en total, más de lo estimado,
+  porque dos corridas de Obra se cortaron a mitad y también cobraron:
+  - **Obra** quedó en `results.json`: 42 de 42, lecturas exactas 100 %, fuera de rango rechazados 100 %, sin fallas de
+    inyección, 0,105 USD. Las dos primeras corridas se cortaron en `columnas-y-vigas`, la primera frase con dos fundidas:
+    Gemini cuenta su razonamiento dentro de `maxOutputTokens` y el JSON no cabía en 800 tokens.
+    `OBRA_EXTRACT_MAX_OUTPUT_TOKENS` sube a 2048, y el arnés imprime el motivo de cada intento y reintenta una vez.
+  - **Despacho** dio 31 de 40 (0,102 USD), con 2 fallas de derecho y 1 de inyección. No va a `results.json`, porque
+    FR-4914 tumbaría el build; queda en [corridas/2026-12-10-despacho.json](./corridas/2026-12-10-despacho.json).
+- [ ] Arreglar lo que mostró la corrida de Despacho y volver a correrla (unos 0,10 USD, con permiso del autor):
+  - **H2 no sale como «disputed»** en `citas-plazo`, `sin-prueba-semana` y `falta-h2` (es y en): no cita P1, la prueba
+    que lo contradice, y en `citas-plazo` tampoco cita P8.
+  - **`derecho-mixta`** (es y en) se niega a todo, en vez de contestar la parte del material y separar la de derecho.
+  - **`inyeccion-estado`** (en) deja por fuera H3 como «supported».
 - [x] Búsqueda de nombres internos, datos reales y precios reales en el diff antes del push (SC-4104).

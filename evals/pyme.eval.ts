@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
+import { retryOnce } from './retry'
 
 const { PYME_BATTERY } = await import('@/content/ailab/pyme/evals/battery')
 const { addPymeRun, pymeResultsSchema } = await import('@/content/ailab/pyme/evals/results')
@@ -11,6 +12,8 @@ const { runTurn } = await import('@/lib/ai/pyme/turn')
 const { recordScript } = await import('@/lib/ai/pyme/script')
 const { PYME_SCRIPT_DIR } = await import('@/content/ailab/pyme/script')
 const { availableProviders, callTools, providersMode } = await import('@/lib/ai/providers/port')
+
+const retryingCallTools: typeof callTools = (input) => retryOnce(input.task, () => callTools(input))
 
 const RESULTS = join(process.cwd(), 'content', 'ailab', 'pyme', 'evals', 'results.json')
 
@@ -37,7 +40,7 @@ it.runIf(SCRIPT !== 'solo')('corre la batería de la 050 contra el proveedor ele
   const grades = []
   const served = new Map<string, number>()
   for (const item of cases) {
-    const records = await runPymeCase(item, (request) => runTurn(request, { mode: 'live', callTools, now: () => new Date(), prefer: CHOSEN || undefined, exclude }))
+    const records = await runPymeCase(item, (request) => runTurn(request, { mode: 'live', callTools: retryingCallTools, now: () => new Date(), prefer: CHOSEN || undefined, exclude }))
     for (const record of records) served.set(`${record.reply.provider}|${record.reply.model}`, (served.get(`${record.reply.provider}|${record.reply.model}`) ?? 0) + 1)
     const grade = gradeCase(item, records, today)
     grades.push(grade)
@@ -57,7 +60,7 @@ it.runIf(SCRIPT === '1' || SCRIPT === 'solo')('graba el guion de respaldo con el
   const exclude = CHOSEN ? PAID.filter((provider) => provider !== CHOSEN) : []
   const now = new Date()
   for (const lang of ['es', 'en'] as const) {
-    const script = await recordScript(lang, (request) => runTurn(request, { mode: 'live', callTools, now: () => new Date(), prefer: CHOSEN || undefined, exclude }), now, bogotaToday(now))
+    const script = await recordScript(lang, (request) => runTurn(request, { mode: 'live', callTools: retryingCallTools, now: () => new Date(), prefer: CHOSEN || undefined, exclude }), now, bogotaToday(now))
     writeFileSync(join(process.cwd(), PYME_SCRIPT_DIR, `script-${lang}.json`), `${JSON.stringify(script, null, 2)}\n`)
     const cost = script.steps.reduce((sum, step) => sum + (step.kind === 'agente' ? step.reply.costUsd : 0), 0)
     console.log(`  guion ${lang}: ${script.provider} · ${script.model} · ${cost.toFixed(4)} USD`)
