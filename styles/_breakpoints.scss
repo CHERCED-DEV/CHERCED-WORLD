@@ -25,3 +25,9 @@ $breakpoints: (
     @content;
   }
 }
+
+@mixin touch {
+  @media (pointer: coarse), (max-width: #{bp(md) - 0.02px}) {
+    @content;
+  }
+}

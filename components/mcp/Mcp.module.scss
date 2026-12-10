@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 $mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 
 .page {
@@ -320,6 +322,10 @@ $mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'Liberation Mo
   min-height: 36px;
   cursor: pointer;
 
+  @include bp.touch {
+    min-height: 44px;
+  }
+
   input {
     width: 18px;
     height: 18px;
@@ -390,6 +396,10 @@ $mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'Liberation Mo
     font-family: $mono;
     font-size: var(--cw-text-sm);
     resize: vertical;
+
+    @include bp.touch {
+      font-size: var(--cw-text-md);
+    }
   }
 }
 

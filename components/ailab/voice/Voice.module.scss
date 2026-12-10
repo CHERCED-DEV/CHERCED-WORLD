@@ -133,6 +133,14 @@
       flex: 1 1 100%;
     }
   }
+
+  > :is(button, a) {
+    @include bp.touch {
+      max-width: 100%;
+      white-space: normal;
+      text-wrap: balance;
+    }
+  }
 }
 
 .fileInput {
@@ -362,6 +370,10 @@
   &:focus-visible {
     @include layout.focus-ring;
   }
+
+  @include bp.touch {
+    font-size: var(--cw-text-md);
+  }
 }
 
 .textField {
@@ -388,6 +400,10 @@
 
   &:focus-visible {
     @include layout.focus-ring;
+  }
+
+  @include bp.touch {
+    font-size: var(--cw-text-md);
   }
 }
 

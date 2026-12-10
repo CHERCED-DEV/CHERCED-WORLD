@@ -247,3 +247,90 @@ píxel.
 | P-6006 | ¿El panel `/inbox` entra? | Sí, en local con el almacenamiento en memoria. Es solo del autor, así que se arregla lo mínimo |
 | P-6007 | ¿Los enlaces dentro de un párrafo deben medir 44 px? | No: la regla de 44 px es para botones, campos y casillas, como en la 006 (FR-652) |
 | P-6008 | ¿Dónde quedan las capturas? | En `capturas/`, recortadas al defecto y a DPR 1, para que pesen poco en el repo público |
+
+## Cómo quedó
+
+Rama `claude/responsive-060-8926e1`, en tres commits: la spec, la auditoría y los arreglos.
+
+**La regla compartida.** `styles/_breakpoints.scss` suma el mixin `bp.touch`. Usa la consulta
+`(pointer: coarse), (max-width: 767.98px)`, la misma que ya usaba el botón pequeño. Todos los arreglos de tamaño viven
+dentro de ella, así que un escritorio con ratón no ve ningún cambio.
+
+**Defecto por defecto**
+
+| ID | Arreglo | Dónde | Después |
+|---|---|---|---|
+| D-01, D-03, D-08, D-09 | Los botones de la fila parten su texto: `max-width: 100%`, `white-space: normal` y `text-wrap: balance`, solo en táctil. El botón compartido no cambia, porque también vive en filas que se desplazan de lado | `Match`, `Voice`, `Shot` y `Pixel.module.scss` | `a6-boton`, `v1-boton`, `a8-boton` y `p1-boton` |
+| D-02, D-04, D-05, D-06, D-12, D-13, D-18 | `font-size: var(--cw-text-md)` (16 px) en táctil | `Match`, `Voice`, `PymeStage`, `ArenaStage`, `CotejoStage`, `GatesStage`, `KbStage`, `Visor`, `Mcp` y `Editorial.module.scss` | `a6-campo`, `v2-campos`, `v4-campo`, `b1-campo` y `mcp-campo` |
+| D-06 | `enterKeyHint="send"` en el mensaje del cliente, y también en el campo de texto de Mini Cherced en vivo | `CustomerChat.tsx`, `AgentStage.tsx` | — |
+| D-07 | Las pestañas miden 44 px en táctil | `Write.module.scss` | `a7-pestanas` |
+| D-10 | Un `::after` agranda el área del enlace 12 px arriba y abajo, sin mover nada | `Agent.module.scss` | `v5-enlace`: el área mide 46 px |
+| D-11 | `dvh` en lugar de `vh`. Con `useKeyboardInset` y `sheetInset`, igual que las hojas, el panel lee el teclado y se apoya encima con `data-cw-keyboard`. Minimizar y cerrar quedan a 12 px, con un área de 44 px cada uno | `GlobalAgent.module.scss`, `GlobalAgent.tsx` | — |
+| D-13 | Las opciones de época miden 44 px en táctil | `Mcp.module.scss` | `mcp-campo` |
+| D-14 | El relleno táctil del consentimiento pasa de `bp.down(md)` a `bp.touch`, así que también aplica con el celular de lado, y la etiqueta mide al menos 44 px | `ConsentField.module.scss` | `contacto-consentimiento` |
+| D-15 | En táctil, el campo cubre toda su caja de 44 px, borde incluido (`align-self: stretch` y `margin-block: -1px`). La caja no cambia | `Brain.module.scss` | `terminal` |
+| D-16 | Las opciones de foto miden 44 px en táctil | `Dashboard.module.scss` | `foto` |
+| D-17 | La rejilla del ingreso local es `minmax(0, 1fr)` y su botón parte su texto, sin depender del orden del CSS | `Account.module.scss` | — |
+| D-19 | En táctil, la tabla se desplaza de lado dentro de su tarjeta | `admin.module.scss` | `gasto` |
+
+Las capturas de después están en `capturas/`, con el mismo nombre y `-despues`.
+
+**La auditoría de después.** Los mismos scripts corrieron sobre el build de producción de la rama, en los dos motores
+y los seis tamaños:
+- **AI Lab:** A3, A6, A7, B1, O1 y V1 a V5, y con el aviso de Gemini aceptado A7, A8, A9, P1 y V6. Cero desbordes, cero
+  campos de menos de 16 px y cero botones fuera de su tarjeta.
+- **Las demás pantallas:** cero defectos en contacto, comentarios, «Mi cuenta», la paleta, el asistente, el MCP, «Sobre
+  mí» y las siete pantallas del panel.
+- **Lo que el script sigue marcando:** el enlace de V5, porque mide la caja del texto (21 px) y no su área táctil, que
+  mide 46 px con `elementFromPoint`.
+
+**Escritorio.** 71 capturas a 1280×800 de los dos builds de producción: 63 son idénticas píxel a píxel. Las otras
+ocho no cambian por la 060:
+- **J1 y J2:** sus lienzos de juego cambian también entre dos corridas del mismo build.
+- **MCP, y K1 y O1 abiertas:** solo cambia el puerto del servidor en las URL de ejemplo (3203 contra 3202).
+- **La lista de personas del panel:** cambia la hora de la cuenta de prueba.
+- **A5, cerrada y abierta:** después de abrir y cerrar 15 tarjetas, el botón fijo del asistente cae a otra altura sobre
+  la tarjeta. Capturada sola en cada build, A5 es idéntica.
+
+Después de los últimos ajustes a la terminal y al consentimiento, contacto, comentarios, «Sobre mí» y el ingreso de «Mi
+cuenta» se capturaron otra vez con el build final, y siguen idénticos.
+
+Los dos builds se compilaron con webpack, cada uno desde su propio worktree. `next.config.ts` arma los `loadPaths` de
+Sass con `process.cwd()`. Si el build corre desde otro directorio, lee los `styles/` de ese directorio: un worktree
+compilado desde el checkout principal no encuentra `bp.touch`. Compilar los dos con el mismo bundler, además, deja el
+mismo orden de CSS.
+
+**Pruebas.**
+- `tests/e2e/responsive-formularios.spec.ts`, en `mobile-chromium` y en el proyecto nuevo `mobile-webkit` (iPhone 13),
+  que solo corre ese archivo. Cubre:
+  - trece tarjetas del AI Lab con campos o botones largos, cada una en su propia prueba, en español y en inglés;
+  - A6 con su ejemplo, el aviso de Gemini de A7, las pestañas de A7 y el área del enlace de V5;
+  - contacto en las dos lenguas, el MCP, «Mi cuenta», el diálogo de comentarios y la paleta.
+
+  Cada pantalla se mide en 360×800, 412×915 y 844×390: sin desborde, con los campos dentro del viewport y fuentes de
+  16 px o más. Corre con movimiento reducido, como la auditoría. Contra el build de producción de la rama pasan las
+  36 pruebas en cada motor: 5,2 minutos en WebKit y 2,2 en Chromium. Contra `next dev --webpack`, con
+  `E2E_PORT=3201 E2E_REUSE_SERVER=1`, también pasan las 36: 11 minutos en WebKit y 8 en Chromium.
+- `tests/unit/responsive/formularios.test.ts` compila los SCSS tocados y comprueba cada regla dentro de la consulta
+  táctil: 22 pruebas.
+- Las unitarias que importan los componentes tocados suman 52 archivos: pasan 521 pruebas, y 3 ya estaban omitidas.
+  Falla una, `cotejo/contract.test.ts`, que lee `node_modules/cotejo-core` desde el worktree. Ahí `node_modules` no
+  existe, y la prueba no toca nada de la 060.
+- `/es` y las páginas tocadas compilan en `next dev --webpack`, y el build de producción de la rama pasa, con
+  TypeScript limpio.
+
+**Lo que no se pudo reproducir sin un teléfono**
+- **El zoom de iOS:** WebKit de Playwright en Windows no lo hace. Se midió la causa, la fuente de 16 px, y la lista lo
+  confirma en el iPhone.
+- **El teclado virtual:** Playwright no tiene uno. Que Mini Cherced flotante suba con el teclado (D-11) se comprobó en
+  la prueba unitaria del SCSS. Usa el mismo mecanismo que ya tienen las hojas. Lo confirma V5-2 de la lista.
+- **Los formularios en vivo (D-12):** piden llaves y sesión, así que en local no se pintan. Se comprobó su regla en el
+  SCSS.
+- **Las voces de WebKit:** sin voces en Windows, las listas de V2 no se pintan en WebKit, así que ahí la e2e no le exige
+  campos a V2.
+- **La sensación con el dedo:** las áreas de 44 px se midieron. La lista dice si se tocan sin esfuerzo.
+
+**Preguntas abiertas.** Las ocho, de P-6001 a P-6008, quedan en su valor por defecto.
+
+**Para otra línea.** Los resúmenes plegables y los botones de fuentes de «Sobre mí» que miden menos de 44 px no son
+formularios. Quedan anotados en «Lo que se mira y no se toca».

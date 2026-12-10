@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 .stage {
   display: grid;
   gap: var(--cw-space-4);
@@ -23,6 +25,10 @@
   &[aria-selected='true'] {
     border-color: #25ed9e;
     background: rgb(37 237 158 / 0.12);
+  }
+
+  @include bp.touch {
+    min-height: 44px;
   }
 }
 

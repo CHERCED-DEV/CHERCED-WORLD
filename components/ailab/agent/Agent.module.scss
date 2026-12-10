@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 $green: #25ed9e;
 $ink: #000000;
 $paper: #f4f4f4;
@@ -987,4 +989,14 @@ $paper: #f4f4f4;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
+
+  @include bp.touch {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -12px 0;
+    }
+  }
 }

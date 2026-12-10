@@ -28,9 +28,13 @@ Abre `/es/ai-lab`.
    - V2-1: toca el texto y las dos listas, «Voz» y «Velocidad». La página no se acerca y las listas abren bien.
 3. **V4 «Navega hablando»:** toca «Probar» y después el campo de texto. La página no se acerca, y la tecla de enviar
    del teclado dice «Ir» o «Enviar».
-4. **B1 «Sé el dueño»:** toca «Probar» y escribe en el mensaje como cliente. La página no se acerca.
+4. **B1 «Sé el dueño»:** toca «Probar» y escribe en el mensaje como cliente. La página no se acerca, y la tecla de
+   enviar del teclado dice «Enviar».
 5. **A3 «Crea tu skill»:** toca «Probar», llena el nombre y baja hasta el final del formulario. Nada se sale.
 6. **V5 «Habla con mi portafolio»:** toca «Probar». El enlace «Llévalo contigo por el sitio» se toca sin esfuerzo.
+   - V5-1: tócalo. Mini Cherced queda flotando abajo. Sus botones de minimizar y cerrar se tocan sin tocar el otro.
+   - V5-2: solo si tienes sesión y la demo en vivo: toca el campo de texto de Mini Cherced. El panel sube con el
+     teclado y el campo queda a la vista.
 
 ## 2. AI Lab, en horizontal (1 minuto)
 
@@ -54,13 +58,21 @@ Abre un post del blog, baja hasta los comentarios y toca «Comentar».
 ## 5. Paleta y asistente (1 minuto)
 
 - P-1: abre la búsqueda (la lupa) y escribe «cotejo». La hoja sube con el teclado, la página no se acerca y la tecla de
-  enviar dice «Buscar».
-- P-2: abre el asistente y escribe una pregunta. Lo mismo.
+  enviar dice «Ir».
+- P-2: abre el asistente y escribe una pregunta. Lo mismo, y la tecla dice «Enviar».
 
-## 6. «Mi cuenta» y el panel (1 minuto, solo si tienes sesión)
+## 6. MCP y la terminal de «Sobre mí» (1 minuto)
 
-- M-1: en `/es/account`, los campos de tu perfil no acercan la página.
+- T-1: en `/es/mcp`, toca el campo de los argumentos. La página no se acerca. Las opciones de época se tocan sin
+  esfuerzo.
+- T-2: en `/es/aboutMe`, con el teléfono de lado, toca la terminal en cualquier punto de su caja. Sale el teclado y la
+  página no se acerca.
+
+## 7. «Mi cuenta» y el panel (1 minuto, solo si tienes sesión)
+
+- M-1: en `/es/account`, los campos de tu perfil no acercan la página, y las opciones de la foto se tocan sin esfuerzo.
 - M-2: en `/es/inbox`, escribe una respuesta a un mensaje. El campo no acerca la página y los botones caben.
+- M-3: en `/es/inbox/blog`, toca el cuerpo de un borrador. La página no se acerca.
 
 ## Lo que mandas
 
@@ -71,7 +83,9 @@ Abre un post del blog, baja hasta los comentarios y toca «Comentar».
 | H-1, H-2 | | |
 | C-1 a C-3 | | |
 | B-1, B-2 | | |
+| V5-1, V5-2 | | |
 | P-1, P-2 | | |
-| M-1, M-2 | | |
+| T-1, T-2 | | |
+| M-1 a M-3 | | |
 
 Marca cada casilla con ✓ o con el nombre de la captura que muestra la falla.

@@ -9,7 +9,7 @@
 .live { display: inline-flex; align-items: center; gap: 0.35em; color: var(--cw-fg); font-weight: 700; &::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--cw-graphic-accent); box-shadow: 0 0 8px var(--cw-graphic-glow); } }
 .editor { display: grid; gap: var(--cw-space-4); }
 .field { display: grid; gap: var(--cw-space-2); min-width: 0; font-weight: 600; input, textarea, select { width: 100%; min-width: 0; padding: var(--cw-space-3); border: 1px solid var(--cw-glass-border); border-radius: var(--cw-radius-sm); background: var(--cw-bg); color: var(--cw-fg); font: inherit; min-height: 44px; } textarea { resize: vertical; line-height: 1.65; } }
-.field .body { min-height: clamp(18rem, 55svh, 34rem); font-family: ui-monospace, monospace; font-size: var(--cw-text-sm); font-weight: 400; line-height: 1.7; }
+.field .body { min-height: clamp(18rem, 55svh, 34rem); font-family: ui-monospace, monospace; font-size: var(--cw-text-sm); font-weight: 400; line-height: 1.7; @include bp.touch { font-size: var(--cw-text-md); } }
 .metadata { display: grid; gap: var(--cw-space-4); @include bp.up(md) { grid-template-columns: 12rem minmax(0, 1fr); } }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cw-space-3); button { max-width: 100%; white-space: normal; } }
 .note { color: var(--cw-fg-muted); line-height: 1.6; font-size: var(--cw-text-sm); overflow-wrap: anywhere; }

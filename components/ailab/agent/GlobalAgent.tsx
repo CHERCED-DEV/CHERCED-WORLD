@@ -1,7 +1,9 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { KEYBOARD_ATTRIBUTE, KEYBOARD_INSET_VAR, sheetInset } from '@/components/experience/sheet-keyboard'
+import { useKeyboardInset } from '@/lib/fx/viewport'
 import type { Locale } from '@/lib/i18n/config'
 import styles from './GlobalAgent.module.scss'
 import { OPEN_MINI_CHERCED, type AgentRequest } from './open-global'
@@ -18,6 +20,7 @@ export function GlobalAgent({ lang }: { lang: Locale }) {
   const [minimized, setMinimized] = useState(false)
   const [request, setRequest] = useState<AgentRequest | null>(null)
   const panelRef = useRef<HTMLElement>(null)
+  const keyboard = sheetInset(useKeyboardInset())
   const copy = COPY[lang]
 
   useEffect(() => {
@@ -51,6 +54,8 @@ export function GlobalAgent({ lang }: { lang: Locale }) {
         className={styles.panel}
         hidden={minimized}
         aria-label={copy.title}
+        style={keyboard > 0 ? ({ [KEYBOARD_INSET_VAR]: `${keyboard}px` } as CSSProperties) : undefined}
+        {...(keyboard > 0 ? { [KEYBOARD_ATTRIBUTE]: 'open' } : {})}
         data-cw-global-agent=""
       >
         <header className={styles.head}>

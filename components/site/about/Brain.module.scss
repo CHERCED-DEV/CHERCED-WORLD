@@ -841,6 +841,11 @@ $compact-map: 30rem;
   caret-color: $green;
   font: 500 1rem / 1.4 $mono;
 
+  @include bp.touch {
+    align-self: stretch;
+    margin-block: -1px;
+  }
+
   &:focus {
     outline: none;
   }

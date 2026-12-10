@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 @use 'layout';
 
 .lab,
@@ -237,6 +238,10 @@
 
   &:focus-visible {
     @include layout.focus-ring;
+  }
+
+  @include bp.touch {
+    font-size: var(--cw-text-md);
   }
 }
 

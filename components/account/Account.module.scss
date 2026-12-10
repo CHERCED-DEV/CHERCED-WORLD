@@ -68,10 +68,15 @@
 
 .local {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--cw-space-3);
   padding: var(--cw-space-4);
   border: 1px dashed var(--cw-glass-border);
   border-radius: var(--cw-radius-sm);
+
+  .google {
+    white-space: normal;
+  }
 }
 
 .localTitle {

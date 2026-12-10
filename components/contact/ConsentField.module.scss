@@ -20,8 +20,9 @@
   }
 }
 
-@include bp.down(md) {
+@include bp.touch {
   .consent > .field label {
+    min-height: 44px;
     padding-block: 10px;
   }
 

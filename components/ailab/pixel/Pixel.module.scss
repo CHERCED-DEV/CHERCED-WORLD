@@ -1,4 +1,5 @@
 @use 'layout';
+@use 'breakpoints' as bp;
 
 .stage {
   display: grid;
@@ -35,6 +36,14 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--cw-space-2);
+
+  > :is(button, a) {
+    @include bp.touch {
+      max-width: 100%;
+      white-space: normal;
+      text-wrap: balance;
+    }
+  }
 }
 
 .photo {

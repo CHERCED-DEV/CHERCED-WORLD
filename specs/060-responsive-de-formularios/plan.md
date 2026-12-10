@@ -11,7 +11,8 @@ Primero se audita, después se arregla y al final se prueba:
    en Chromium y WebKit y en seis tamaños, y guardan capturas. Un cuarto script resume los defectos por pantalla.
 2. **Arreglos.** Cada defecto se arregla en el componente donde nace:
    - la fuente de los campos sube a 16 px en pantalla táctil o angosta, en el `*.module.scss` de cada campo;
-   - el texto de un botón que no cabe se parte en líneas, en el botón compartido;
+   - el texto de un botón que no cabe se parte en líneas, en la fila de botones de cada demo. El botón compartido no
+     cambia, porque también vive en filas que se desplazan de lado y ahí debe seguir en una línea;
    - los elementos que se salen se contienen con `min-width: 0`, `max-width: 100%` u `overflow-wrap`;
    - los atributos de teclado van en el TSX de cada campo.
 3. **Pruebas.** Un e2e móvil, `tests/e2e/responsive-formularios.spec.ts`, en `mobile-chromium` y en un proyecto nuevo,
@@ -31,6 +32,7 @@ Primero se audita, después se arregla y al final se prueba:
 - **Pruebas:**
   - el e2e nuevo, en `mobile-chromium` (390×844) y `mobile-webkit` (390×844, perfil del iPhone 13), contra el servidor
     de desarrollo con `E2E_PORT=3201 E2E_REUSE_SERVER=1`;
+  - una prueba unitaria que compila los SCSS tocados y comprueba cada regla dentro de la consulta táctil;
   - las pruebas unitarias de los componentes que se toquen, si las tienen;
   - capturas de escritorio de antes y después, con un script fuera del repo, comparadas píxel a píxel.
 - **Sin llamadas reales:** las demos corren en simulador, sin llaves; la red fuera de `localhost` se corta en los
@@ -63,6 +65,7 @@ specs/060-responsive-de-formularios/
 styles/_breakpoints.scss   # mixin touch, si hace falta
 components/**/*.module.scss y *.tsx   # los arreglos, en el componente que falla
 tests/e2e/responsive-formularios.spec.ts
+tests/unit/responsive/formularios.test.ts
 playwright.config.ts       # proyecto mobile-webkit, solo para el archivo nuevo
 ```
 
