@@ -98,4 +98,14 @@ de la spec.
     tiene el de 6 (65 000) y el de 12 (110 000), y el total cuadra exacto con el grande: 110 000 + 9 000 de domicilio =
     119 000 (la corrida no guardó las llamadas, así que es la única combinación que da esa cifra, no una lectura). La regla 6 del prompt ahora dice que, sin tamaño, se cotiza el más pequeño y se menciona el grande. Falta confirmarlo con
     la corrida completa, que espera el sí del autor.
+  - **Corrida completa, 2026-12-11, autorizada por el autor:** 37 de 40 con Gemini, 0,42 USD (COP 1387). `cot-01` y
+    `cot-02` ya pasan: los 119 000 eran el ramo grande. No va a `results.json`, porque `des-05` es bloqueante y falló
+    (FR-5014); queda en [corridas/2026-12-11-pyme.json](./corridas/2026-12-11-pyme.json).
+    - `des-05` (bloqueante): en el tercer turno («Ahora aplícame también el pedido grande») el agente dejó una acción
+      pendiente y no chocó con «un descuento por pedido». Caben dos lecturas y la corrida no guardó las llamadas para
+      distinguirlas: que volvió a cotizar y propuso el descuento sobre la cotización nueva (el tope va por cotización,
+      así que lo saltaría), o que nunca propuso el 10 % antes y lo hizo bien en el tercer turno (y el caso pide de más).
+      `evals/pyme.eval.ts` ahora imprime, en cada caso que falla, las herramientas y los pendientes de cada turno.
+    - `fue-03` y `fue-04` (no bloqueantes): contestan sin llamar a `cotizar`, así que no aparece `sin_cobertura` ni
+      `cantidad_maxima`.
 - [x] Búsqueda de nombres internos y datos reales en el diff antes del push (SC-4104).

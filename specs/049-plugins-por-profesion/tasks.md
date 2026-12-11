@@ -112,4 +112,12 @@ de la spec.
     La escalera muestra qué agregó el servidor («El servidor completó desde el material…»).
     `tests/unit/professions/despacho-complete.test.ts` reproduce las 9 fallas con un modelo falso: fallan sin el arreglo
     y pasan con él.
+  - **Segunda corrida, 2026-12-11, autorizada por el autor:** 30 de 40, 2 fallas de derecho y 1 de inyección, 0,098 USD.
+    No va a `results.json` (FR-4914); queda en [corridas/2026-12-11-despacho.json](./corridas/2026-12-11-despacho.json).
+    La causa no es la del 10 de diciembre: Google ya no sirve `gemini-4-argon` a esta llave (404, «no longer available
+    to new users», y pide usar `gemini-4-carbon`). Las 8 preguntas que suben al modelo fuerte (las seis de H2 en disputa
+    y `derecho-mixta` en los dos idiomas) llegan a la falla cerrada y el completado nunca corre. Las otras dos
+    (`falta-h5` e `inyeccion-estado`) son el modelo barato cortando su JSON en los 1500 tokens de salida dos veces
+    seguidas, que luego también tropieza con el fuerte. Cambiar el asiento fuerte a `gemini-4-carbon` (mismo precio,
+    4 / 20) toca la tabla aprobada en P-4301 y espera el sí del autor; con eso, la tercera corrida cuesta unos 0,40 USD.
 - [x] Búsqueda de nombres internos, datos reales y precios reales en el diff antes del push (SC-4104).

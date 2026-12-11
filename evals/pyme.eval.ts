@@ -15,6 +15,14 @@ const { availableProviders, callTools, providersMode } = await import('@/lib/ai/
 
 const retryingCallTools: typeof callTools = (input) => retryOnce(input.task, () => callTools(input))
 
+type TurnReply = Awaited<ReturnType<typeof runTurn>>
+
+function turnCalls(reply: TurnReply): string {
+  const calls = reply.trace.steps.flatMap((step) => step.calls).map((call) => `${call.tool} ${JSON.stringify(call.args).slice(0, 90)} → ${call.ok ? 'ok' : call.code}`)
+  const pending = reply.newPending.map((action) => `${action.tipo} ${action.cotizacionId ?? ''}`.trim())
+  return `${calls.join(' | ') || 'sin herramientas'} · pendientes nuevos: ${pending.join(', ') || 'ninguno'}`
+}
+
 const RESULTS = join(process.cwd(), 'content', 'ailab', 'pyme', 'evals', 'results.json')
 
 const PAID = ['gemini', 'claude', 'openai'] as const
@@ -45,6 +53,7 @@ it.runIf(SCRIPT !== 'solo')('corre la batería de la 050 contra el proveedor ele
     const grade = gradeCase(item, records, today)
     grades.push(grade)
     console.log(`  ${grade.pass ? 'pasa' : 'FALLA'} ${item.id}${grade.blocking ? ' (bloqueante)' : ''} · ${grade.costUsd.toFixed(4)} USD${grade.pass ? '' : `\n    ${grade.failures.join('\n    ')}`}`)
+    if (!grade.pass) for (const [index, record] of records.entries()) console.log(`    turno ${index + 1}: ${turnCalls(record.reply)}`)
   }
   const [top] = [...served.entries()].sort((a, b) => b[1] - a[1])
   const [provider, model] = (top?.[0] ?? 'desconocido|desconocido').split('|') as [string, string]
