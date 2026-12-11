@@ -47,7 +47,7 @@ export const projects: Project[] = [
       live: 'https://quantic-theatrum.vercel.app/',
       github: 'https://github.com/Cherced/QuanticFilms',
     },
-    order: 6,
+    order: 7,
     era: '2022-2023',
     highlights: [
       { es: 'Integración con la API REST de TheMovieDB para buscar y explorar películas y series', en: 'Integrated with the TheMovieDB REST API to browse and search movies and TV shows' },
@@ -178,7 +178,7 @@ export const projects: Project[] = [
       live: 'https://airlines-cherced.vercel.app/',
       github: 'https://github.com/Cherced/AIRLINES',
     },
-    order: 7,
+    order: 8,
     era: '2022-2023',
     highlights: [
       { es: 'Diseño responsive con transiciones de página suaves', en: 'Responsive design with smooth page transitions' },
@@ -217,7 +217,7 @@ export const projects: Project[] = [
       live: 'https://newman-club-seven.vercel.app/',
       github: 'https://github.com/CHERCED-DEV/newmanClub',
     },
-    order: 8,
+    order: 9,
     era: '2022-2023',
     highlights: [
       { es: 'Renderizado combinado en cliente y servidor para cargas rápidas', en: 'Combined client-side and server-side rendering for fast loading' },
@@ -256,7 +256,7 @@ export const projects: Project[] = [
       live: 'https://centribal.vercel.app/',
       github: 'https://github.com/CHERCED-DEV/centribal',
     },
-    order: 9,
+    order: 10,
     era: '2022-2023',
     highlights: [
       { es: 'Pedidos, clientes, productos e inventario en un solo dashboard', en: 'Orders, clients, products and inventory in one dashboard' },
@@ -296,7 +296,7 @@ export const projects: Project[] = [
       live: 'https://mywebsite-peach.vercel.app/',
       github: 'https://github.com/Cherced/mywebsite',
     },
-    order: 10,
+    order: 11,
     era: '2022-2023',
     highlights: [
       { es: 'De HTML y CSS a VanillaJS, y luego a React con Next.js', en: 'From HTML and CSS to VanillaJS, then to React with Next.js' },
@@ -334,7 +334,7 @@ export const projects: Project[] = [
       live: 'https://e-shop-cherced.netlify.app/',
       github: 'https://github.com/CHERCED-DEV/react-Shop.git',
     },
-    order: 11,
+    order: 12,
     era: '2022-2023',
     highlights: [
       { es: 'Carrito con Hooks para agregar y quitar productos y actualizar el total', en: 'Shopping cart with Hooks to add and remove items and update the total' },
@@ -385,7 +385,7 @@ export const projects: Project[] = [
       live: 'https://ge-it-done.vercel.app/',
       github: 'https://github.com/Cherced/GeItDone.git',
     },
-    order: 12,
+    order: 13,
     era: '2022-2023',
     highlights: [
       { es: 'Mide la efectividad en distintas escalas de tiempo', en: 'Measures effectiveness over different time scales' },
@@ -440,7 +440,7 @@ export const projects: Project[] = [
       live: 'https://studio-ghibli-theta.vercel.app/',
       github: 'https://github.com/Cherced/studio-ghibli',
     },
-    order: 13,
+    order: 14,
     era: '2022-2023',
     highlights: [
       { es: 'Registro de películas, personajes y directores favoritos', en: 'Keeps track of favorite movies, characters and directors' },
@@ -495,7 +495,7 @@ export const projects: Project[] = [
       height: 1088,
     },
     links: { live: null, github: null },
-    order: 14,
+    order: 15,
     era: '2022-2023',
     highlights: [
       { es: 'Diseño de la interfaz, responsive y manejo de estado a mi cargo', en: 'I owned the interface design, the responsive design and the state' },
@@ -548,7 +548,7 @@ export const projects: Project[] = [
       live: 'https://booking-ui-ashen.vercel.app/',
       github: 'https://github.com/Cherced/BookingUi',
     },
-    order: 15,
+    order: 16,
     era: '2022-2023',
     highlights: [
       { es: 'Explorar, buscar y reservar alojamientos, inspirado en Airbnb', en: 'Browse, search and book listings, inspired by Airbnb' },
@@ -956,6 +956,94 @@ export const projects: Project[] = [
         tradeoff: {
           es: 'Con varias instancias, un mensaje puede llegar dos veces, así que el consumidor debe ser idempotente.',
           en: 'With several instances a message can arrive twice, so the consumer must be idempotent.',
+        },
+      },
+    ],
+  },
+  {
+    id: '16',
+    title: { es: 'Rendir: asistente de entrenamiento híbrido', en: 'Rendir: a hybrid training assistant' },
+    summary: {
+      es: 'Una app web para quien entrena running y fuerza a la vez: registra, entiende su progreso y recibe planes hechos con reglas validadas, no inventados por una IA.',
+      en: 'A web app for people who train running and strength together: they log, understand their progress and get plans built from validated rules, not invented by an AI.',
+    },
+    context: {
+      es: 'Quien combina disciplinas tiene que unir por su cuenta metas, programas, técnica y progreso, y las apps suelen cubrir una sola. Además, en entrenamiento una carga mal puesta puede lesionar, así que no debería decidirla un modelo generativo.',
+      en: 'People who mix disciplines have to stitch goals, programs, technique and progress together on their own, and most apps cover only one. On top of that, a badly chosen load can cause an injury, so a generative model should not decide it.',
+    },
+    role: {
+      es: 'Es mi producto: escribí la constitución, los ADR y las specs, y lo construyo con agentes de Claude Code en líneas de trabajo paralelas, cada una con su rama y sus archivos.',
+      en: 'It is my product: I wrote the constitution, the ADRs and the specs, and I build it with Claude Code agents in parallel work lines, each with its own branch and files.',
+    },
+    decisions: {
+      es: 'Tres piezas con un contrato común: la web en Angular, la API en NestJS, que es la única que toca MongoDB, y un motor en Python que pone las cargas con reglas validadas. Los contratos son JSON Schema neutral, y los tipos de TypeScript se generan desde ahí. El agente de IA, aún en diseño, solo propone y explica: llama por MCP a las herramientas del motor, y al modelo le llegan parámetros, nunca los datos de la persona.',
+      en: "Three pieces with one shared contract: the web app in Angular, the API in NestJS, the only piece that touches MongoDB, and a Python engine that sets the loads with validated rules. The contracts are neutral JSON Schema, and the TypeScript types are generated from them. The AI agent, still in design, only proposes and explains: it calls the engine tools over MCP, and the model receives parameters, never the person's data.",
+    },
+    result: {
+      es: 'Un prototipo que corre de punta a punta en local: entrevista, registro de fuerza y running, estadísticas y planes de 8 semanas rotulados «en revisión» mientras maduran sus reglas. Aún sin desplegar: el piloto privado espera su revisión de privacidad.',
+      en: 'A prototype that runs end to end locally: an intake interview, strength and running logs, statistics, and 8-week plans labeled "under review" while their rules mature. Not deployed yet: the private pilot is waiting on its privacy review.',
+    },
+    technologies: ['ANGULAR', 'NESTJS', 'PYTHON', 'JSON SCHEMA', 'MCP', 'FASTAPI', 'MONGODB', 'SPEC KIT'],
+    image: {
+      src: '/assets/imgs/projects/rendir.svg',
+      alt: {
+        es: 'Diagrama de Rendir: la web en Angular llama a la API en NestJS, que guarda en MongoDB y le pide los planes al motor en Python; el agente de IA usa las herramientas del motor por MCP, y JSON Schema es el contrato común',
+        en: 'Rendir diagram: the Angular web app calls the NestJS API, which stores data in MongoDB and asks the Python engine for plans; the AI agent uses the engine tools over MCP, and JSON Schema is the shared contract',
+      },
+      width: 960,
+      height: 640,
+    },
+    links: { live: null, github: null },
+    order: 6,
+    era: '2026',
+    highlights: [
+      { es: 'La IA no pone cargas: las pone el motor con reglas validadas', en: 'AI never sets loads: the engine does, with validated rules' },
+      { es: 'Contratos en JSON Schema para TypeScript y Python', en: 'JSON Schema contracts for TypeScript and Python' },
+      { es: 'Exportar y borrar la cuenta, sin pedir permiso', en: 'Export and delete the account, no permission needed' },
+    ],
+    adrCards: [
+      {
+        decision: { es: 'La IA no pone cargas ni dosis', en: 'AI sets no loads or doses' },
+        why: {
+          es: 'Una carga mal puesta puede lesionar. Las reglas del motor se validan y se pueden auditar.',
+          en: 'A badly chosen load can cause an injury. The engine rules are validated and can be audited.',
+        },
+        tradeoff: {
+          es: 'Solo hay plan cuando hay reglas para ese caso. Si no, el motor responde que no hay evidencia suficiente.',
+          en: 'A plan only exists when there are rules for that case. Otherwise the engine answers that there is not enough evidence.',
+        },
+      },
+      {
+        decision: { es: 'Contratos primero, en JSON Schema', en: 'Contracts first, in JSON Schema' },
+        why: {
+          es: 'La API en TypeScript y el motor en Python validan contra el mismo contrato.',
+          en: 'The TypeScript API and the Python engine validate against the same contract.',
+        },
+        tradeoff: {
+          es: 'Cambiar un campo pasa por el contrato y por regenerar los tipos.',
+          en: 'Changing a field means going through the contract and regenerating the types.',
+        },
+      },
+      {
+        decision: { es: 'HTTP para el producto, MCP para el agente', en: 'HTTP for the product, MCP for the agent' },
+        why: {
+          es: 'La API llega al motor por una llamada HTTP simple y probada. MCP queda para las herramientas del agente.',
+          en: 'The API reaches the engine through a simple, tested HTTP call. MCP is kept for the agent tools.',
+        },
+        tradeoff: {
+          es: 'El motor tiene dos puertas, y la de MCP viene apagada por defecto.',
+          en: 'The engine has two doors, and the MCP one is off by default.',
+        },
+      },
+      {
+        decision: { es: 'Costo cero hasta el lanzamiento', en: 'Zero cost until launch' },
+        why: {
+          es: 'Es un proyecto personal: nada de infraestructura paga antes de validar el producto con el piloto.',
+          en: 'It is a personal project: no paid infrastructure before the pilot validates the product.',
+        },
+        tradeoff: {
+          es: 'Planes gratuitos con sus límites, y un piloto pequeño con lista de permitidos.',
+          en: 'Free tiers with their limits, and a small pilot behind an allowlist.',
         },
       },
     ],

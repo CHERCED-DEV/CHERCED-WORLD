@@ -38,7 +38,7 @@ describe('plantilla OG (R-403, FR-471)', () => {
     expect(ogSection('es', 'services')).toMatchObject({ title: 'Servicios', line: 'Tu oficio, con un equipo de agentes a la medida' })
     expect(ogSection('en', 'services')).toMatchObject({ title: 'Services', line: 'Your craft, with a tailor-made team of agents' })
     expect(ogSection('es', 'portfolio')).toMatchObject({ title: 'Portafolio', line: `${projects.length} casos de estudio` })
-    expect(ogSection('en', 'portfolio')).toMatchObject({ title: 'Portfolio', line: '15 case studies' })
+    expect(ogSection('en', 'portfolio')).toMatchObject({ title: 'Portfolio', line: '16 case studies' })
     expect(ogSection('es', 'contact')).toMatchObject({ title: 'Contacto', line: 'Armenia, Colombia · UTC−5 · Te respondo en menos de 48 h' })
     expect(ogSection('en', 'contact')).toMatchObject({ title: 'Contact', line: 'Armenia, Colombia · UTC−5 · I reply within 48 h' })
     expect(ogSection('en', 'now')).toMatchObject({ title: 'Now' })

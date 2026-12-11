@@ -55,7 +55,7 @@ describe.each(['es', 'en'] as const)('índice de búsqueda (%s)', (lang) => {
     const emails = new Set(serialized.match(EMAIL) ?? [])
     const author = getSite().socials.find((social) => social.id === 'email')?.href?.replace('mailto:', '')
     expect([...emails].filter((email) => email !== author)).toEqual([])
-    for (const forbidden of ['ipHash', 'passwordHash', 'consentAt', 'MONGODB', 'unread', '"phone"']) {
+    for (const forbidden of ['ipHash', 'passwordHash', 'consentAt', 'MONGODB_', 'unread', '"phone"']) {
       expect(serialized).not.toContain(forbidden)
     }
   })

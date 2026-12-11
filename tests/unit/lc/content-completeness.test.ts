@@ -32,8 +32,8 @@ const content = await import('@/lib/content')
 const LOCALES: Locale[] = ['es', 'en']
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public')
 const POST_IDS = ['post1', 'post2', 'post3', 'post4', 'post5', 'post6', 'post7']
-const PROJECT_IDS = ['12', '13', '2', '14', '15', '1', '3', '4', '5', '6', '7', '8', '9', '10', '11']
-const PROJECTS_WITHOUT_LINKS = ['10', '14', '15']
+const PROJECT_IDS = ['12', '13', '2', '14', '15', '16', '1', '3', '4', '5', '6', '7', '8', '9', '10', '11']
+const PROJECTS_WITHOUT_LINKS = ['10', '14', '15', '16']
 const SYNERGOS_REPOS = ['Synergos.CMS', 'Synergos.UI', 'Synergos.Fabrica']
 const REGISTRY_TEXT = readFileSync(path.join(POSTS_DIR, 'registry.ts'), 'utf8')
 

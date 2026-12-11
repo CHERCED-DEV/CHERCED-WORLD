@@ -22,6 +22,7 @@ const ORDER: Array<[string, string]> = [
   ['2', '2024-2026'],
   ['14', '2026'],
   ['15', '2026'],
+  ['16', '2026'],
   ['1', '2022-2023'],
   ['3', '2022-2023'],
   ['4', '2022-2023'],
@@ -42,16 +43,16 @@ function filled(value: Localized | undefined, at: string) {
   for (const lang of ['es', 'en'] as const) expect(value![lang].trim(), `${at}.${lang}`).not.toBe('')
 }
 
-const WITH_CARDS = ['2', '13', '14', '15']
+const WITH_CARDS = ['2', '13', '14', '15', '16']
 
-describe('portafolio: 15 casos, orden y época (FR-405, FR-443, E-04)', () => {
+describe('portafolio: 16 casos, orden y época (FR-405, FR-443, E-04, FR-6106)', () => {
   it('sigue el orden de contenido.md §4 con su época', () => {
     expect(sorted.map((project) => [project.id, project.era])).toEqual(ORDER)
     expect(sorted.map((project) => project.order)).toEqual(ORDER.map((_, index) => index + 1))
     for (const project of projects) expect(PROJECT_ERAS, project.id).toContain(project.era)
   })
 
-  it('Synergos trae tarjetas ADR, diagrama y repos; los casos 2, 13, 14 y 15 solo tarjetas (P-408)', () => {
+  it('Synergos trae tarjetas ADR, diagrama y repos; los casos 2, 13, 14, 15 y 16 solo tarjetas (P-408)', () => {
     const synergos = projects.find((project) => project.id === '12')!
     expect(synergos.adrCards).toHaveLength(4)
     for (const card of synergos.adrCards ?? []) {
@@ -89,7 +90,7 @@ describe('portafolio: 15 casos, orden y época (FR-405, FR-443, E-04)', () => {
   })
 
   it('los diagramas nuevos son SVG propios de 960 × 640, accesibles y sin recursos externos (T407)', () => {
-    for (const id of ['13', '14', '15']) {
+    for (const id of ['13', '14', '15', '16']) {
       const project = projects.find((item) => item.id === id)!
       expect(project.image.src).toMatch(/^\/assets\/imgs\/projects\/[a-z-]+\.svg$/)
       expect([project.image.width, project.image.height]).toEqual([960, 640])
@@ -213,6 +214,7 @@ describe('terminal (E-10)', () => {
       'cherced-world-2026/',
       'legal-workspace/',
       'event-bridge/',
+      'rendir/',
       'quantic-theatrum/',
       'airline/',
       'newman-club/',
@@ -268,7 +270,7 @@ describe('perfil, correo y sitemap', () => {
     expect(publicEmail()).toBe('chernandezcediel@gmail.com')
   })
 
-  it('el sitemap suma /now y los 15 casos en ambos idiomas (FR-472)', async () => {
+  it('el sitemap suma /now y los 16 casos en ambos idiomas (FR-472)', async () => {
     const { default: sitemap } = await import('@/app/sitemap')
     const urls = (await sitemap()).map((entry) => new URL(entry.url).pathname)
     for (const lang of ['es', 'en']) {

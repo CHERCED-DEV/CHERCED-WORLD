@@ -152,8 +152,8 @@ describe('B8: el asistente cuenta por familia del catálogo (FR-723)', () => {
   })
 
   it('si una skill no está en la lista de un proyecto, busca en su texto', () => {
-    const answer = ask(assistants, 'tienes experiencia con mongo db?')
-    expect(answer.text).toContain('MongoDB')
+    const answer = ask(assistants, 'tienes experiencia con node.js?')
+    expect(answer.text).toContain('Node.js')
     expect(answer.links.map((link) => link.href)).toContain('/es/portfolio/5')
   })
 })

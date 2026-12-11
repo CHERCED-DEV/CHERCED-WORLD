@@ -46,6 +46,7 @@ export const projectSlugs: Record<string, string> = {
   '2': 'cherced-world-2026',
   '14': 'legal-workspace',
   '15': 'event-bridge',
+  '16': 'rendir',
   '1': 'quantic-theatrum',
   '3': 'airline',
   '4': 'newman-club',
