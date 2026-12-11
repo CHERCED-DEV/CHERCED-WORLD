@@ -64,7 +64,7 @@ async function slideIds(page: Page): Promise<string[]> {
   return page.locator('[data-cw-slide]').evaluateAll((slides) => slides.map((slide) => (slide as HTMLElement).dataset.cwSlide ?? ''))
 }
 
-test.describe('portafolio: 15 casos, orden y época (FR-405)', () => {
+test.describe('portafolio: 16 casos, orden y época (FR-405)', () => {
   for (const lang of ['es', 'en'] as const) {
     test(`${lang}: las tarjetas siguen el orden de §4 y cada una dice su época`, async ({ page }) => {
       await skipIntro(page)
@@ -78,7 +78,7 @@ test.describe('portafolio: 15 casos, orden y época (FR-405)', () => {
     })
   }
 
-  test('sin JS se ven las 15 tarjetas con su época y sin el filtro', async ({ page }, testInfo) => {
+  test('sin JS se ven las 16 tarjetas con su época y sin el filtro', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'no-js', 'solo sin JS')
     await page.goto('/es/portfolio')
     await expect(page.locator('[data-cw-slide]')).toHaveCount(projects.length)

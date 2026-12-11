@@ -114,7 +114,7 @@ describe('carrusel con asomo (T841)', () => {
       labels: await explorerLabels('es'),
     }
     const html = renderToStaticMarkup(createElement(PortfolioView, props))
-    expect(html).toMatch(/data-cw-filters=""[\s\S]*data-cw-era-group=""[\s\S]*data-cw-filter=""[\s\S]*data-cw-filter-count=""[^>]*>Mostrando los 15 proyectos</)
+    expect(html).toMatch(/data-cw-filters=""[\s\S]*data-cw-era-group=""[\s\S]*data-cw-filter=""[\s\S]*data-cw-filter-count=""[^>]*>Mostrando los 16 proyectos</)
     const dots = html.match(/<ol[^>]*data-cw-carousel-dots=""[^>]*>([\s\S]*?)<\/ol>/)
     expect(dots?.[0]).toContain('aria-hidden="true"')
     expect(dots?.[1].match(/<li\b/g)).toHaveLength(projects.length)

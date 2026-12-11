@@ -12,4 +12,8 @@
     y la tarjeta OG). El catálogo de tecnologías suma NestJS, JSON Schema y FastAPI. La prueba de privacidad del índice
     ahora busca `MONGODB_` (el nombre de las variables de entorno) en vez de `MONGODB`, porque MongoDB pasa a ser una
     tecnología pública del caso. La prueba de «busca en el texto» del asistente pregunta por Node.js en vez de MongoDB.
+  - Nota: el primer build de Vercel (21d661b) falló. Seis pruebas unitarias más fijaban la cifra de 15 casos o las
+    tarjetas de los casos 2, 13, 14 y 15, y el explorador del stack no tenía capa para NestJS, FastAPI, MongoDB y
+    JSON Schema. La prueba de privacidad de las herramientas del MCP también pasa a buscar `MONGODB_`. Las e2e del sitemap
+    (32 URL) y del portafolio también cuentan 16, aunque no se corrieron.
 - [ ] T6105 Vista previa: `/es/portfolio/16` y `/en/portfolio/16` renderizados en el servidor — cubre: SC-6101

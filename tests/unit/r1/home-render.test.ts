@@ -128,7 +128,7 @@ describe('vitrina de proyectos del home (auditoría 1)', () => {
     expect(block).not.toContain('href="/es/portfolio/12"')
     const all = block.match(/<a [^>]*data-cw-home-link="portfolio"[^>]*>[\s\S]*?<\/a>/)?.[0] ?? ''
     expect(all).toContain('href="/es/portfolio"')
-    expect(all).toContain('Ver los 15 proyectos')
+    expect(all).toContain('Ver los 16 proyectos')
   })
 
   it('sin las etiquetas no aparece, y el carril de «Ahora trabajo en» sigue igual', () => {

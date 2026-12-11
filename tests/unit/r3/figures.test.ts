@@ -27,7 +27,7 @@ describe('cifras destacadas (US6), solo públicas y derivadas del contenido', ()
       { id: 'adrs', value: synergosFacts.adrsAtLeast, plus: true },
       { id: 'tests', value: synergosFacts.testsAtLeast, plus: true },
     ])
-    expect(getProjects()).toHaveLength(15)
+    expect(getProjects()).toHaveLength(16)
     expect(about.skills.tech).toHaveLength(55)
   })
 

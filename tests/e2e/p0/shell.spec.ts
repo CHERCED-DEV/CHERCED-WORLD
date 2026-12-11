@@ -204,12 +204,12 @@ test.describe('imagen OG del home y sitemap', () => {
     })
   }
 
-  test('el sitemap incluye /now y los 15 casos en ambos idiomas', async ({ request }) => {
+  test('el sitemap incluye /now y los 16 casos en ambos idiomas', async ({ request }) => {
     const xml = await (await request.get('/sitemap.xml')).text()
     for (const lang of ['es', 'en']) {
       expect(xml).toMatch(new RegExp(`<loc>[^<]*/${lang}/now</loc>`))
-      for (const id of ['12', '13', '14', '15']) expect(xml).toMatch(new RegExp(`<loc>[^<]*/${lang}/portfolio/${id}</loc>`))
+      for (const id of ['12', '13', '14', '15', '16']) expect(xml).toMatch(new RegExp(`<loc>[^<]*/${lang}/portfolio/${id}</loc>`))
     }
-    expect(xml.match(/\/portfolio\/\d+<\/loc>/g)).toHaveLength(30)
+    expect(xml.match(/\/portfolio\/\d+<\/loc>/g)).toHaveLength(32)
   })
 })

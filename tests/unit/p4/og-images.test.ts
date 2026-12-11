@@ -7,7 +7,7 @@ import { locales } from '@/lib/i18n'
 const projects = getProjects()
 
 describe('imágenes OG del portafolio y de cada caso (FR-471, T463)', () => {
-  it.each(locales)('el portafolio anuncia sus 15 casos en %s', async (lang) => {
+  it.each(locales)('el portafolio anuncia sus 16 casos en %s', async (lang) => {
     const [image] = await portfolioImages({ params: Promise.resolve({ lang }) })
     expect(image).toMatchObject({
       id: 'og',

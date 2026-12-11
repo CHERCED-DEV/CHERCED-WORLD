@@ -206,7 +206,7 @@ describe.each(['es', 'en'] as const)('salidas de las herramientas de lectura (%s
     for (const run of await allOutputs()) {
       const text = JSON.stringify(run.output)
       expect(personalData(text, PUBLIC_EMAILS), `${run.name} ${JSON.stringify(run.input)}`).toEqual([])
-      for (const forbidden of ['ipHash', 'passwordHash', 'consentAt', 'MONGODB', 'unread', '"phone"', 'interest']) {
+      for (const forbidden of ['ipHash', 'passwordHash', 'consentAt', 'MONGODB_', 'unread', '"phone"', 'interest']) {
         expect(text, `${run.name}: ${forbidden}`).not.toContain(forbidden)
       }
     }

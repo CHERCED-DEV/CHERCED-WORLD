@@ -71,7 +71,7 @@ describe('portafolio en el HTML del servidor (US1, US4)', () => {
     expect(projectYears([])).toBeNull()
   })
 
-  it.each(locales)('pinta los 15 casos en orden, cada uno con su época (%s)', async (lang) => {
+  it.each(locales)('pinta los 16 casos en orden, cada uno con su época (%s)', async (lang) => {
     const html = await render(lang)
     const slides = [...html.matchAll(/data-cw-slide="([^"]+)"/g)].map((match) => match[1])
     expect(slides).toEqual(projects.map((project) => project.id))

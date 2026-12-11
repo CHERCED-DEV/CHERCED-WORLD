@@ -31,7 +31,7 @@ describe('/llms.txt (FR-489a, R-405, contenido.md §25)', () => {
     expect(lines).toContain('- [Contact](https://cherced-world.test/en/contactMe) · [Contacto](https://cherced-world.test/es/contactMe)')
   })
 
-  it('lista los 15 casos en el orden del portafolio y cada post, con URL absoluta y resumen en inglés', async () => {
+  it('lista los 16 casos en el orden del portafolio y cada post, con URL absoluta y resumen en inglés', async () => {
     const cases = lines.filter((line) => line.includes('/en/portfolio/'))
     expect(cases).toEqual(
       getProjects().map((project) => `- [${projectTitle(project, 'en')}](https://cherced-world.test/en/portfolio/${project.id}): ${project.summary.en}`),
