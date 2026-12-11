@@ -34,6 +34,10 @@
   &:disabled {
     opacity: 0.6;
   }
+
+  @include bp.touch {
+    font-size: var(--cw-text-md);
+  }
 }
 
 .hint {
@@ -51,6 +55,14 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--cw-space-2);
+
+  > :is(button, a) {
+    @include bp.touch {
+      max-width: 100%;
+      white-space: normal;
+      text-wrap: balance;
+    }
+  }
 }
 
 .status {

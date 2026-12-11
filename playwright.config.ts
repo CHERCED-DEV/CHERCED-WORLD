@@ -122,6 +122,11 @@ const PROJECTS: Project[] = [
     testMatch: MOBILE_SPECS,
     use: { ...MOBILE_DEVICE, viewport: { width: 412, height: 915 } },
   },
+  {
+    name: 'mobile-webkit',
+    testMatch: /[\\/]responsive-formularios\.spec\.ts$/,
+    use: { ...devices['iPhone 13'], viewport: { width: 390, height: 844 } },
+  },
 ]
 
 export default defineConfig({

@@ -161,6 +161,14 @@
   &[data-status='unread'] {
     border-left: 4px solid var(--cw-fg);
   }
+
+  > table {
+    @include bp.touch {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+  }
 }
 
 .itemHeader {

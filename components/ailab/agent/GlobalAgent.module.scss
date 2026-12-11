@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 .panel {
   position: fixed;
   right: 16px;
@@ -6,7 +8,7 @@
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   width: min(440px, calc(100vw - 32px));
-  max-height: min(78vh, 760px);
+  max-height: min(78dvh, 760px);
   border: 1px solid #25ed9e;
   border-radius: 18px;
   background: color-mix(in srgb, var(--cw-bg, #000) 92%, transparent);
@@ -23,7 +25,12 @@
     bottom: calc(76px + env(safe-area-inset-bottom));
     left: 8px;
     width: auto;
-    max-height: 72vh;
+    max-height: 72dvh;
+  }
+
+  &[data-cw-keyboard] {
+    bottom: calc(8px + var(--cw-keyboard-inset, 0px));
+    max-height: calc(100dvh - 16px - var(--cw-keyboard-inset, 0px));
   }
 }
 
@@ -38,6 +45,10 @@
 .actions {
   display: flex;
   gap: 6px;
+
+  @include bp.touch {
+    gap: 12px;
+  }
 }
 
 .icon {
@@ -55,6 +66,16 @@
   &:hover,
   &:focus-visible {
     border-color: #25ed9e;
+  }
+
+  @include bp.touch {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+    }
   }
 }
 

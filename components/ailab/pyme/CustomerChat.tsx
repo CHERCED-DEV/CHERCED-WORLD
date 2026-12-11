@@ -155,6 +155,7 @@ export function CustomerChat({ lang, entries, busy, canSend, customerCount, onSe
           value={draft}
           maxLength={PYME_MESSAGE_MAX}
           rows={2}
+          enterKeyHint="send"
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={(event) => {
             if (event.key === 'Enter' && !event.shiftKey) {

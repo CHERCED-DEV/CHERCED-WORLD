@@ -962,6 +962,7 @@ export default function AgentStage({ lang, persistent = false, request = null }:
               placeholder={copy.textPlaceholder}
               maxLength={300}
               autoComplete="off"
+              enterKeyHint="send"
             />
             <Button type="submit" variant="glass" disabled={!draft.trim()}>
               {copy.send}

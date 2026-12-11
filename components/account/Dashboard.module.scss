@@ -362,6 +362,10 @@ $green: #25ed9e;
   min-height: 40px;
   cursor: pointer;
 
+  @include bp.touch {
+    min-height: 44px;
+  }
+
   input {
     position: absolute;
     inset: 0;
