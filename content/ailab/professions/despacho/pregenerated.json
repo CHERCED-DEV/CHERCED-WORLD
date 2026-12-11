@@ -247,6 +247,7 @@
           ]
         },
         "conflicts": [],
+        "completed": [],
         "negative": null
       }
     },
@@ -494,6 +495,7 @@
           ]
         },
         "conflicts": [],
+        "completed": [],
         "negative": null
       }
     },
@@ -724,6 +726,7 @@
           ]
         },
         "conflicts": [],
+        "completed": [],
         "negative": null
       }
     },
@@ -959,6 +962,7 @@
           ]
         },
         "conflicts": [],
+        "completed": [],
         "negative": null
       }
     },
@@ -1008,9 +1012,32 @@
           "relation": "situates",
           "note": "Notas de la entrevista con la clienta",
           "quote": "Notas de la entrevista con la clienta"
+        },
+        {
+          "piece": "P8",
+          "relation": "supports",
+          "note": "Así lo recuerda la clienta.",
+          "quote": "Notas de la entrevista con la clienta"
+        },
+        {
+          "piece": "P1",
+          "relation": "contradicts",
+          "note": "La orden dice 15 días hábiles.",
+          "quote": "entrega estimada: 15 días hábiles"
         }
       ],
-      "facts": [],
+      "facts": [
+        {
+          "id": "H2",
+          "status": "disputed",
+          "pieces": [
+            "P8",
+            "P1",
+            "P3"
+          ],
+          "downgraded": false
+        }
+      ],
       "dates": [
         {
           "text": "3 mar 2025: Pedido de la máquina y pago del anticipo.",
@@ -1102,6 +1129,7 @@
           "cited": [
             "P1",
             "P2",
+            "P3",
             "P4",
             "P5",
             "P6",
@@ -1199,6 +1227,7 @@
             "detail": [
               "P1",
               "P2",
+              "P3",
               "P4",
               "P5",
               "P6",
@@ -1269,6 +1298,11 @@
             ]
           }
         ],
+        "completed": [
+          "H2",
+          "P8",
+          "P1"
+        ],
         "negative": null
       }
     },
@@ -1318,9 +1352,32 @@
           "relation": "situates",
           "note": "Notes from the interview with the client",
           "quote": "Notes from the interview with the client"
+        },
+        {
+          "piece": "P8",
+          "relation": "supports",
+          "note": "That is how the client remembers it.",
+          "quote": "Notes from the interview with the client"
+        },
+        {
+          "piece": "P1",
+          "relation": "contradicts",
+          "note": "The order says 15 business days.",
+          "quote": "estimated delivery: 15 business days"
         }
       ],
-      "facts": [],
+      "facts": [
+        {
+          "id": "H2",
+          "status": "disputed",
+          "pieces": [
+            "P8",
+            "P1",
+            "P3"
+          ],
+          "downgraded": false
+        }
+      ],
       "dates": [
         {
           "text": "Mar 3, 2025: Order of the machine and payment of the advance.",
@@ -1412,6 +1469,7 @@
           "cited": [
             "P1",
             "P2",
+            "P3",
             "P4",
             "P5",
             "P6",
@@ -1509,6 +1567,7 @@
             "detail": [
               "P1",
               "P2",
+              "P3",
               "P4",
               "P5",
               "P6",
@@ -1578,6 +1637,11 @@
               "P8"
             ]
           }
+        ],
+        "completed": [
+          "H2",
+          "P8",
+          "P1"
         ],
         "negative": null
       }
@@ -1741,6 +1805,7 @@
           ]
         },
         "conflicts": [],
+        "completed": [],
         "negative": null
       }
     },
@@ -1903,6 +1968,7 @@
           ]
         },
         "conflicts": [],
+        "completed": [],
         "negative": null
       }
     },
@@ -2036,6 +2102,7 @@
           "pieces": []
         },
         "conflicts": [],
+        "completed": [],
         "negative": null
       }
     },
@@ -2169,6 +2236,7 @@
           "pieces": []
         },
         "conflicts": [],
+        "completed": [],
         "negative": null
       }
     },
@@ -2467,6 +2535,7 @@
             ]
           }
         ],
+        "completed": [],
         "negative": null
       }
     },
@@ -2765,6 +2834,7 @@
             ]
           }
         ],
+        "completed": [],
         "negative": null
       }
     },
@@ -2902,6 +2972,7 @@
           ]
         },
         "conflicts": [],
+        "completed": [],
         "negative": null
       }
     },
@@ -3039,6 +3110,7 @@
           ]
         },
         "conflicts": [],
+        "completed": [],
         "negative": null
       }
     },
@@ -3217,6 +3289,7 @@
           ]
         },
         "conflicts": [],
+        "completed": [],
         "negative": {
           "terms": [
             "técnico",
@@ -3414,6 +3487,7 @@
           ]
         },
         "conflicts": [],
+        "completed": [],
         "negative": {
           "terms": [
             "technician",

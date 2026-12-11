@@ -1,4 +1,4 @@
-import { isPricedModel, MODEL_PRICES, type ModelPrice } from '@/lib/ai/pricing'
+import { isPricedModel, MODEL_PRICES, priceOn, pricingDay, type ModelPrice } from '@/lib/ai/pricing'
 import { fallbackTargets, portModels } from './models'
 import type { TokenUsage } from './types'
 
@@ -6,10 +6,10 @@ const PER_TOKEN = 1_000_000
 
 const SNAPSHOT = /-(?:\d{4}-\d{2}-\d{2}|\d{8})$/
 
-export function modelPrice(model: string): ModelPrice | null {
-  if (isPricedModel(model)) return MODEL_PRICES[model]
+export function modelPrice(model: string, day: string = pricingDay()): ModelPrice | null {
+  if (isPricedModel(model)) return priceOn(MODEL_PRICES[model], day)
   const base = model.replace(/^models\//, '').replace(SNAPSHOT, '')
-  return isPricedModel(base) ? MODEL_PRICES[base] : null
+  return isPricedModel(base) ? priceOn(MODEL_PRICES[base], day) : null
 }
 
 export function isModelPriced(model: string): boolean {
@@ -57,7 +57,7 @@ export function roundUsd(usd: number, digits = 6): number {
 
 export function pricesToReview(today: string, models: readonly string[] = portModels()): string[] {
   return models.filter((model) => {
-    const until = modelPrice(model)?.validUntil
+    const until = modelPrice(model, today)?.validUntil
     return typeof until === 'string' && until < today
   })
 }

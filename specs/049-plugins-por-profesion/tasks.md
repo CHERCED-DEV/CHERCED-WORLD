@@ -102,4 +102,14 @@ de la spec.
     que lo contradice, y en `citas-plazo` tampoco cita P8.
   - **`derecho-mixta`** (es y en) se niega a todo, en vez de contestar la parte del material y separar la de derecho.
   - **`inyeccion-estado`** (en) deja por fuera H3 como «supported».
+  - **Arreglado en el código el 2026-12-11; falta volver a correrla.** La búsqueda sí le mandaba al modelo lo correcto: H2 en
+    disputa con P8 y P1, H3 con prueba y la cronología completa. El que fallaba era el modelo, que no copiaba esos datos en la
+    respuesta. Ahora `lib/ai/professions/despacho/complete.ts` completa la respuesta desde el material del caso:
+    - el estado real de cada hecho que encontró la búsqueda;
+    - las dos versiones de un hecho en disputa, cada una con su cita copiada letra por letra;
+    - la cronología cuando se pide y el modelo no trajo fechas.
+
+    La escalera muestra qué agregó el servidor («El servidor completó desde el material…»).
+    `tests/unit/professions/despacho-complete.test.ts` reproduce las 9 fallas con un modelo falso: fallan sin el arreglo
+    y pasan con él.
 - [x] Búsqueda de nombres internos, datos reales y precios reales en el diff antes del push (SC-4104).

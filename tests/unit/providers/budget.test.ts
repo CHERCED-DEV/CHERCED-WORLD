@@ -134,11 +134,11 @@ describe('aviso al autor y tarjeta del tope (FR-4309, P-4304)', () => {
     await repo.settle(reservation.month, reservation.microUsd, toMicroUsd(12.5), 'claude', 'arena')
     const summary = await budgetSummary(repo, NOV)
     expect(summary).toMatchObject({ month: '2026-11', usd: 12.5, targetPct: 125, capPct: 50, state: 'warned', byProvider: { gemini: 0, claude: 12.5, openai: 0 }, byLine: [{ line: 'arena', usd: 12.5 }], pricesToReview: [] })
-    expect(summarize('2027-01', null, '2027-01-05')).toMatchObject({ usd: 0, state: 'ok', pricesToReview: ['gemini-3.8-flash'] })
+    expect(summarize('2027-01', null, '2027-01-05')).toMatchObject({ usd: 0, state: 'ok', pricesToReview: [] })
   })
 
   it.each(['es', 'en'] as const)('%s: la tarjeta muestra lo gastado, por proveedor, por línea y los porcentajes, con encabezados', (lang) => {
-    const summary = summarize('2026-11', { month: '2026-11', totalMicroUsd: 25_000_000, byProvider: { gemini: 5_000_000, claude: 20_000_000 }, byLine: { arena: 25_000_000 }, warnedAt: NOV, cutAt: NOV }, '2027-01-05')
+    const summary = { ...summarize('2026-11', { month: '2026-11', totalMicroUsd: 25_000_000, byProvider: { gemini: 5_000_000, claude: 20_000_000 }, byLine: { arena: 25_000_000 }, warnedAt: NOV, cutAt: NOV }, '2027-01-05'), pricesToReview: ['gemini-3.8-flash'] }
     const html = renderToStaticMarkup(createElement(BudgetCard, { lang, summary }))
     expect(html).toContain('data-cw-budget-card="cut"')
     expect(html).toContain('data-cw-budget-provider="claude"')

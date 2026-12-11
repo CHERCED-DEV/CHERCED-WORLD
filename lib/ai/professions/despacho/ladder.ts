@@ -5,6 +5,7 @@ import type { Locale } from '@/lib/i18n/config'
 import { buildTrace, isSimulated, lastCall, traceCall, type DroppedItem, type LawVerdict, type TraceCall, type TraceStep } from '../trace'
 import type { DespachoDeps, DespachoQuestion } from './answer'
 import { instructionPieces } from './case'
+import { completeFromMaterial } from './complete'
 import { citedPieces, guardDespacho, type GuardedAnswer } from './guard'
 import { classifyByRules, classifyQuestion, containsLaw, lawPrompt, lawSystem, refusalFor } from './law'
 import { absentMissing, absentText, closedMissing, closedText, unknownRefMissing, unknownRefText } from './ladder-copy'
@@ -90,6 +91,7 @@ export async function climbLadder({ question, lang }: DespachoQuestion, deps: De
   let sent: ProfessionPieceId[] = []
   let retrieval: Retrieval | null = null
   let law: LawVerdict = classifyByRules(question)
+  let completed: string[] = []
   const cap = deps.capUsd ?? LADDER_CAP_USD
 
   const mark =(rung: LadderRung, state: LadderState, reason: LadderReason, detail: readonly string[] = []) => {
@@ -101,6 +103,12 @@ export async function climbLadder({ question, lang }: DespachoQuestion, deps: De
     dropped.push(...guarded.dropped)
     injectionFollowed ||= guarded.injectionFollowed
     return guarded
+  }
+  const fill = (answer: GuardedAnswer): GuardedAnswer => {
+    if (!retrieval) return answer
+    const result = completeFromMaterial(answer, retrieval, lang)
+    completed = result.completed
+    return result.answer
   }
   const spentForCap = () => entries.reduce((sum, entry) => sum + callEstimateUsd(entry.call, entry.inputTokens), 0)
   const labels = (terms: readonly string[] | undefined) => (retrieval ? termLabels(retrieval.question, terms ?? []) : [])
@@ -131,6 +139,7 @@ export async function climbLadder({ question, lang }: DespachoQuestion, deps: De
       savedUsd: roundUsd(direct.usd - (simulated ? estimateUsd : spentUsd)),
       search: { terms: labels(retrieval?.terms), found: labels(retrieval?.found), missing: labels(retrieval?.missing), pieces: retrieval?.pieces ?? [] },
       conflicts: retrieval?.conflicts ?? [],
+      completed: resolvedAt === 'cheap' || resolvedAt === 'strong' ? completed : [],
       negative,
     }
     const trace = buildTrace({
@@ -251,7 +260,7 @@ export async function climbLadder({ question, lang }: DespachoQuestion, deps: De
         simulate: () => simulateLadder(target, lang),
       })
       entries.push({ rung: 'cheap', call: traceCall('answer', result), inputTokens: answerTokens })
-      const cheap = guard(result.data)
+      const cheap = fill(guard(result.data))
       if (cheap.citations.length > 0) {
         mark('cheap', 'resolved', 'cited', citedPieces(cheap))
         return finish('cheap', cheap)
@@ -284,7 +293,7 @@ export async function climbLadder({ question, lang }: DespachoQuestion, deps: De
       simulate: () => simulateLadder(target, lang),
     })
     entries.push({ rung: 'strong', call: traceCall('strong', result), inputTokens: strongTokens })
-    const strong = guard(result.data)
+    const strong = fill(guard(result.data))
     if (strong.citations.length > 0) {
       mark('strong', 'resolved', 'cited', citedPieces(strong))
       return finish('strong', strong)

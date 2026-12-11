@@ -3,7 +3,7 @@ import type { MessageCreateParamsNonStreaming } from '@anthropic-ai/sdk/resource
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { claudeBody, claudeFailure, createClaudeAdapter, type ClaudeCreate } from '@/lib/ai/providers/claude'
-import { ProviderCallError } from '@/lib/ai/providers/errors'
+import { failsOver, ProviderCallError } from '@/lib/ai/providers/errors'
 import { modelFor } from '@/lib/ai/providers/models'
 import type { ModelTask } from '@/lib/ai/providers/types'
 import { claudeRecorded } from './recorded'
@@ -87,6 +87,21 @@ describe('adaptador de Claude (FR-4307)', () => {
     expect(claudeFailure(new RateLimitError(429, { type: 'error' }, 'rate limited', headers)).kind).toBe('rate_limit')
     expect(claudeFailure(new InternalServerError(529, { type: 'error' }, 'overloaded', headers)).kind).toBe('server')
     expect(claudeFailure(new BadRequestError(400, { type: 'error' }, 'bad request', headers)).kind).toBe('request')
+    expect(claudeFailure(new BadRequestError(400, { type: 'error', error: { type: 'invalid_request_error', message: 'max_tokens: must be at most 64000' } }, undefined, headers)).kind).toBe('request')
     expect(claudeFailure(new APIConnectionTimeoutError()).kind).toBe('timeout')
+  })
+
+  it('sin saldo o en el tope de gasto de la consola, el 400 de Claude pasa al siguiente proveedor', () => {
+    const headers = new Headers()
+    const outOfFunds = [
+      'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.',
+      'You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.',
+      'You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.',
+    ]
+    for (const message of outOfFunds) {
+      const failure = claudeFailure(new BadRequestError(400, { type: 'error', error: { type: 'invalid_request_error', message } }, undefined, headers))
+      expect(failure.kind, message).toBe('unavailable')
+      expect(failsOver(failure.kind), message).toBe(true)
+    }
   })
 })

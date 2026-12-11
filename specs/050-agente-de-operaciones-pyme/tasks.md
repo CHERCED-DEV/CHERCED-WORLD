@@ -94,4 +94,8 @@ de la spec.
   De los 8 casos que alcanzaron a correr, 6 pasan. `cot-01` y `cot-02` fallan con el mismo error: el total da 119 000
   en lugar de 74 000. Repetir la batería completa espera el sí del autor, porque con lo ya gastado pasa de los 0,40 USD
   estimados
+  - **Causa y arreglo (2026-12-11):** no era un error de cálculo. «Un ramo de girasoles» no dice el tamaño, el catálogo
+    tiene el de 6 (65 000) y el de 12 (110 000), y el total cuadra exacto con el grande: 110 000 + 9 000 de domicilio =
+    119 000 (la corrida no guardó las llamadas, así que es la única combinación que da esa cifra, no una lectura). La regla 6 del prompt ahora dice que, sin tamaño, se cotiza el más pequeño y se menciona el grande. Falta confirmarlo con
+    la corrida completa, que espera el sí del autor.
 - [x] Búsqueda de nombres internos y datos reales en el diff antes del push (SC-4104).

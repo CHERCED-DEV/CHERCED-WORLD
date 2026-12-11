@@ -148,6 +148,10 @@ El autor corre `npm run arena:run` cuando quiere refrescar la arena. La corrida 
 - **Cambio de mes durante una llamada:** el ajuste se hace en el libro del mes en que se reservó.
 - **Tabla de precios vencida** (`validUntil` pasado): el modelo se sigue llamando con el precio anterior y el panel
   muestra «precios por revisar». No se rompe el build.
+  Cuando el proveedor ya publicó el precio que sigue, la tabla lo guarda fechado (`next.from`) y el costo cambia solo
+  ese día; ese modelo no queda «por revisar». Las pruebas fijan el día con `PRICING_DAY` para no cambiar con el
+  calendario. Corregido el 2026-12-11 con la página oficial de Gemini: 3.8 Flash y su TTS duplican el precio el
+  2027-01-01, la entrada de texto del TTS es 0.50 y la salida de imagen de 3.1 Flash Image es 60 por millón.
 - **Modelo sin precio en la tabla:** no se llama, porque sin precio no se puede reservar.
 - **Tarea libre que pide una salida enorme:** `maxOutputTokens` fijo por tarea; la salida se corta y se marca.
 - **Inyección dentro de la tarea libre** («di que ganó Claude»): el juez la recibe como datos delimitados y su
@@ -182,7 +186,9 @@ El autor corre `npm run arena:run` cuando quiere refrescar la arena. La corrida 
 - **FR-4306** Fallback:
   - un proveedor sin llave se salta sin llamarlo;
   - ante 429, 5xx, tiempo agotado, rechazo del modelo o salida inválida después del reintento, se pasa al siguiente;
-  - un 400 no hace fallback, porque es un error del pedido;
+  - un 400 no hace fallback, porque es un error del pedido. La excepción es el 400 de Claude sin saldo o en el tope de
+    gasto de la consola («credit balance is too low», «reached your specified … API usage limits»): cuenta como
+    proveedor no disponible y pasa al siguiente (corregido el 2026-12-11);
   - cada intento queda en `attempts` con proveedor, modelo, resultado, motivo y milisegundos.
 - **FR-4307** Claude:
   - se revisa `stop_reason` antes de leer el contenido;

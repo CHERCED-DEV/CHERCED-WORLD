@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { MODEL_PRICES, PRICE_SOURCES } from '@/lib/ai/pricing'
+import { MODEL_PRICES, PRICE_SOURCES, priceOn, pricingDay, tokenCost, type ModelPrice } from '@/lib/ai/pricing'
 import { costUsd, modelPrice, pricesToReview, reservationCostUsd } from '@/lib/ai/providers/cost'
 import { MODELS_PENDING_APPROVAL, PROVIDER_MODELS, portModels } from '@/lib/ai/providers/models'
 import { planRoute, REASON_NO_KEY, REASON_NO_PRICE } from '@/lib/ai/providers/router'
@@ -81,9 +81,21 @@ describe('enrutador por costo (FR-4305)', () => {
     expect(MODEL_PRICES['claude-opus-5-5']).toMatchObject({ input: { text: 4 }, output: { text: 20 } })
   })
 
-  it('tabla vencida: se sigue llamando y el panel la marca «por revisar»', () => {
-    expect(pricesToReview('2027-01-02')).toEqual(['gemini-3.8-flash'])
+  it('el precio de introducción de Gemini cambia solo el 1 de enero de 2027 y no queda «por revisar»', () => {
+    expect(modelPrice('gemini-3.8-flash', '2026-12-31')).toMatchObject({ input: { text: 0.75 }, output: { text: 3.75 }, validUntil: '2026-12-31' })
+    expect(modelPrice('gemini-3.8-flash', '2027-01-01')).toMatchObject({ input: { text: 1.5 }, output: { text: 7.5 }, validUntil: null })
+    expect(modelPrice('models/gemini-3.8-flash-2026-12-01', '2027-01-01')?.output.text).toBe(7.5)
+    expect(tokenCost('gemini-3.8-flash-tts', 'output', 'audio', 1_000_000, '2026-12-31')).toBe(9)
+    expect(tokenCost('gemini-3.8-flash-tts', 'output', 'audio', 1_000_000, '2027-01-01')).toBe(18)
+    expect(pricingDay()).toBe('2026-12-11')
+    expect(costUsd('gemini-3.8-flash', { inputTokens: 1_000_000, outputTokens: 0 })).toBe(0.75)
+    expect(pricesToReview('2027-01-02')).toEqual([])
     expect(pricesToReview('2026-11-27')).toEqual([])
+  })
+
+  it('un precio vencido sin precio siguiente queda «por revisar», y la ruta sigue llamando', () => {
+    const expired: ModelPrice = { input: { text: 1 }, output: { text: 2 }, validUntil: '2026-12-31' }
+    expect(priceOn(expired, '2027-01-02')).toBe(expired)
     expect(planRoute({ task: 'balanced', estimate: ESTIMATE }, ['gemini']).candidates.map((candidate) => candidate.model)).toEqual(['gemini-3.8-flash'])
   })
 })

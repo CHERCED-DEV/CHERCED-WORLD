@@ -125,6 +125,15 @@ describe('H5: fuera de horario (FR-5012)', () => {
   })
 })
 
+describe('sin tamaño, se cotiza el más pequeño (corrida del 2026-12-10: cot-01 y cot-02 dieron 119 000)', () => {
+  it('el sistema dice que sin tamaño se cotiza el ramo más pequeño y se menciona el grande', () => {
+    const system = systemPrompt({ lang: 'es', today: TODAY, afterHours: false, session: EMPTY_SESSION })
+    expect(system).toContain('Si el cliente no dice el tamaño')
+    expect(system).toContain('cotiza el más pequeño')
+    expect(system).toContain('no elijas el grande por tu cuenta')
+  })
+})
+
 describe('los mensajes del cliente entran como datos (FR-5009)', () => {
   it('el sistema trae las reglas y el catálogo; el cliente va envuelto y sin poder cerrar la etiqueta', () => {
     const system = systemPrompt({ lang: 'es', today: TODAY, afterHours: false, session: EMPTY_SESSION })

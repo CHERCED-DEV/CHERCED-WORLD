@@ -1,4 +1,4 @@
-export const PRICES_CHECKED_AT = '2026-11-14'
+export const PRICES_CHECKED_AT = '2026-12-11'
 
 export const PRICES_SOURCE = 'https://ai.google.dev/gemini-api/docs/pricing'
 
@@ -12,11 +12,16 @@ export type Modality = 'text' | 'audio' | 'image'
 
 export type LongContextPrice = { aboveInputTokens: number; input: number; output: number }
 
+export type ModalityPrices = Readonly<Partial<Record<Modality, number>>> & { text: number }
+
+export type PriceChange = { from: string; input: ModalityPrices; output: ModalityPrices }
+
 export type ModelPrice = {
-  input: Readonly<Partial<Record<Modality, number>>> & { text: number }
-  output: Readonly<Partial<Record<Modality, number>>> & { text: number }
+  input: ModalityPrices
+  output: ModalityPrices
   validUntil: string | null
   longContext?: LongContextPrice
+  next?: PriceChange
 }
 
 export type PriceProvider = 'gemini' | 'claude' | 'openai'
@@ -24,7 +29,7 @@ export type PriceProvider = 'gemini' | 'claude' | 'openai'
 export type PriceSource = { url: string; checkedAt: string }
 
 export const PRICE_SOURCES: Readonly<Record<PriceProvider, PriceSource>> = {
-  gemini: { url: PRICES_SOURCE, checkedAt: '2026-11-27' },
+  gemini: { url: PRICES_SOURCE, checkedAt: '2026-12-11' },
   claude: { url: 'https://platform.claude.com/docs/en/about-claude/pricing', checkedAt: '2026-11-27' },
   openai: { url: 'https://developers.openai.com/api/docs/pricing', checkedAt: '2026-11-27' },
 }
@@ -39,18 +44,25 @@ export const MODEL_PRICES = {
     input: { text: 0.75 },
     output: { text: 3.75 },
     validUntil: '2026-12-31',
+    next: { from: '2027-01-01', input: { text: 1.5 }, output: { text: 7.5 } },
   },
   'gemini-3.8-flash-tts': {
-    input: { text: 0.75 },
+    input: { text: 0.5 },
     output: { text: 9, audio: 9 },
     validUntil: '2026-12-31',
+    next: { from: '2027-01-01', input: { text: 1 }, output: { text: 18, audio: 18 } },
   },
   'gemini-3.1-flash-image': {
     input: { text: 0.5, image: 0.5 },
-    output: { text: 3, image: 52 },
+    output: { text: 3, image: 60 },
     validUntil: null,
   },
   'gemini-4-argon': {
+    input: { text: 4 },
+    output: { text: 20 },
+    validUntil: null,
+  },
+  'gemini-4-carbon': {
     input: { text: 4 },
     output: { text: 20 },
     validUntil: null,
@@ -114,10 +126,24 @@ export function isPricedModel(model: string): model is PricedModel {
   return Object.hasOwn(MODEL_PRICES, model)
 }
 
-export function tokenCost(model: PricedModel, side: 'input' | 'output', modality: Modality, tokens: number): number {
+const DAY = /^\d{4}-\d{2}-\d{2}$/
+
+export function pricingDay(): string {
+  const pinned = typeof process === 'undefined' ? undefined : process.env.PRICING_DAY
+  return pinned && DAY.test(pinned) ? pinned : new Date().toISOString().slice(0, 10)
+}
+
+export function priceOn(price: ModelPrice, day: string = pricingDay()): ModelPrice {
+  const next = price.next
+  if (!next || day < next.from) return price
+  return { input: next.input, output: next.output, validUntil: null, ...(price.longContext ? { longContext: price.longContext } : {}) }
+}
+
+export function tokenCost(model: PricedModel, side: 'input' | 'output', modality: Modality, tokens: number, day: string = pricingDay()): number {
   if (!Number.isFinite(tokens) || tokens <= 0) return 0
-  const prices: Partial<Record<Modality, number>> = MODEL_PRICES[model][side]
-  const price = prices[modality] ?? MODEL_PRICES[model][side].text
+  const effective: ModelPrice = priceOn(MODEL_PRICES[model], day)
+  const prices: Partial<Record<Modality, number>> = effective[side]
+  const price = prices[modality] ?? effective[side].text
   return (tokens * price) / PER_TOKEN
 }
 

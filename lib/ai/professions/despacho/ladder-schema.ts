@@ -61,6 +61,7 @@ export const ladderSchema = z.object({
   savedUsd: z.number(),
   search: z.object({ terms: z.array(z.string()), found: z.array(z.string()), missing: z.array(z.string()), pieces: z.array(z.string()) }),
   conflicts: z.array(z.object({ id: z.string(), pieces: z.array(z.string()) })),
+  completed: z.array(z.string()).default([]),
   negative: z.object({ terms: z.array(z.string()), pieces: z.array(z.string()), notFound: z.array(z.string()), why: z.enum(CLOSED_REASONS) }).nullable(),
 })
 

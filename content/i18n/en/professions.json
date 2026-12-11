@@ -244,6 +244,7 @@
   "professions.ladder.more": "This time the ladder cost {usd} USD more than going straight: it climbed rung by rung to the end.",
   "professions.ladder.cap": "Per-question cap: {usd} USD.",
   "professions.ladder.conflicts": "Pieces that contradict each other: {items}.",
+  "professions.ladder.completed": "The server filled in from the material what the model left out: {items}.",
   "professions.ladder.search": "Terms it searched for: {terms}. Not found: {missing}.",
   "professions.ladder.none": "none",
   "professions.ladder.negative": "Negative evidence",

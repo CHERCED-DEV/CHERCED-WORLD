@@ -9,15 +9,16 @@ version: 1
 prices:
   maxAgeDays: 60
   providers:
-    gemini: { source: https://ai.google.dev/gemini-api/docs/pricing, checkedAt: 2026-11-27 }
+    gemini: { source: https://ai.google.dev/gemini-api/docs/pricing, checkedAt: 2026-12-11 }
     claude: { source: https://platform.claude.com/docs/en/about-claude/pricing, checkedAt: 2026-11-27 }
     openai: { source: https://developers.openai.com/api/docs/pricing, checkedAt: 2026-11-27 }
   models:
     gemini-3.8-live: { provider: gemini, input: 0.75, output: 4.5, modalities: { audio: { input: 3, output: 12 }, image: { input: 1 } } }
     gemini-3.8-flash: { provider: gemini, input: 0.75, output: 3.75, validUntil: 2026-12-31 }
-    gemini-3.8-flash-tts: { provider: gemini, input: 0.75, output: 9, modalities: { audio: { output: 9 } }, validUntil: 2026-12-31 }
-    gemini-3.1-flash-image: { provider: gemini, input: 0.5, output: 3, modalities: { image: { input: 0.5, output: 52 } } }
+    gemini-3.8-flash-tts: { provider: gemini, input: 0.5, output: 9, modalities: { audio: { output: 9 } }, validUntil: 2026-12-31 }
+    gemini-3.1-flash-image: { provider: gemini, input: 0.5, output: 3, modalities: { image: { input: 0.5, output: 60 } } }
     gemini-4-argon: { provider: gemini, input: 4, output: 20 }
+    gemini-4-carbon: { provider: gemini, input: 4, output: 20 }
     claude-haiku-5-5: { provider: claude, input: 0.1, output: 0.5, longContext: { above: 100000, input: 0.5, output: 2.5 } }
     claude-sonnet-5-5: { provider: claude, input: 2, output: 10 }
     claude-opus-5-5: { provider: claude, input: 4, output: 20 }

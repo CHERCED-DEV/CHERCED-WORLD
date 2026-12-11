@@ -12,7 +12,7 @@ import type {
 import type { z } from 'zod'
 import { nativeFor, type JsonReply, type JsonRequest, type ProviderAdapter, type ToolsReply, type ToolsRequest } from './adapter'
 import { servedCostUsd } from './cost'
-import { asProviderError, kindFromStatus, ProviderCallError } from './errors'
+import { asProviderError, kindFromStatus, ProviderCallError, type FailureKind } from './errors'
 import { CLAUDE_SERVER_FALLBACK_BETA, TASK_EFFORT, usesServerFallback } from './models'
 import type { PortMessage, PortTool, TokenUsage, ToolCall } from './types'
 
@@ -85,11 +85,18 @@ export function claudeCost(message: BetaMessage, requested: string): number {
   }, 0)
 }
 
+export const CLAUDE_OUT_OF_FUNDS = /credit balance is too low|reached your specified (workspace )?API usage limits/i
+
+function claudeKind(error: APIError): FailureKind {
+  if (error.status === 400 && CLAUDE_OUT_OF_FUNDS.test(error.apiMessage ?? error.message)) return 'unavailable'
+  return kindFromStatus(error.status as number)
+}
+
 export function claudeFailure(error: unknown): ProviderCallError {
   if (error instanceof ProviderCallError) return error
   if (error instanceof APIConnectionTimeoutError) return new ProviderCallError('timeout', 'Claude: tiempo agotado')
   if (error instanceof APIConnectionError) return new ProviderCallError('network', `Claude: ${error.message}`)
-  if (error instanceof APIError && typeof error.status === 'number') return new ProviderCallError(kindFromStatus(error.status), `Claude respondió ${error.status}: ${error.message}`)
+  if (error instanceof APIError && typeof error.status === 'number') return new ProviderCallError(claudeKind(error), `Claude respondió ${error.status}: ${error.message}`)
   return asProviderError(error, 'Claude')
 }
 

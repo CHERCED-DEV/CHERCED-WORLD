@@ -244,6 +244,7 @@
   "professions.ladder.more": "Esta vez la escalera costó {usd} USD más que ir directo: subió peldaño por peldaño hasta el final.",
   "professions.ladder.cap": "Tope por pregunta: {usd} USD.",
   "professions.ladder.conflicts": "Piezas que se contradicen: {items}.",
+  "professions.ladder.completed": "El servidor completó desde el material lo que el modelo dejó por fuera: {items}.",
   "professions.ladder.search": "Términos que buscó: {terms}. No encontró: {missing}.",
   "professions.ladder.none": "ninguno",
   "professions.ladder.negative": "Evidencia negativa",

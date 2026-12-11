@@ -87,6 +87,11 @@ export function DespachoLadder({ lang, ladder }: { lang: Locale; ladder: Ladder 
           {text('professions.ladder.conflicts', { items: professionsList(ladder.conflicts.map((conflict) => `${conflict.id} (${professionsList(conflict.pieces, lang)})`), lang) })}
         </p>
       ) : null}
+      {ladder.completed.length > 0 ? (
+        <p className={styles.muted} data-cw-ladder-completed="">
+          {text('professions.ladder.completed', { items: professionsList(ladder.completed, lang) })}
+        </p>
+      ) : null}
       {ladder.search.terms.length > 0 && !negative ? (
         <p className={styles.muted} data-cw-ladder-search="">
           {text('professions.ladder.search', {
