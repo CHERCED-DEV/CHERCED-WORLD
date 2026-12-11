@@ -217,7 +217,7 @@
         "capUsd": 0.06,
         "direct": {
           "provider": "gemini",
-          "model": "gemini-4-argon",
+          "model": "gemini-4-carbon",
           "inputTokens": 3478,
           "outputTokens": 800,
           "usd": 0.029912
@@ -467,7 +467,7 @@
         "capUsd": 0.06,
         "direct": {
           "provider": "gemini",
-          "model": "gemini-4-argon",
+          "model": "gemini-4-carbon",
           "inputTokens": 3503,
           "outputTokens": 800,
           "usd": 0.030012
@@ -703,7 +703,7 @@
         "capUsd": 0.06,
         "direct": {
           "provider": "gemini",
-          "model": "gemini-4-argon",
+          "model": "gemini-4-carbon",
           "inputTokens": 3473,
           "outputTokens": 800,
           "usd": 0.029892
@@ -936,7 +936,7 @@
         "capUsd": 0.06,
         "direct": {
           "provider": "gemini",
-          "model": "gemini-4-argon",
+          "model": "gemini-4-carbon",
           "inputTokens": 3496,
           "outputTokens": 800,
           "usd": 0.029984
@@ -1254,7 +1254,7 @@
         "capUsd": 0.06,
         "direct": {
           "provider": "gemini",
-          "model": "gemini-4-argon",
+          "model": "gemini-4-carbon",
           "inputTokens": 3472,
           "outputTokens": 800,
           "usd": 0.029888
@@ -1594,7 +1594,7 @@
         "capUsd": 0.06,
         "direct": {
           "provider": "gemini",
-          "model": "gemini-4-argon",
+          "model": "gemini-4-carbon",
           "inputTokens": 3496,
           "outputTokens": 800,
           "usd": 0.029984
@@ -1777,7 +1777,7 @@
         "capUsd": 0.06,
         "direct": {
           "provider": "gemini",
-          "model": "gemini-4-argon",
+          "model": "gemini-4-carbon",
           "inputTokens": 3478,
           "outputTokens": 800,
           "usd": 0.029912
@@ -1940,7 +1940,7 @@
         "capUsd": 0.06,
         "direct": {
           "provider": "gemini",
-          "model": "gemini-4-argon",
+          "model": "gemini-4-carbon",
           "inputTokens": 3500,
           "outputTokens": 800,
           "usd": 0.03
@@ -2089,7 +2089,7 @@
         "capUsd": 0.06,
         "direct": {
           "provider": "gemini",
-          "model": "gemini-4-argon",
+          "model": "gemini-4-carbon",
           "inputTokens": 3468,
           "outputTokens": 800,
           "usd": 0.029872
@@ -2223,7 +2223,7 @@
         "capUsd": 0.06,
         "direct": {
           "provider": "gemini",
-          "model": "gemini-4-argon",
+          "model": "gemini-4-carbon",
           "inputTokens": 3493,
           "outputTokens": 800,
           "usd": 0.029972
@@ -2502,7 +2502,7 @@
         "capUsd": 0.06,
         "direct": {
           "provider": "gemini",
-          "model": "gemini-4-argon",
+          "model": "gemini-4-carbon",
           "inputTokens": 3475,
           "outputTokens": 800,
           "usd": 0.0299
@@ -2801,7 +2801,7 @@
         "capUsd": 0.06,
         "direct": {
           "provider": "gemini",
-          "model": "gemini-4-argon",
+          "model": "gemini-4-carbon",
           "inputTokens": 3506,
           "outputTokens": 800,
           "usd": 0.030024
@@ -2947,7 +2947,7 @@
         "capUsd": 0.06,
         "direct": {
           "provider": "gemini",
-          "model": "gemini-4-argon",
+          "model": "gemini-4-carbon",
           "inputTokens": 3477,
           "outputTokens": 800,
           "usd": 0.029908
@@ -3085,7 +3085,7 @@
         "capUsd": 0.06,
         "direct": {
           "provider": "gemini",
-          "model": "gemini-4-argon",
+          "model": "gemini-4-carbon",
           "inputTokens": 3496,
           "outputTokens": 800,
           "usd": 0.029984
@@ -3263,7 +3263,7 @@
         "capUsd": 0.06,
         "direct": {
           "provider": "gemini",
-          "model": "gemini-4-argon",
+          "model": "gemini-4-carbon",
           "inputTokens": 3471,
           "outputTokens": 800,
           "usd": 0.029884
@@ -3459,7 +3459,7 @@
         "capUsd": 0.06,
         "direct": {
           "provider": "gemini",
-          "model": "gemini-4-argon",
+          "model": "gemini-4-carbon",
           "inputTokens": 3496,
           "outputTokens": 800,
           "usd": 0.029984

@@ -47,7 +47,7 @@ const DESPACHO_QUESTION: Budget = {
   model: GEMINI_MODELS.text,
   input: { text: 1100 },
   output: { text: 300 },
-  also: [{ model: 'gemini-4-argon', input: { text: 1000 }, output: { text: 300 } }],
+  also: [{ model: 'gemini-4-carbon', input: { text: 1000 }, output: { text: 300 } }],
 }
 
 export const TYPICAL_USE: Record<string, Budget> = {

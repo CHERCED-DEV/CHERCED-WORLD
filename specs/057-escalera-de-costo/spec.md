@@ -402,5 +402,7 @@ libre.
   - P-5703: el tope;
   - P-5706: la contradicción va directo al fuerte.
 - `gemini-4-argon` sigue pendiente de aprobación en el puerto. Con solo la llave de Gemini, el peldaño 4 lo llama.
+  Corregido el 2026-12-11: Google ya no sirve `gemini-4-argon` a esta llave (404) y el peldaño 4 de Gemini pasa a
+  `gemini-4-carbon`, al mismo precio (4 / 20), con el sí del autor. La referencia del «directo al fuerte» también.
 - Correr `npm run evals:professions`, que ahora pasa por la escalera: unos 0,35 USD. Si quiere, regenerar las
   sugeridas con un proveedor real: unos 0,20 USD.

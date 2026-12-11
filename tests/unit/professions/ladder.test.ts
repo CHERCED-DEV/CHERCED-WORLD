@@ -274,7 +274,7 @@ describe('peldaño 4: el modelo fuerte, solo si hace falta (FR-5712 a FR-5715)',
     expect(strong.estimate).toMatchObject({ outputTokens: STRONG_MAX_OUTPUT_TOKENS })
     expect(strong.exclude).toEqual(['openai'])
     expect(strong.prefer).toBe('gemini')
-    expect(spy.gemini.jsonCalls[2]!.model).toBe('gemini-4-argon')
+    expect(spy.gemini.jsonCalls[2]!.model).toBe('gemini-4-carbon')
     expect(answer.ladder.steps[2]).toMatchObject({ state: 'passed', reason: 'no_citations' })
     expect(answer.dropped).toContainEqual({ kind: 'citation', value: 'P6 · «la máquina salió dañada de fábrica»', reason: 'unverified_quote' })
     expect(answer.trace.calls.map((call) => call.step)).toEqual(['law', 'answer', 'strong'])
@@ -378,8 +378,8 @@ describe('peldaño 5: falla cerrada, con evidencia negativa (FR-5716)', () => {
 describe('lo que costó y lo que se ahorró (FR-5717 a FR-5720)', () => {
   it('el contrafactual es una llamada al fuerte con todo el material, al precio del proveedor que respondió o de la referencia', () => {
     const reference = directEstimate(GOLPEADA, 'es', null)
-    expect(reference).toMatchObject({ provider: REFERENCE_PROVIDER, model: 'gemini-4-argon', outputTokens: 800 })
-    expect(reference.usd).toBeCloseTo(costUsd('gemini-4-argon', { inputTokens: reference.inputTokens, outputTokens: 800 })!, 6)
+    expect(reference).toMatchObject({ provider: REFERENCE_PROVIDER, model: 'gemini-4-carbon', outputTokens: 800 })
+    expect(reference.usd).toBeCloseTo(costUsd('gemini-4-carbon', { inputTokens: reference.inputTokens, outputTokens: 800 })!, 6)
     expect(directEstimate(GOLPEADA, 'es', 'claude').model).toBe('claude-opus-5-5')
     expect(directEstimate(GOLPEADA, 'es', 'simulator').provider).toBe(REFERENCE_PROVIDER)
   })

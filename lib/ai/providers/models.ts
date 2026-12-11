@@ -1,14 +1,14 @@
 import type { ModelTask, PaidProviderId } from './types'
 
-export const MODELS_CHECKED_AT = '2026-11-27'
+export const MODELS_CHECKED_AT = '2026-12-11'
 
 export const PROVIDER_MODELS: Readonly<Record<PaidProviderId, Readonly<Record<ModelTask, string>>>> = {
-  gemini: { cheap: 'gemini-3.8-flash', balanced: 'gemini-3.8-flash', strong: 'gemini-4-argon' },
+  gemini: { cheap: 'gemini-3.8-flash', balanced: 'gemini-3.8-flash', strong: 'gemini-4-carbon' },
   claude: { cheap: 'claude-haiku-5-5', balanced: 'claude-sonnet-5-5', strong: 'claude-opus-5-5' },
   openai: { cheap: 'gpt-6-luna', balanced: 'gpt-6.2-sol', strong: 'gpt-6.2-astra' },
 }
 
-export const MODELS_PENDING_APPROVAL: readonly string[] = ['gemini-4-argon', 'gpt-6-luna', 'gpt-6.2-sol', 'gpt-6.2-astra']
+export const MODELS_PENDING_APPROVAL: readonly string[] = ['gpt-6-luna', 'gpt-6.2-sol', 'gpt-6.2-astra']
 
 export type TaskEffort = 'low' | 'medium' | 'high'
 

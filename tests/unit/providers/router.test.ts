@@ -21,7 +21,7 @@ describe('enrutador por costo (FR-4305)', () => {
 
   it('balanced y strong siguen la tabla de precios', () => {
     expect(planRoute({ task: 'balanced', estimate: ESTIMATE }, ALL).candidates.map((candidate) => candidate.provider)).toEqual(['gemini', 'claude', 'openai'])
-    expect(planRoute({ task: 'strong', estimate: ESTIMATE }, ALL).candidates.map((candidate) => candidate.model)).toEqual(['gemini-4-argon', 'claude-opus-5-5', 'gpt-6.2-astra'])
+    expect(planRoute({ task: 'strong', estimate: ESTIMATE }, ALL).candidates.map((candidate) => candidate.model)).toEqual(['gemini-4-carbon', 'claude-opus-5-5', 'gpt-6.2-astra'])
   })
 
   it('prefer adelanta un proveedor y exclude lo saca sin listarlo', () => {
@@ -73,7 +73,7 @@ describe('enrutador por costo (FR-4305)', () => {
 
   it('cada modelo del puerto tiene precio, fuente con fecha y los por aprobar están marcados (P-4301)', () => {
     for (const model of portModels()) expect(modelPrice(model), model).not.toBeNull()
-    expect(MODELS_PENDING_APPROVAL).toEqual(['gemini-4-argon', 'gpt-6-luna', 'gpt-6.2-sol', 'gpt-6.2-astra'])
+    expect(MODELS_PENDING_APPROVAL).toEqual(['gpt-6-luna', 'gpt-6.2-sol', 'gpt-6.2-astra'])
     for (const source of Object.values(PRICE_SOURCES)) {
       expect(source.url).toMatch(/^https:\/\//)
       expect(source.checkedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/)

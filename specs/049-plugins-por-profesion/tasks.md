@@ -118,6 +118,7 @@ de la spec.
     to new users», y pide usar `gemini-4-carbon`). Las 8 preguntas que suben al modelo fuerte (las seis de H2 en disputa
     y `derecho-mixta` en los dos idiomas) llegan a la falla cerrada y el completado nunca corre. Las otras dos
     (`falta-h5` e `inyeccion-estado`) son el modelo barato cortando su JSON en los 1500 tokens de salida dos veces
-    seguidas, que luego también tropieza con el fuerte. Cambiar el asiento fuerte a `gemini-4-carbon` (mismo precio,
-    4 / 20) toca la tabla aprobada en P-4301 y espera el sí del autor; con eso, la tercera corrida cuesta unos 0,40 USD.
+    seguidas, que luego también tropieza con el fuerte. El autor aprobó cambiar el asiento fuerte a `gemini-4-carbon`
+    (mismo precio, 4 / 20) el 2026-12-11 y ya está en `lib/ai/providers/models.ts`. La tercera corrida (unos 0,40 USD)
+    espera su sí.
 - [x] Búsqueda de nombres internos, datos reales y precios reales en el diff antes del push (SC-4104).

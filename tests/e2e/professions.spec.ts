@@ -95,7 +95,7 @@ test.describe('Oficios con agente en el AI Lab (049)', () => {
       await expect(ladder.locator('[data-cw-ladder-step="strong"]')).toHaveAttribute('aria-current', 'step')
       await expect(ladder.locator('[data-cw-ladder-cost="strong"]')).toContainText('USD estimados')
       await expect(ladder.locator('[data-cw-ladder-conflicts]')).toContainText('H2')
-      await expect(ladder.locator('[data-cw-ladder-direct]')).toContainText('gemini-4-argon')
+      await expect(ladder.locator('[data-cw-ladder-direct]')).toContainText('gemini-4-carbon')
       await expect(ladder.locator('[data-cw-ladder-saved]')).toBeVisible()
 
       await ask('camion')

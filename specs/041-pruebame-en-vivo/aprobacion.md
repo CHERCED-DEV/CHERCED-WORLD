@@ -480,3 +480,6 @@ Desde el 10 de diciembre, lo que solo puedes hacer tú está paso a paso en [pas
 | 10 de diciembre de 2026 | 059 y 060 | Lista de 10 minutos para probar en tu iPhone y en un Android | «Arma una lista» |
 | 10 de diciembre de 2026 | 051 | P-5102: la integradora crea el repo privado `CHERCED-DEV/forja` | «Sí, créalo privado» |
 | 10 de diciembre de 2026 | 060 (nueva) | Línea exclusiva de responsive para formularios e inputs, sobre todo en el AI Lab | «crea una línea de trabajo exclusiva para la parte del responsive» |
+| 11 de diciembre de 2026 | 043, 049 y 050 | Arreglar sin gastar: respaldo de Claude sin saldo, completado de Despacho, cotización sin tamaño y precios de Gemini fechados | «Sí, arréglalo» |
+| 11 de diciembre de 2026 | 049 y 050 | Corridas reales de Despacho y Pyme (0,52 USD); las dos quedan en `corridas/` porque fallan casos que tumban el build | «Sí, córrelas» |
+| 11 de diciembre de 2026 | 043 y 057 | P-4301 cambia: el fuerte de Gemini pasa de `gemini-4-argon` (404, Google ya no lo sirve a esta llave) a `gemini-4-carbon`, mismo precio; sin volver a correr Despacho por ahora | «Solo cámbialo» |

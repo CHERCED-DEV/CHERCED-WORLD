@@ -419,7 +419,7 @@ consulta en `PRICE_SOURCES` (27 de noviembre de 2026):
 |---|---|---|---|
 | `cheap` | `gemini-3.8-flash` (0,75 / 3,75) | `claude-haiku-5-5` (0,10 / 0,50) | `gpt-6-luna` (0,10 / 0,50), por aprobar |
 | `balanced` | `gemini-3.8-flash` | `claude-sonnet-5-5` (2 / 10) | `gpt-6.2-sol` (2 / 10), por aprobar |
-| `strong` | `gemini-4-argon` (4 / 20 desde el 1 de diciembre), por aprobar | `claude-opus-5-5` (4 / 20) | `gpt-6.2-astra` (8 / 40), por aprobar |
+| `strong` | `gemini-4-carbon` (4 / 20), aprobado el 11 de diciembre de 2026; antes `gemini-4-argon`, que Google ya no sirve a llaves nuevas | `claude-opus-5-5` (4 / 20) | `gpt-6.2-astra` (8 / 40), por aprobar |
 
 Los precios están en USD por millón de tokens, de entrada y de salida. Haiku 5.5 y los de OpenAI traen su tramo de
 contexto largo. Opus 5.5 y Sonnet 5.5 piden `fallbacks: "default"`; sus destinos (`claude-opus-5`, `claude-opus-4-8` y

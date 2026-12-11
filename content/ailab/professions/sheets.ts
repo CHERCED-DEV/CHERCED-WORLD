@@ -43,8 +43,8 @@ export const PROFESSION_SHEETS: Readonly<Record<ProfessionTrade, ProfessionSheet
       measuredOn: null,
       source: null,
     },
-    cost: { usage: 'despacho', usesPerCase: 4, model: `${GEMINI_MODELS.text} + gemini-4-argon` },
-    ladder: { capUsd: DESPACHO_LADDER_CAP_USD, direct: { model: 'gemini-4-argon', input: 3500, output: 800 } },
+    cost: { usage: 'despacho', usesPerCase: 4, model: `${GEMINI_MODELS.text} + gemini-4-carbon` },
+    ladder: { capUsd: DESPACHO_LADDER_CAP_USD, direct: { model: 'gemini-4-carbon', input: 3500, output: 800 } },
     real: [
       {
         es: 'Instalar el plugin y su MCP en el equipo de la abogada, con el material en su carpeta: nada se sube a este sitio.',
